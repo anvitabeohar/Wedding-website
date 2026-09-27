@@ -8,7 +8,7 @@ The art mixes **Gond** (bold ink outlines filled with dashes, dots and fish-scal
 1. **Sunset**: the Gond sun sets between two peacocks and the sea rises.
 2. **Night sea**: the invitation text unfolds while two fish swim towards each other.
 3. **Pichwai**: mango trees grow, a lotus stem rises, two cows meet, and the Jaipur dates appear.
-4. **Dates**: a sideways-scrolling row of arched cards, one per day.
+4. **Dates**: a sideways-scrolling row of arched cards, one per function (Haldi, Sangeet, Phere, Reception in Jaipur, Reception in Jabalpur).
 5. **Mark your calendars**: "Add to calendar" buttons that download `.ics` files.
 6. **Tree of life**: the sign-off.
 

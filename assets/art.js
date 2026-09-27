@@ -227,6 +227,37 @@
     };
   }
 
+  // Havan kund with the sacred fire, for the phere.
+  function agni() {
+    const sparks = [[70, 40], [132, 30], [58, 74], [146, 66], [100, 4], [118, 14]]
+      .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 2 ? 3 : 4}" fill="${C.gold}" stroke="${INK}" stroke-width="1.2"/>`).join('');
+    return {
+      vb: '20 0 160 200',
+      body: `${sparks}
+        ${shape('M100 14C108 40 136 54 138 92C140 116 122 130 100 130C78 130 60 116 62 92C64 66 84 58 88 34C94 48 98 44 100 14Z', C.kumkum, 'dash-gold')}
+        ${shape('M100 50C106 66 124 78 124 100C124 116 114 126 100 126C86 126 76 116 76 100C76 84 90 76 92 60C96 68 98 64 100 50Z', C.orange, 'dots-kumkum', 2.4)}
+        ${shape('M100 82C104 92 112 98 112 108C112 118 106 124 100 124C94 124 88 118 88 108C88 98 96 94 100 82Z', C.turmeric, null, 2.2)}
+        ${shape('M36 140L164 140L148 190L52 190Z', C.kumkum, 'scale-kumkum')}
+        ${shape('M36 140L164 140L148 190L52 190Z', 'transparent', 'dots-gold')}
+        ${shape('M58 152L142 152L134 178L66 178Z', C.turmeric, 'dash-ink', 2.2)}
+        ${shape('M26 124L174 124L174 140L26 140Z', C.ivory, 'stripe-ink', 2.6)}`,
+    };
+  }
+
+  // Two birds on a branch, beak to beak, beneath a Gond heart.
+  function lovebirds() {
+    const a = bird(), b = bird({ body: C.leaf, wing: C.turmeric });
+    return {
+      vb: '0 16 240 104',
+      body: `${line('M6 108Q120 96 234 108', C.brown, 8)}${line('M6 108Q120 96 234 108', C.gold, 2.4, 'stroke-dasharray="1 6"')}
+        <g transform="translate(14 108) rotate(-150)">${shape('M0 0C-8-8-8-20 0-28C8-20 8-8 0 0Z', C.leafLight, 'dash-ink', 2)}</g>
+        <g transform="translate(226 108) rotate(150)">${shape('M0 0C-8-8-8-20 0-28C8-20 8-8 0 0Z', C.leafLight, 'dash-ink', 2)}</g>
+        <g transform="translate(18 44)">${a.body}</g>
+        <g transform="translate(222 44) scale(-1 1)">${b.body}</g>
+        ${shape('M120 34C112 24 98 28 100 40C102 50 120 58 120 58C120 58 138 50 140 40C142 28 128 24 120 34Z', C.turmeric, 'dots-kumkum', 2.4)}`,
+    };
+  }
+
   function treeOfLife() {
     const leaf = 'M0 0C-24-20-24-58 0-86C24-58 24-20 0 0Z';
     const tips = [
@@ -295,7 +326,7 @@
     fish2: () => fish({ body: C.peacock, head: C.lotus, pat: 'scale-cream' }),
     fish3: () => fish({ body: C.leaf, head: C.turmeric, pat: 'dash-cream' }),
     peacock, lotus, mangoTree, mangoTreeBare: () => mangoTree({ bird: false }),
-    cow, bird, bird2: () => bird({ body: C.kumkum, wing: C.turmeric }),
+    cow, bird, bird2: () => bird({ body: C.kumkum, wing: C.turmeric }), agni, lovebirds,
     treeOfLife, sea, meadow, band,
   };
 

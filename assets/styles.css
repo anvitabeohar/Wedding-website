@@ -196,11 +196,14 @@ em { font-style: italic; }
   background-image: radial-gradient(var(--gold) 1.4px, transparent 1.6px);
   background-size: 22px 22px;
 }
-.dates-head { top: 11vh; left: var(--gutter); right: var(--gutter); }
+.dates .stage { display: flex; flex-direction: column; gap: clamp(20px, 3vh, 36px); padding: 11vh 0 6vh; }
+.dates .stage > * { position: relative; }
+.dates-head { padding: 0 var(--gutter); }
 .dates-head .kicker { color: var(--kumkum); }
-.dates-head h2 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 5vw, 64px); line-height: 1.05; }
+.dates-head h2 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 5vw, 64px); line-height: 1.05; text-wrap: balance; }
+.dates-note { font-family: var(--display); font-style: italic; font-size: clamp(16px, 1.6vw, 19px); margin-top: 6px; }
 .track {
-  left: 0; top: calc(11vh + clamp(90px, 13vw, 150px)); bottom: 6vh;
+  flex: 1 1 auto; min-height: 0; align-self: flex-start;
   display: flex; gap: clamp(20px, 3vw, 40px);
   padding: 0 var(--gutter);
   transform: translateX(calc(var(--t) * -1 * var(--travel, 0px)));
@@ -221,11 +224,13 @@ em { font-style: italic; }
 .card-when { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 .card h3 { font-family: var(--display); font-size: clamp(26px, 2.6vw, 32px); font-weight: 600; line-height: 1.1; margin: 6px 0 4px; }
 .card-where { font-family: var(--display); font-style: italic; }
-.card-note { font-size: 15px; margin-top: 8px; opacity: .8; }
+.card-note { font-size: 15px; margin-top: 8px; opacity: .8; min-height: 3.1em; }
+.c-reception .card-art > div { width: 100%; }
 .c-haldi .card-art { background: var(--turmeric); }
-.c-wedding .card-art { background: var(--kumkum); }
-.c-reception .card-art { background: var(--indigo); }
-.c-soon .card-art { background: var(--leaf); }
+.c-sangeet .card-art { background: var(--indigo); }
+.c-phere .card-art { background: var(--leaf-dark); }
+.c-reception .card-art { background: var(--kumkum); }
+.c-jabalpur .card-art { background: var(--peacock); }
 
 /* 5 · calendar */
 .calendar { background: var(--pink-city); }

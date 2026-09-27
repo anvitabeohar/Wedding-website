@@ -56,8 +56,14 @@
 
   // Add-to-calendar: an all-day .ics event per city.
   const EVENTS = {
-    jaipur: { title: 'Ekshu & Anvita · Wedding', start: '20270219', end: '20270221', where: 'Jaipur, Rajasthan' },
-    jabalpur: { title: 'Ekshu & Anvita · Reception', start: '20270226', end: '20270227', where: 'Jabalpur, Madhya Pradesh' },
+    jaipur: {
+      title: 'Ekshu & Anvita · Wedding', start: '20270219', end: '20270221', where: 'Jaipur, Rajasthan',
+      desc: 'Haldi (19th morning)\\, Sangeet (19th night)\\, Phere (20th afternoon)\\, Reception (20th night).',
+    },
+    jabalpur: {
+      title: 'Ekshu & Anvita · Reception', start: '20270226', end: '20270227', where: 'Jabalpur, Madhya Pradesh',
+      desc: 'Reception in Jabalpur.',
+    },
   };
   document.querySelectorAll('[data-cal]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -67,7 +73,7 @@
         `UID:${btn.dataset.cal}-2027@ekshu-anvita`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
         `DTSTART;VALUE=DATE:${ev.start}`, `DTEND;VALUE=DATE:${ev.end}`,
         `SUMMARY:${ev.title}`, `LOCATION:${ev.where}`,
-        'DESCRIPTION:Save the date! A formal invitation with the full itinerary will follow.',
+        `DESCRIPTION:${ev.desc} Venues and timings will follow with the formal invitation.`,
         'END:VEVENT', 'END:VCALENDAR',
       ].join('\r\n');
       const a = document.createElement('a');
