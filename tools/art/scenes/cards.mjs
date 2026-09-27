@@ -195,42 +195,104 @@ function reception() {
   });
 }
 
-/* ---------------- Reception, Jabalpur ---------------- */
+/* ---------------- Reception, Jabalpur: Gond deer beneath a tree ---------------- */
+
+// A spine body painted in Gond bands: alternating colour stripes, each filled with dashes along the body.
+function bandedBody(doc, pts, widthFn, colors, r, { bands = 8, capEnd = false, capStart = false } = {}) {
+  const b = body(pts, widthFn, { capEnd, capStart, n: 80 });
+  const sh = shape(b.outline, { fill: colors[0], sw: 1.8, amp: 0.4 });
+  let inner = '';
+  for (let k = 0; k < bands; k++) {
+    const u0 = k / bands, u1 = (k + 1) / bands;
+    const poly = [...Array.from({ length: 9 }, (_, i) => b.uv(u0 + ((u1 - u0) * i) / 8, 1.2)), ...Array.from({ length: 9 }, (_, i) => b.uv(u1 - ((u1 - u0) * i) / 8, -1.2))];
+    const c = colors[k % colors.length];
+    const a0 = b.uv(u0, 0), a1 = b.uv(u1, 0);
+    const ang = Math.atan2(a1[1] - a0[1], a1[0] - a0[0]);
+    inner += fill(lineD(poly, true), c) + fill(dashFieldIn(poly, { spacing: 5.2, dash: 4.4, w: 1.1, angle: ang, rand: r, margin: -2, jitter: 0.15 }), 'rgba(40,16,6,.55)');
+    const edge = [b.uv(u1, -1.2), b.uv(u1, 1.2)];
+    inner += line(lineD(edge), '#FFF3DA', 2.2) + line(lineD(edge), C.ink, 0.8, 'transform="translate(1.6 0)"');
+  }
+  return sh.fillOnly + doc.clipped(sh.d, inner) + sh.strokeOnly;
+}
+
+function gondTree(doc, r) {
+  let s = '';
+  const branches = [
+    [[400, 460], [398, 330], [396, 250], [370, 170], [330, 110]], [[398, 250], [440, 170], [500, 110]],
+    [[380, 200], [300, 170], [230, 130]], [[430, 190], [520, 180], [600, 140]],
+    [[360, 150], [260, 90], [200, 80]], [[470, 150], [560, 90], [640, 90]], [[395, 260], [300, 250], [200, 230]], [[405, 250], [520, 250], [630, 240]],
+  ];
+  const tips = [];
+  for (const br of branches) {
+    const b = body(br, (u) => 20 - 13 * u, { capEnd: true });
+    const sh = shape(b.outline, { fill: '#8E8A4A', sw: 1.6, amp: 0.3 });
+    s += sh.fillOnly + doc.clipped(sh.d, fill(dashFieldIn(b.outline, { spacing: 5, dash: 4, w: 1, angle: Math.PI / 2, rand: r, margin: -2 }), 'rgba(30,20,6,.5)')) + sh.strokeOnly;
+    tips.push(br[br.length - 1], br[Math.floor(br.length / 2)]);
+  }
+  const leafCols = ['#E3871F', '#8C8A2E', '#E3871F', '#2E8A92', '#8C8A2E'];
+  for (const [tx, ty] of tips) {
+    for (let k = 0; k < 7; k++) {
+      const a = -Math.PI / 2 + (k - 3) * 0.5 + r.jit(0.15);
+      const base = [tx + r.jit(10), ty + r.jit(10)];
+      const tip = polar(base, 34 + r() * 10, a);
+      const d = leafD(base, tip, 11);
+      s += fill(d, r.pick(leafCols)) + line(d, C.ink, 1.3) + line(lineD([base, lerp(base, tip, 0.8)]), C.ink, 0.9);
+    }
+  }
+  return s;
+}
+
+// Silhouette filled with Gond stripes: colour bands across the body, each packed with dashes.
+function striped(doc, ctrl, colors, r, { angle = 1.2, band = 26, sw = 1.8 } = {}) {
+  const poly = catmull(ctrl, true, 10);
+  const sh = shape(poly, { fill: colors[0], sw, amp: 0.4 });
+  const bb = poly.reduce((a, [x, y]) => [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x), Math.max(a[3], y)], [1e9, 1e9, -1e9, -1e9]);
+  const cx = (bb[0] + bb[2]) / 2, cy = (bb[1] + bb[3]) / 2, R = Math.hypot(bb[2] - bb[0], bb[3] - bb[1]) / 2 + 10;
+  const d = [Math.cos(angle), Math.sin(angle)], n = [-d[1], d[0]];
+  let inner = '', k = 0;
+  for (let o = -R; o < R; o += band, k++) {
+    const q = (t, u) => [cx + n[0] * t + d[0] * u, cy + n[1] * t + d[1] * u];
+    const strip = [q(o, -R), q(o + band, -R), q(o + band, R), q(o, R)];
+    inner += fill(lineD(strip, true), colors[k % colors.length]);
+    inner += fill(dashFieldIn(strip, { spacing: 5, dash: 4.2, w: 1.05, angle, rand: r, margin: -3, jitter: 0.12 }), 'rgba(50,18,6,.5)');
+    inner += line(lineD([q(o, -R), q(o, R)]), '#FFF3DA', 2.4) + fill(resample([q(o + 3, -R), q(o + 3, R)], 7).map(([x, y]) => dotD(x, y, 1)).join(''), '#FFF3DA');
+  }
+  return sh.fillOnly + doc.clipped(sh.d, inner) + sh.strokeOnly;
+}
+
+function leg(doc, x, yTop, len, colors, r, lean = 0) {
+  const w = 17;
+  const pts = [[x - w / 2, yTop], [x + w / 2, yTop], [x + w / 2 - 2 + lean, yTop + len - 14], [x + w / 2 + 2 + lean, yTop + len], [x - w / 2 - 2 + lean, yTop + len], [x - w / 2 + 2 + lean, yTop + len - 14]];
+  let o = striped(doc, pts, colors, r, { angle: 0.05, band: 16, sw: 1.5 });
+  o += line(`M${F(x - w / 2 - 2 + lean)} ${F(yTop + len)}l${F(w / 2 + 2)} -8l${F(w / 2 + 2)} 8`, C.ink, 1.3);
+  return o;
+}
+
+function ear(b, t, colr = '#8C8A2E') {
+  const d = leafD(b, t, 10);
+  return fill(d, colr) + line(d, C.ink, 1.4) + line(lineD([b, lerp(b, t, 0.8)]), 'rgba(30,20,6,.6)', 1);
+}
+function deerEye(x, y, r) { return fill(dotD(x, y, r), C.white) + line(dotD(x, y, r), C.ink, 1.4) + fill(dotD(x, y + 0.5, r * 0.55), C.ink) + fill(dotD(x + 1.2, y - 1, r * 0.18), C.white); }
+
 function jabalpur() {
-  return card('cj', 705, (doc, r, gold) => {
-    doc.def(`<linearGradient id="cjSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7C9DC"/><stop offset=".6" stop-color="#F8DCCB"/><stop offset="1" stop-color="#FBE8D6"/></linearGradient>`);
-    let s = fill(full, 'url(#cjSky)') + fill(dashFieldIn(rect(0, 0, W, 300), { spacing: 22, dash: 4, w: 0.9, angle: -1.2, rand: r, margin: 0, jitter: 0.5 }), '#B06A8A', 'opacity=".3"');
-    s += sun(doc, 400, 118, 50, { moon: true, rand: r });
-    for (const [x, y, sc, fl] of [[170, 110, 0.4, false], [215, 135, 0.32, false], [610, 170, 0.38, true]]) s += flyingBird(doc, x, y, sc, { flip: fl, rand: r });
-    // the Narmada between marble cliffs
-    const river = [[250, 300], [550, 300], [800, 470], [800, H], [0, H], [0, 470]];
-    const rv = shape(river, { fill: '#3E6BAF', sw: 0 });
-    let waves = '';
-    for (let y = 316; y < H; y += 14) {
-      const half = 150 + (y - 300) * 1.4;
-      for (let x = 400 - half; x < 400 + half; x += 34) waves += `M${F(x + r.jit(6))} ${F(y + r.jit(3))}q8 -6 16 0`;
-    }
-    s += rv.fillOnly + line(waves, '#A9C8EE', 1.4);
-    s += fish(doc, 330, 470, 0.34, { rand: r }) + fish(doc, 520, 540, 0.3, { flip: true, rand: r, pal: { body: C.marigold, head: C.red, tail: C.red, fin: C.greenDeep, dash: C.ink, band: C.white } });
-    // boat
-    const bx = 470, by = 392;
-    s += shape([[bx - 70, by], [bx + 70, by], [bx + 52, by + 20], [bx - 52, by + 20]], { fill: '#7A4A26', sw: 1.4, curve: true }).svg;
-    s += shape([[bx - 34, by], [bx - 30, by - 30], [bx + 30, by - 30], [bx + 34, by]], { fill: C.red, sw: 1.2 }).svg + fill(dotsIn([[bx - 30, by - 28], [bx + 30, by - 28], [bx + 30, by - 2], [bx - 30, by - 2]], { spacing: 8, r: 1.3, rand: r }), C.marigoldLight);
-    s += line(lineD([[bx + 60, by - 2], [bx + 60, by - 40]]), '#4A2E14', 1.6) + fill(dotD(bx + 60, by - 44, 5), C.marigoldLight);
-    // marble cliffs with Gond strata
-    const cliff = (pts) => {
-      const sh = shape(pts, { fill: '#F4F1EA', stroke: '#8A93A8', sw: 1.6, amp: 1 });
-      return sh.fillOnly + line(contourLines(pts, { spacing: 7 }), '#B9C3D6', 1) + fill(dotsIn(pts, { spacing: 22, r: 1.4, rand: r, margin: 10 }), '#9AA6BE') + sh.strokeOnly;
-    };
-    s += cliff([[0, 170], [70, 150], [150, 190], [210, 240], [250, 300], [200, 400], [120, 470], [0, 500]]);
-    s += cliff([[800, 190], [720, 170], [640, 214], [590, 260], [550, 300], [620, 410], [700, 460], [800, 480]]);
-    // little trees on the cliff tops
-    for (const [x, y, sc] of [[70, 160, 1], [130, 178, 0.8], [700, 182, 1], [760, 190, 0.8]]) {
-      s += line(lineD([[x, y], [x, y - 40 * sc]]), '#6B3B1F', 4 * sc);
-      const crown = ellipse(x, y - 58 * sc, 30 * sc, 26 * sc, 0, 30);
-      const cs = shape(crown, { fill: C.leaf, sw: 1.2 });
-      s += cs.fillOnly + fill(dotsIn(crown, { spacing: 6, r: 1.2, rand: r }), gold) + cs.strokeOnly;
-    }
+  return card('cj', 705, (doc, r) => {
+    let s = fill(full, '#FBF3E3') + fill(dashFieldIn(rect(0, 0, W, H), { spacing: 26, dash: 4, w: 0.9, angle: -1.2, rand: r, margin: 0, jitter: 0.5 }), '#C98A5A', 'opacity=".3"');
+    s += gondTree(doc, r);
+    const warm = ['#E88A2A', '#F2A64A', '#D9772A', '#8C8A2E'], red = ['#C9401F', '#E0702E', '#B8321E', '#E8872F'];
+    // larger deer, facing right, head bowed over the fawn
+    s += leg(doc, 262, 430, 130, warm, r, -6) + leg(doc, 298, 440, 120, warm, r, 4);
+    s += striped(doc, [[240, 420], [256, 376], [330, 370], [410, 368], [456, 352], [470, 300], [486, 250], [512, 224], [546, 234], [574, 272], [566, 290], [536, 280], [512, 272], [500, 312], [494, 380], [480, 440], [420, 456], [320, 456], [256, 450]], warm, r, { angle: 1.1 });
+    s += ear([500, 234], [464, 206]) + ear([520, 226], [548, 194]);
+    s += deerEye(528, 250, 7);
+    s += leg(doc, 452, 430, 130, warm, r, 4);
+    // fawn, facing left, looking up
+    s += leg(doc, 668, 450, 110, red, r, 6) + leg(doc, 640, 456, 104, red, r, -2);
+    s += striped(doc, [[712, 446], [700, 414], [640, 404], [580, 404], [556, 386], [548, 350], [538, 318], [520, 300], [500, 314], [494, 344], [510, 350], [530, 342], [532, 380], [528, 432], [548, 468], [620, 474], [690, 470]], red, r, { angle: 1.9, band: 22 });
+    s += ear([530, 306], [560, 280]) + ear([518, 304], [516, 268]);
+    s += deerEye(514, 322, 6);
+    s += leg(doc, 546, 452, 108, red, r, -6) + leg(doc, 574, 458, 102, red, r, 2);
+    // grass
+    for (let i = 0; i < 30; i++) { const x = 30 + i * 26 + r.jit(6); s += fill(leafD([x, 574], [x + r.jit(8), 548 - r() * 10], 3), r.pick(['#8C8A2E', '#E3871F'])); }
     return s;
   });
 }

@@ -162,10 +162,12 @@ export function fish(doc, ox, oy, s, { flip = false, rand = rng(41), pal = {} } 
   const pelvic = shape([[-30, 48], [-6, 84], [30, 84], [28, 50]].map(P), { fill: col.fin, sw: W(1.6), curve: true });
   out += dorsal.fillOnly + doc.clipped(dorsal.d, line(hatchLines(dorsal.d ? [[-70, -52], [40, -98]].map(P) : [], { angle: Math.PI / 2, spacing: W(5) }), C.white, W(0.8))) + dorsal.strokeOnly;
   out += pelvic.svg;
+  // body: rows of fish-scale arcs with a dot in each; head: fine stipple (after the Gond fish reference)
   const main = seg(0, 0.74);
-  out += shape(main, { fill: col.body, sw: 0 }).fillOnly + fill(contourDashes(main, { spacing: W(6.5), dash: W(6), gap: W(3.4), w: W(1.5), rand }), col.dash);
+  const ms = shape(main, { fill: col.body, sw: 0 });
+  out += ms.fillOnly + doc.clipped(ms.d, line(scaleArcs(main, { size: W(22), rings: 3, flip: !flip }), col.dash, W(1.2), 'opacity=".7"') + fill(dotsIn(main, { spacing: W(22), r: W(1.8), rand, margin: W(3) }), col.band));
   const head = seg(0.74, 1);
-  out += shape(head, { fill: col.head, sw: 0 }).fillOnly + line(contourLines(head, { spacing: W(4.5) }), C.ink, W(0.8));
+  out += shape(head, { fill: col.head, sw: 0 }).fillOnly + fill(dotsIn(head, { spacing: W(3.4), r: W(0.55), rand, margin: W(1), jitter: 0.4 }), C.ink);
   out += line(smoothD(uvRow(b, 0, 0.04, 0.72, 40)), col.band, W(5)) + fill(uvRow(b, 0, 0.06, 0.7, 18).map(([x, y]) => dotD(x, y, W(1.6))).join(''), C.ink);
   out += shape(b.outline, { sw: W(2.2) }).strokeOnly;
   out += line(smoothD(Array.from({ length: 12 }, (_, i) => b.uv(0.74 + 0.05 * Math.sin((Math.PI * i) / 11), -1 + (2 * i) / 11))), C.ink, W(2));
@@ -340,7 +342,7 @@ export function cow(doc, ox, oy, s, { flip = false, rand = rng(81), pal = {} } =
   const bodyPoly = catmull(pts([[-156, -150], [-138, -196], [-60, -212], [40, -208], [96, -214], [118, -246], [146, -242], [166, -206], [170, -150], [150, -104], [90, -94], [-60, -92], [-134, -100], [-158, -120]]), true, 10);
   const bs = shape(bodyPoly, { fill: col.hide, stroke: '#6B4A3A', sw: W(1.6), amp: W(0.5) });
   out += bs.fillOnly + line(contourLines(bodyPoly, { spacing: W(4), levels: 2, start: W(3) }), col.shade, W(1.1));
-  for (const [x, y] of fieldDots(bodyPoly, W(24), W(10), rand)) out += tinyFlower(x, y, W(4.4), rand.pick([C.red, C.marigoldDeep, C.rose]));
+  for (const [x, y] of fieldDots(bodyPoly, W(36), W(14), rand)) out += handprint(x, y, W(9), rand.jit(0.35), rand.pick(['#E0552E', '#D9452A', '#EA6A30']));
   out += bs.strokeOnly;
   out += leg(-138, -118, false) + leg(124, 144, false);
   // blanket
@@ -419,6 +421,14 @@ function minEdge(p, poly) {
   let m = Infinity;
   for (let i = 0; i < poly.length; i++) m = Math.min(m, dist(p, poly[i]));
   return m;
+}
+// Kumkum handprint, as painted on Pichwai cows.
+function handprint(x, y, r, rot, color) {
+  const R = (px, py) => { const c = Math.cos(rot), sn = Math.sin(rot); return [x + (px * c - py * sn) * r, y + (px * sn + py * c) * r]; };
+  let d = smoothD([R(-0.55, -0.1), R(0.55, -0.1), R(0.6, 0.55), R(0, 0.85), R(-0.6, 0.55)], true);
+  for (const [fx, len] of [[-0.45, 0.75], [-0.15, 0.95], [0.15, 0.95], [0.45, 0.72]]) d += leafD(R(fx, -0.05), R(fx * 1.1, -0.05 - len), r * 0.13);
+  d += leafD(R(-0.5, 0.35), R(-1.05, -0.05), r * 0.13);
+  return fill(d, color);
 }
 function tinyFlower(x, y, r, color) {
   let d = '';

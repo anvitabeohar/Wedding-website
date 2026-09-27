@@ -97,70 +97,104 @@ export function mangoTree(doc, cx, gy, s, { rand = rng(101), peacockOnTop = true
 /* ---------- Hawa Mahal–style facade ---------- */
 
 export function hawaMahal(doc, cx, gy, s, { rand = rng(111) } = {}) {
+  // Front elevation: rows of projecting jharokhas that narrow into a rounded crown.
   const W = (v) => v * s;
-  const col = { wall: '#E8927E', back: '#D47D69', deep: '#B85C4E', line: '#FFF3E8', win: '#6E2430', dome: '#F0A690', gold: C.gold };
-  const tiers = [
-    { w: 1060, h: 150 }, { w: 920, h: 136 }, { w: 770, h: 128 }, { w: 600, h: 120 }, { w: 430, h: 112 },
-  ];
-  const baseH = 130;
+  const col = { wall: '#A9533F', bay: '#C9735D', bayDark: '#B0604B', line: '#FBE6DA', win: '#F2CFC2', green: '#1F6B4A', dome: '#CF826C', gold: '#D8A94A' };
+  const jid = doc.uid('jali');
+  doc.def(`<pattern id="${jid}" width="${W(5)}" height="${W(5)}" patternUnits="userSpaceOnUse"><circle cx="${W(2.5)}" cy="${W(2.5)}" r="${W(1)}" fill="#A9533F" opacity=".8"/></pattern>`);
+  const L = (d, w = 1.2) => line(d, col.line, W(w));
   let out = '';
-  // compute tier boxes bottom -> top
-  let yb = gy - baseH;
-  const boxes = tiers.map((t) => { const b = { ...t, x0: cx - W(t.w) / 2, x1: cx + W(t.w) / 2, y1: yb, y0: yb - W(t.h) }; yb = b.y0; return b; });
-  // crown on top
-  const top = boxes[boxes.length - 1];
-  const crownPts = catmull([[cx - W(150), top.y0 + W(6)], [cx - W(120), top.y0 - W(40)], [cx - W(40), top.y0 - W(96)], [cx, top.y0 - W(128)], [cx + W(40), top.y0 - W(96)], [cx + W(120), top.y0 - W(40)], [cx + W(150), top.y0 + W(6)]], false, 10);
-  out += shape(crownPts, { fill: col.wall, stroke: col.deep, sw: W(1.6), closed: true }).svg;
-  out += line(smoothD(crownPts.map(([x, y]) => [cx + (x - cx) * 0.86, top.y0 + (y - top.y0) * 0.82])), col.line, W(2));
-  out += chhatri(cx, top.y0 - W(118), W(34), col);
-  out += line(lineD([[cx, top.y0 - W(170)], [cx, top.y0 - W(214)]]), col.deep, W(2)) + fill(lineD([[cx, top.y0 - W(214)], [cx + W(34), top.y0 - W(204)], [cx, top.y0 - W(194)]], true), C.red);
-  for (const dx of [-100, 100]) out += chhatri(cx + W(dx), top.y0 - W(28), W(24), col);
-  // tiers from the top down so the front ones overlap; each floor's domes stand against the sky
-  const glass = [C.greenDeep, C.turmeric, C.red, C.blue];
-  for (let k = boxes.length - 1; k >= 0; k--) {
-    const b = boxes[k];
-    const up = boxes[k + 1] || { x0: cx - W(150), x1: cx + W(150) };
-    const yt = b.y0 + W(30);
-    out += fill(lineD(rect(up.x0, b.y0 - W(2), up.x1 - up.x0, W(34)), true), col.deep);
-    out += fill(lineD(rect(b.x0, yt, b.x1 - b.x0, b.y1 - yt), true), col.back);
-    const n = Math.max(3, Math.round((b.x1 - b.x0) / W(62)));
-    const bw = (b.x1 - b.x0) / n;
-    for (let i = 0; i < n; i++) {
-      const x0 = b.x0 + i * bw + W(3), x1 = x0 + bw - W(6), xc = (x0 + x1) / 2;
-      const ybot = b.y1 - W(12);
-      out += fill(lineD(rect(x0, yt, x1 - x0, ybot - yt), true), col.wall);
-      out += fill(lineD(rect(x1 - (x1 - x0) * 0.16, yt, (x1 - x0) * 0.16, ybot - yt), true), col.back);
-      out += line(lineD(rect(x0, yt, x1 - x0, ybot - yt), true), col.line, W(1.4));
-      // arched window: coloured glass fanlight over a lattice
-      const ww = (x1 - x0) * 0.6, wy0 = yt + W(14), wy1 = ybot - W(14);
-      const win = [[xc - ww / 2, wy1], [xc - ww / 2, wy0 + ww * 0.45], ...catmull([[xc - ww / 2, wy0 + ww * 0.45], [xc - ww * 0.25, wy0 + ww * 0.08], [xc, wy0], [xc + ww * 0.25, wy0 + ww * 0.08], [xc + ww / 2, wy0 + ww * 0.45]], false, 6), [xc + ww / 2, wy1]];
-      const wd = smoothD(win, true);
-      const fan = rect(xc - ww / 2, wy0 - W(2), ww, ww * 0.5);
-      out += fill(wd, col.win) + doc.clipped(wd, fill(lineD(fan, true), glass[(i + k) % glass.length], 'opacity=".85"') + line(hatchLines(win, { angle: Math.PI / 4, spacing: W(4.5) }) + hatchLines(win, { angle: -Math.PI / 4, spacing: W(4.5) }), '#F8D5C6', W(0.7), 'opacity=".6"')) + line(wd, col.line, W(1.4));
-      // balcony with a railing and brackets
-      out += fill(lineD(rect(x0 - W(3), ybot - W(8), x1 - x0 + W(6), W(8)), true), col.deep) + line(lineD([[x0 - W(3), ybot - W(8)], [x1 + W(3), ybot - W(8)]]), col.line, W(1.1));
-      out += fill(resample([[x0, ybot - W(12)], [x1, ybot - W(12)]], W(5)).map(([x, y]) => dotD(x, y, W(1.1))).join(''), col.line);
-      for (const bx of [x0 + W(6), x1 - W(6)]) out += fill(lineD([[bx - W(4), ybot], [bx + W(4), ybot], [bx, ybot + W(10)]], true), col.deep);
-      // roof: curved bangaldar roofs alternating with little domes
-      if ((i + k) % 2 === 0) {
-        const roof = [[x0 - W(5), yt + W(2)], ...catmull([[x0 - W(5), yt + W(2)], [xc, yt - W(20)], [x1 + W(5), yt + W(2)]], false, 10)];
-        out += fill(smoothD(roof, true), col.dome) + line(smoothD(roof, true), col.line, W(1.4));
-        out += line(lineD([[xc, yt - W(10)], [xc, yt - W(24)]]), col.gold, W(1.6)) + fill(dotD(xc, yt - W(26), W(2.6)), col.gold);
-      } else out += chhatri(xc, yt + W(2), (x1 - x0) * 0.36, col);
+
+  const archWin = (xc, y0, y1, w, green = true) => {
+    const pts = [[xc - w / 2, y1], [xc - w / 2, y0 + w * 0.5], ...catmull([[xc - w / 2, y0 + w * 0.5], [xc - w * 0.26, y0 + w * 0.1], [xc, y0], [xc + w * 0.26, y0 + w * 0.1], [xc + w / 2, y0 + w * 0.5]], false, 6), [xc + w / 2, y1]];
+    const d = smoothD(pts, true);
+    let o = fill(d, col.win) + fill(d, `url(#${jid})`);
+    if (green) o += fill(lineD(rect(xc - w * 0.16, y1 - (y1 - y0) * 0.34, w * 0.32, (y1 - y0) * 0.3), true), col.green);
+    return o + L(d, 1);
+  };
+  const onion = (xc, yb, w) => {
+    const d = smoothD([[xc - w / 2, yb], [xc - w * 0.52, yb - w * 0.35], [xc - w * 0.2, yb - w * 0.78], [xc, yb - w * 1.02], [xc + w * 0.2, yb - w * 0.78], [xc + w * 0.52, yb - w * 0.35], [xc + w / 2, yb]], true);
+    let o = fill(d, col.dome) + L(d, 1.1);
+    o += L(`M${F(xc)} ${F(yb - w)}L${F(xc)} ${F(yb - w * 0.1)}M${F(xc - w * 0.26)} ${F(yb - w * 0.7)}Q${F(xc - w * 0.3)} ${F(yb - w * 0.3)} ${F(xc - w * 0.34)} ${F(yb)}M${F(xc + w * 0.26)} ${F(yb - w * 0.7)}Q${F(xc + w * 0.3)} ${F(yb - w * 0.3)} ${F(xc + w * 0.34)} ${F(yb)}`, 0.7);
+    o += line(lineD([[xc, yb - w * 1.02], [xc, yb - w * 1.32]]), col.gold, W(1.8)) + fill(dotD(xc, yb - w * 1.2, W(2.4)), col.gold);
+    return o;
+  };
+  const bangaldar = (x0, x1, yb) => {
+    const xc = (x0 + x1) / 2, w = x1 - x0;
+    const d = smoothD([[x0 - W(4), yb], [x0 + w * 0.05, yb - w * 0.2], [xc, yb - w * 0.36], [x1 - w * 0.05, yb - w * 0.2], [x1 + W(4), yb]], true);
+    let o = fill(d, col.dome) + L(d, 1.1);
+    for (const k of [0.25, 0.5, 0.75]) o += L(`M${F(x0 + w * k)} ${F(yb)}Q${F(x0 + w * k + (xc - x0 - w * k) * 0.3)} ${F(yb - w * 0.18)} ${F(xc)} ${F(yb - w * 0.34)}`, 0.6);
+    for (const x of [x0 + W(4), x1 - W(4)]) o += line(lineD([[x, yb - W(4)], [x, yb - W(18)]]), col.gold, W(1.6)) + fill(dotD(x, yb - W(20), W(2.2)), col.gold);
+    return o;
+  };
+  const bay = (x0, x1, yb, h, big) => {
+    const xc = (x0 + x1) / 2, w = x1 - x0;
+    const yt = yb - h;
+    let o = '';
+    // bracket base tapering down
+    const base = [[x0, yb - h * 0.1], [x1, yb - h * 0.1], [x1 - w * 0.12, yb + h * 0.04], [x0 + w * 0.12, yb + h * 0.04]];
+    o += fill(lineD(base, true), col.bayDark) + L(lineD(base, true), 1);
+    o += L(`M${F(x0 + w * 0.06)} ${F(yb - h * 0.04)}H${F(x1 - w * 0.06)}`, 0.7);
+    // body
+    const body = rect(x0, yt + h * 0.18, w, h * 0.72);
+    o += fill(lineD(body, true), col.bay) + fill(lineD(rect(x1 - w * 0.14, yt + h * 0.18, w * 0.14, h * 0.72), true), col.bayDark) + L(lineD(body, true), 1.2);
+    const wy0 = yt + h * 0.28, wy1 = yb - h * 0.2;
+    if (big) {
+      o += archWin(xc, wy0, wy1, w * 0.34) + archWin(x0 + w * 0.17, wy0 + h * 0.1, wy1, w * 0.18, false) + archWin(x1 - w * 0.17, wy0 + h * 0.1, wy1, w * 0.18, false);
+    } else o += archWin(xc, wy0, wy1, w * 0.52);
+    // railing
+    o += fill(resample([[x0 + W(3), yb - h * 0.14], [x1 - W(3), yb - h * 0.14]], W(5)).map(([x, y]) => dotD(x, y, W(0.9))).join(''), col.line);
+    o += L(`M${F(x0)} ${F(yb - h * 0.1)}H${F(x1)}`, 1);
+    // roof
+    o += big ? bangaldar(x0, x1, yt + h * 0.18) : onion(xc, yt + h * 0.2, w * 0.86);
+    return o;
+  };
+  const row = (width, yb, h) => {
+    const S = 58, Lg = 104;
+    const k = Math.max(1, Math.round((width - S) / (Lg + S)));
+    const scale = W(width) / (S + k * (Lg + S));
+    let x = cx - W(width) / 2;
+    let o = fill(lineD(rect(cx - W(width) / 2, yb - W(h) * 0.92, W(width), W(h) * 0.92), true), col.wall);
+    o += L(`M${F(cx - W(width) / 2)} ${F(yb)}H${F(cx + W(width) / 2)}`, 1.6);
+    for (let i = 0; i < 2 * k + 1; i++) {
+      const big = i % 2 === 1;
+      const w = (big ? Lg : S) * scale;
+      o += bay(x + W(3), x + w - W(3), yb, W(h) * (big ? 0.96 : 0.9), big);
+      x += w;
     }
-    // cornice with a dotted band
-    out += fill(lineD(rect(b.x0 - W(6), b.y1 - W(6), b.x1 - b.x0 + W(12), W(10)), true), col.deep);
-    out += fill(resample([[b.x0, b.y1 - W(1)], [b.x1, b.y1 - W(1)]], W(9)).map(([x, y]) => dotD(x, y, W(1.6))).join(''), col.line);
+    return o;
+  };
+  // rows from the top down so lower roofs overlap the floor above
+  const rows = [
+    { w: 1100, h: 150 }, { w: 1100, h: 150 }, { w: 900, h: 140 }, { w: 660, h: 132 }, { w: 400, h: 124 },
+  ];
+  const base = 120;
+  const ys = [];
+  let y = gy - base;
+  for (const r of rows) { ys.push(y); y -= W(r.h); }
+  // crown: a large central dome flanked by small ones, forming the rounded top
+  const topY = y;
+  out += fill(lineD(rect(cx - W(170), topY - W(10), W(340), W(20)), true), col.wall);
+  out += onion(cx - W(120), topY + W(6), W(54)) + onion(cx + W(120), topY + W(6), W(54));
+  out += bay(cx - W(70), cx + W(70), topY + W(8), W(110), true);
+  out += onion(cx, topY - W(96), W(96));
+  for (let i = rows.length - 1; i >= 0; i--) out += row(rows[i].w, ys[i], rows[i].h);
+  // shoulder turrets that round off each setback
+  for (let i = 1; i < rows.length; i++) {
+    for (const side of [-1, 1]) {
+      const x = cx + side * (W(rows[i - 1].w) / 2 - W(34));
+      out += onion(x, ys[i] + W(4), W(40));
+    }
   }
-  // ground floor with arcades and the gate
-  const bx0 = cx - W(590), bx1 = cx + W(590);
-  out += fill(lineD(rect(bx0, gy - baseH, bx1 - bx0, baseH), true), col.wall) + line(lineD(rect(bx0, gy - baseH, bx1 - bx0, baseH), true), col.line, W(1.6));
-  const arches = 13;
+  // ground floor arcade
+  const g0 = cx - W(560), g1 = cx + W(560);
+  out += fill(lineD(rect(g0, gy - base, g1 - g0, base), true), col.wall) + L(lineD(rect(g0, gy - base, g1 - g0, base), true), 1.6);
+  const arches = 11;
   for (let i = 0; i < arches; i++) {
-    const w = (bx1 - bx0) / arches, xc = bx0 + w * (i + 0.5), big = i === Math.floor(arches / 2);
-    const aw = w * (big ? 0.78 : 0.56), ah = baseH * (big ? 0.86 : 0.62);
-    const a = [[xc - aw / 2, gy], [xc - aw / 2, gy - ah + aw * 0.4], ...catmull([[xc - aw / 2, gy - ah + aw * 0.4], [xc - aw * 0.25, gy - ah + aw * 0.06], [xc, gy - ah], [xc + aw * 0.25, gy - ah + aw * 0.06], [xc + aw / 2, gy - ah + aw * 0.4]], false, 6), [xc + aw / 2, gy]];
-    out += fill(smoothD(a, true), big ? '#4A1820' : col.win) + line(smoothD(a, true), col.line, W(1.5));
+    const w = (g1 - g0) / arches, xc = g0 + w * (i + 0.5), big = i % 2 === 1;
+    const aw = w * (big ? 0.62 : 0.5), ah = base * (big ? 0.78 : 0.62);
+    out += fill(lineD(rect(xc - w * 0.46, gy - base + W(10), w * 0.92, base - W(10)), true), col.bay) + L(lineD(rect(xc - w * 0.46, gy - base + W(10), w * 0.92, base - W(10)), true), 1);
+    out += archWin(xc, gy - ah, gy - W(6), aw, big);
   }
   return out;
 }

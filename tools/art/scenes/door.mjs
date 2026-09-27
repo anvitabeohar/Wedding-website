@@ -92,12 +92,24 @@ export function door() {
     }
     return best;
   };
-  for (let x = cx - halfW + 20; x <= cx + halfW - 20; x += 10) {
-    const y0 = edgeY(x);
-    if (y0 == null) continue;
-    const len = 520 - y0 + r.jit(8) - Math.abs(x - cx) * 0.02;
-    if (len > 24) doc.add(jasmineStrand(x, y0 + 1, len, { rand: r, accent: 4 + (Math.round(x) % 3) }));
+  void edgeY;
+  // Lotus Gate fan: rings of petals radiating from above the door, outer rings first so inner ones overlap
+  const fc = [cx, 470];
+  let fan = '';
+  const pinks = ['#C9587A', '#D96E8C', '#B8466A', '#E08BA2'];
+  for (let ring = 0, R = 330; R > 40; ring++, R -= 32) {
+    const n = Math.max(8, Math.round((Math.PI * R) / 30));
+    for (let i = 0; i <= n; i++) {
+      const a = Math.PI + (i / n) * Math.PI + (ring % 2 ? Math.PI / n / 2 : 0);
+      const tip = polar(fc, R + 10, a), base = polar(fc, R - 40, a);
+      const d = leafD(base, tip, 17);
+      fan += fill(d, pinks[(i + ring) % pinks.length]) + line(d, '#6E2440', 0.9);
+      fan += fill(leafD(lerp(base, tip, 0.45), lerp(base, tip, 0.95), 4.5), '#6FA27E', 'opacity=".85"');
+      fan += line(lineD([lerp(base, tip, 0.2), lerp(base, tip, 0.9)]), '#F6C6D2', 0.7);
+    }
   }
+  fan += fill(dotD(fc[0], fc[1], 34), C.gold) + line(dotD(fc[0], fc[1], 34), C.goldDeep, 1.4) + fill(dotD(fc[0], fc[1], 24), C.marigoldLight);
+  doc.add(doc.clipped(alc.d, fan));
 
   /* ---- side panels (left painted, right mirrored with other objects) ---- */
   const sides = [
