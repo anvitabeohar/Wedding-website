@@ -2,183 +2,205 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ekshu &amp; Anvita · Save the Date</title>
-  <meta name="description" content="Ekshu &amp; Anvita invite you to celebrate the beginning of their forever. Jaipur, 19th &amp; 20th February 2027 · Reception in Jabalpur, 26th February 2027.">
-  <meta name="theme-color" content="#F2B31B">
+  <meta name="description" content="Ekshu &amp; Anvita invite you to celebrate the beginning of their forever. Jaipur, Rajasthan · 19th &amp; 20th February 2027. Reception in Jabalpur · 26th February 2027.">
+  <meta name="theme-color" content="#5E1A26">
   <meta property="og:title" content="Ekshu &amp; Anvita · Save the Date">
   <meta property="og:description" content="Jaipur, Rajasthan · 19th &amp; 20th February 2027">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Tiro+Devanagari+Hindi&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="preload" href="assets/fonts/cinzel-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
 
-  <nav class="nav" aria-label="Sections">
-    <a href="#top" class="nav-mark">E <span>&amp;</span> A</a>
-    <div class="nav-links">
-      <a href="#story">Invitation</a>
-      <a href="#dates">Dates</a>
-      <a href="#calendar">Save</a>
+  <div class="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <span class="loader-flower"></span>
+      <p>Ekshu <em>&amp;</em> Anvita</p>
     </div>
-  </nav>
+  </div>
+
+  <header class="bar">
+    <a class="bar-mark" href="#top" aria-label="Back to the start">E<em>&amp;</em>A</a>
+    <p class="bar-date">Save the date · February 2027</p>
+    <div class="bar-progress" aria-hidden="true"><span></span></div>
+  </header>
 
   <main>
-    <!-- 1 · Hero: the sun sets over a turmeric Gond sky -->
-    <section class="scene hero" id="top" data-scene style="--len:220vh">
+    <!-- 1 · The gatefold: a Jaipur doorway that opens -->
+    <section class="scene gate" id="top" aria-label="Save the date">
       <div class="stage">
-        <div class="band band-top" data-art="band"></div>
-                <div class="hero-sun" data-art="sun" data-from="0" data-to="1"></div>
-        <div class="hero-peacock l" data-art="peacock" data-from="0" data-to=".7"></div>
-        <div class="hero-peacock r" data-art="peacock" data-flip data-from="0" data-to=".7"></div>
-        <div class="hero-copy" data-from="0" data-to=".6">
-          <p class="deva invocation">॥ श्री गणेशाय नमः ॥</p>
-          <p class="kicker"><span class="deva">शुभ विवाह</span> · Save the Date</p>
-          <h1>Ekshu <span class="amp">&amp;</span> Anvita</h1>
-          <p class="sub">Jaipur · 19 &amp; 20 February 2027</p>
+        <div class="gate-hint">
+          <p class="deva">॥ श्री गणेशाय नमः ॥</p>
+          <p class="gate-hint-line">You are invited</p>
         </div>
-        <div class="scroll-cue" data-from="0" data-to=".15">Scroll<span></span></div>
-        <div class="horizon" data-from=".45" data-to="1"><div data-art="sea"></div></div>
+        <div class="card-3d">
+          <div class="card">
+            <div class="card-inner">
+              <img class="art" src="assets/art/inner.svg" alt="" width="900" height="1280">
+              <div class="invite">
+                <p class="deva invite-om">॥ श्री गणेशाय नमः ॥</p>
+                <p class="invite-kicker"><span class="deva">शुभ विवाह</span><i></i>Save the Date</p>
+                <h1 class="invite-names">Ekshu <em>&amp;</em> Anvita</h1>
+                <p class="invite-line">invite you to celebrate the beginning of their forever</p>
+                <p class="invite-place">Jaipur, Rajasthan</p>
+                <p class="invite-dates">19<sup>th</sup> &amp; 20<sup>th</sup> February 2027</p>
+              </div>
+            </div>
+            <div class="flap flap-l">
+              <div class="face front"><img src="assets/art/door.svg" alt="A painted Jaipur doorway with marigold garlands" width="900" height="1280"></div>
+              <div class="face back"><img src="assets/art/flap-left.svg" alt="" width="450" height="1280"></div>
+            </div>
+            <div class="flap flap-r">
+              <div class="face front"><img src="assets/art/door.svg" alt="" width="900" height="1280"></div>
+              <div class="face back"><img src="assets/art/flap-right.svg" alt="" width="450" height="1280"></div>
+            </div>
+          </div>
+        </div>
+        <p class="scroll-cue">Scroll to open<span></span></p>
       </div>
     </section>
 
-    <!-- 2 · The invitation, told over a Gond night sea -->
-    <section class="scene story" id="story" data-scene style="--len:460vh">
+    <!-- 2 · The Pink City -->
+    <section class="scene city" aria-label="Jaipur">
       <div class="stage">
-        <div class="sea" data-art="sea" data-from="0" data-to="1"></div>
-        <div class="story-moon" data-art="moon" data-from="0" data-to="1"></div>
-        <div class="story-fish a" data-art="fish" data-from=".05" data-to=".78"></div>
-        <div class="story-fish b" data-art="fish2" data-flip data-from=".05" data-to=".78"></div>
-        <div class="story-fish c" data-art="fish3" data-from="0" data-to="1"></div>
-        <div class="story-lotus l" data-art="lotus"></div>
-        <div class="story-lotus r" data-art="lotus"></div>
-
-        <div class="chapter" data-from=".02" data-to=".3">
-          <p class="line-lg">In the timeless <em>Pink City</em> of Jaipur,</p>
-          <p class="line-md">where royal traditions meet timeless love,</p>
-        </div>
-        <div class="chapter" data-from=".3" data-to=".58">
-          <p class="line-xl">Ekshu <span class="amp">&amp;</span> Anvita</p>
-        </div>
-        <div class="chapter hold" data-from=".58" data-to="1">
-          <p class="line-md">invite you to celebrate</p>
-          <p class="line-lg">the beginning of their <em>forever.</em></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3 · Pichwai: two adorned cows meet beneath the mango trees -->
-    <section class="scene pichwai" data-scene style="--len:380vh">
-      <div class="stage">
-        <div class="band band-top" data-art="band"></div>
-        <div class="buti" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#buti)"/></svg></div>
-        <div class="tree l" data-art="mangoTree" data-from="0" data-to=".35"></div>
-        <div class="tree r" data-art="mangoTree" data-flip data-from=".05" data-to=".4"></div>
-        <div class="stem" data-from=".15" data-to=".55"><div data-art="lotus"></div><div data-art="lotus"></div><div data-art="lotus"></div></div>
-        <div class="cow l" data-art="cow" data-from=".2" data-to=".7"></div>
-        <div class="cow r" data-art="cow" data-flip data-from=".2" data-to=".7"></div>
-        <div class="meadow" data-art="meadow" data-from=".05" data-to=".4"></div>
-
-        <div class="invite" data-from=".55" data-to=".85">
-          <p class="kicker">Jaipur, Rajasthan</p>
-          <p class="invite-dates">19<sup>th</sup> &amp; 20<sup>th</sup> February 2027</p>
-          <p class="invite-body">Two days of love, laughter, cherished traditions, and celebrations steeped in the royal charm of Rajasthan.</p>
+        <img class="layer city-sky" src="assets/art/jaipur-sky.svg" alt="" width="1600" height="1000">
+        <img class="layer city-kites" src="assets/art/jaipur-kites.svg" alt="" width="1600" height="1000">
+        <img class="layer city-palace" src="assets/art/hawa-mahal.svg" alt="The Hawa Mahal of Jaipur, painted in pink" width="1400" height="1000">
+        <img class="layer city-ground" src="assets/art/jaipur-ground.svg" alt="" width="1600" height="150">
+        <img class="layer city-elephant" src="assets/art/elephant.svg" alt="A decorated elephant" width="500" height="420">
+        <div class="copy city-copy">
+          <p class="city-a split">In the timeless Pink City of Jaipur,</p>
+          <p class="city-b">where royal traditions meet timeless love,</p>
         </div>
       </div>
     </section>
 
-    <!-- 4 · The dates, scrolling sideways like a painted scroll -->
-    <section class="scene dates" id="dates" data-scene data-horizontal>
+    <!-- 3 · The lotus pond -->
+    <section class="scene pond" aria-label="Ekshu and Anvita">
       <div class="stage">
-        <header class="dates-head">
-          <p class="kicker">Please save the dates</p>
-          <h2>Five celebrations, two cities</h2>
-          <p class="dates-note">Venues and timings will follow with the formal invitation.</p>
+        <img class="layer pond-water" src="assets/art/pond-water.svg" alt="" width="1600" height="1000">
+        <img class="layer pond-top" src="assets/art/pond-top.svg" alt="" width="1600" height="360">
+        <img class="layer pond-bottom" src="assets/art/pond-bottom.svg" alt="" width="1600" height="360">
+        <img class="layer fish fish-a" src="assets/art/fish-red.svg" alt="" width="420" height="240">
+        <img class="layer fish fish-b" src="assets/art/fish-blue.svg" alt="" width="420" height="240">
+        <img class="layer fish fish-c" src="assets/art/fish-green.svg" alt="" width="420" height="240">
+        <img class="layer pond-banana pond-banana-l" src="assets/art/banana.svg" alt="" width="520" height="900">
+        <img class="layer pond-banana pond-banana-r" src="assets/art/banana-r.svg" alt="" width="520" height="900">
+        <div class="copy pond-copy">
+          <p class="pond-names split">Ekshu <em>&amp;</em> Anvita</p>
+          <p class="pond-line split">invite you to celebrate the beginning of their forever.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Pichwai: the dates -->
+    <section class="scene pichwai" aria-label="Jaipur, 19 and 20 February 2027">
+      <div class="stage">
+        <img class="layer pw-bg" src="assets/art/pichwai-bg.svg" alt="" width="1600" height="1000">
+        <img class="layer pw-tree pw-tree-l" src="assets/art/mango-tree.svg" alt="" width="520" height="740">
+        <img class="layer pw-tree pw-tree-r" src="assets/art/mango-tree-r.svg" alt="" width="520" height="740">
+        <img class="layer pw-stem" src="assets/art/lotus-stem.svg" alt="" width="180" height="560">
+        <img class="layer pw-cow pw-cow-l" src="assets/art/cow.svg" alt="A Pichwai cow in festive finery" width="470" height="320">
+        <img class="layer pw-cow pw-cow-r" src="assets/art/cow-r.svg" alt="" width="470" height="320">
+        <img class="layer pw-meadow" src="assets/art/meadow.svg" alt="" width="1600" height="330">
+        <div class="pw-card">
+          <p class="eyebrow">Jaipur, Rajasthan</p>
+          <p class="pw-dates">19<sup>th</sup> &amp; 20<sup>th</sup> February 2027</p>
+          <p class="pw-body">Two days of love, laughter, cherished traditions, and celebrations steeped in the royal charm of Rajasthan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · The celebrations: an invitation suite dealt onto the table -->
+    <section class="scene events" id="celebrations" aria-label="The celebrations">
+      <div class="stage">
+        <header class="events-head">
+          <p class="eyebrow">The celebrations</p>
+          <h2 class="split">Five celebrations, two cities</h2>
         </header>
-        <div class="track" data-from="0" data-to="1">
-          <article class="card c-haldi">
-            <div class="card-art"><div data-art="sun"></div></div>
-            <div class="card-body">
-              <p class="card-when">Friday · 19 February 2027</p>
-              <h3>Haldi</h3>
-              <p class="card-where">Morning · Jaipur</p>
-              <p class="card-note">Turmeric, marigolds and a lot of laughter.</p>
-            </div>
+        <div class="deck">
+          <article class="ecard">
+            <div class="ecard-art"><img src="assets/art/card-haldi.svg" alt="A painting of the morning sun, marigolds and parrots" width="800" height="600"></div>
+            <h3>Haldi</h3>
+            <p class="ecard-sub">A morning of turmeric &amp; marigolds</p>
+            <p class="ecard-when">Friday, 19 February 2027 · Morning</p>
+            <p class="ecard-where">Jaipur, Rajasthan</p>
           </article>
-          <article class="card c-sangeet">
-            <div class="card-art"><div data-art="peacock"></div></div>
-            <div class="card-body">
-              <p class="card-when">Friday · 19 February 2027</p>
-              <h3>Sangeet</h3>
-              <p class="card-where">Night · Jaipur</p>
-              <p class="card-note">An evening of music and dance.</p>
-            </div>
+          <article class="ecard">
+            <div class="ecard-art"><img src="assets/art/card-sangeet.svg" alt="A painting of a peacock dancing under the moon" width="800" height="600"></div>
+            <h3>Sangeet</h3>
+            <p class="ecard-sub">An evening of music &amp; dance</p>
+            <p class="ecard-when">Friday, 19 February 2027 · Night</p>
+            <p class="ecard-where">Jaipur, Rajasthan</p>
           </article>
-          <article class="card c-phere">
-            <div class="card-art"><div data-art="agni"></div></div>
-            <div class="card-body">
-              <p class="card-when">Saturday · 20 February 2027</p>
-              <h3>Phere</h3>
-              <p class="card-where">Afternoon · Jaipur</p>
-              <p class="card-note">Seven vows around the sacred fire.</p>
-            </div>
+          <article class="ecard">
+            <div class="ecard-art"><img src="assets/art/card-phere.svg" alt="A painting of the wedding mandap and sacred fire" width="800" height="600"></div>
+            <h3>Phere</h3>
+            <p class="ecard-sub">Seven vows around the sacred fire</p>
+            <p class="ecard-when">Saturday, 20 February 2027 · Afternoon</p>
+            <p class="ecard-where">Jaipur, Rajasthan</p>
           </article>
-          <article class="card c-reception">
-            <div class="card-art"><div data-art="lovebirds"></div></div>
-            <div class="card-body">
-              <p class="card-when">Saturday · 20 February 2027</p>
-              <h3>Reception</h3>
-              <p class="card-where">Night · Jaipur</p>
-              <p class="card-note">An evening to celebrate the newlyweds.</p>
-            </div>
+          <article class="ecard">
+            <div class="ecard-art"><img src="assets/art/card-reception.svg" alt="A painting of two decorated elephants under a starry sky" width="800" height="600"></div>
+            <h3>Reception</h3>
+            <p class="ecard-sub">An evening with the newlyweds</p>
+            <p class="ecard-when">Saturday, 20 February 2027 · Night</p>
+            <p class="ecard-where">Jaipur, Rajasthan</p>
           </article>
-          <article class="card c-jabalpur">
-            <div class="card-art"><div data-art="fish"></div></div>
-            <div class="card-body">
-              <p class="card-when">Friday · 26 February 2027</p>
-              <h3>Reception</h3>
-              <p class="card-where">Jabalpur, Madhya Pradesh</p>
-              <p class="card-note">Celebrating with family and friends in Jabalpur.</p>
-            </div>
+          <article class="ecard">
+            <div class="ecard-art"><img src="assets/art/card-jabalpur.svg" alt="A painting of the Narmada river and its marble rocks" width="800" height="600"></div>
+            <h3>Reception</h3>
+            <p class="ecard-sub">Celebrating with family &amp; friends</p>
+            <p class="ecard-when">Friday, 26 February 2027</p>
+            <p class="ecard-where">Jabalpur, Madhya Pradesh</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 5 · Add to calendar -->
-    <section class="calendar" id="calendar">
-      <div class="band" data-art="band"></div>
-      <div class="calendar-inner reveal">
-        <p class="kicker">Mark your calendars</p>
-        <h2>As we embark on this beautiful new chapter,</h2>
-        <p class="lede">we would be delighted to have you join us for a celebration close to our hearts.</p>
-        <div class="cal-buttons">
-          <button type="button" class="cal-btn" data-cal="jaipur">
-            <span class="cal-day">19–20</span><span class="cal-mon">Feb 2027</span><span class="cal-city">Jaipur</span><span class="cal-add">Add to calendar</span>
+    <!-- 6 · Save the dates -->
+    <section class="save" id="save" aria-label="Please save the dates">
+      <img class="save-parrots reveal" src="assets/art/parrots.svg" alt="Two parrots on a flowering branch" width="600" height="520" loading="lazy">
+      <div class="save-inner">
+        <p class="eyebrow reveal">Please save the dates!</p>
+        <h2 class="save-title split">As we embark on this beautiful new chapter, we would be delighted to have you join us for a celebration close to our hearts.</h2>
+        <p class="save-note reveal">A formal invitation, featuring the complete itinerary and details of the celebrations, will be shared with you soon.</p>
+        <div class="stamps reveal">
+          <button type="button" class="stamp" data-cal="jaipur">
+            <span class="stamp-city">Jaipur</span>
+            <span class="stamp-date">19–20</span>
+            <span class="stamp-month">February 2027</span>
+            <span class="stamp-add">Add to calendar</span>
           </button>
-          <button type="button" class="cal-btn" data-cal="jabalpur">
-            <span class="cal-day">26</span><span class="cal-mon">Feb 2027</span><span class="cal-city">Jabalpur · Reception</span><span class="cal-add">Add to calendar</span>
+          <button type="button" class="stamp" data-cal="jabalpur">
+            <span class="stamp-city">Jabalpur</span>
+            <span class="stamp-date">26</span>
+            <span class="stamp-month">February 2027</span>
+            <span class="stamp-add">Add to calendar</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 6 · Finale: the Gond tree of life -->
-    <section class="finale">
-      <div class="finale-tree reveal" data-art="treeOfLife"></div>
-      <div class="finale-copy reveal">
-        <p class="lede">Until then, mark your calendars and get ready for a little Rajasthani grandeur as we celebrate in the royal heart of Rajasthan.</p>
-        <p class="signoff">With love,</p>
-        <p class="names">Ekshu <span class="amp">&amp;</span> Anvita</p>
-        <p class="motto">Two hearts. One forever. A royal celebration.</p>
+    <!-- 7 · Sign-off: two birds, one sky -->
+    <section class="end" aria-label="With love">
+      <div class="end-birds"><img src="assets/art/bird-pair.svg" alt="Two birds circling each other" width="900" height="1000" loading="lazy"></div>
+      <div class="end-copy">
+        <p class="end-lede reveal">Until then, mark your calendars and get ready for a little Rajasthani grandeur as we celebrate in the royal heart of Rajasthan.</p>
+        <p class="end-with reveal">With love,</p>
+        <p class="end-names split">Ekshu <em>&amp;</em> Anvita</p>
+        <p class="end-motto reveal">Two hearts. One forever. A royal celebration.</p>
       </div>
-      <div class="band" data-art="band"></div>
     </section>
   </main>
 
-  <script src="assets/art.js"></script>
-  <script src="assets/main.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>
