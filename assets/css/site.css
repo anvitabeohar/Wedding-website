@@ -4,15 +4,15 @@
 @font-face { font-family: 'Tiro Devanagari Hindi'; src: url('../fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2') format('woff2'); font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
 
 :root {
-  --ink: #1c0a07;
+  --ink: #1b0c08;
   --cream: #FFFBF2;
-  --rose: #C8316E;
+  --rose: #D24A7E;
   --caps: 'Italiana', Georgia, serif;
   --script: 'Pinyon Script', Georgia, cursive;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-snap-type: y mandatory; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ink); color: var(--cream); font-family: var(--caps); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 h1, h2, p { margin: 0; font-weight: 400; }
 img { display: block; }
@@ -24,10 +24,10 @@ sup { font-size: .55em; text-transform: lowercase; }
 .caps.big { font-size: clamp(20px, 2.4vw, 34px); letter-spacing: .08em; }
 .caps.small { font-size: clamp(12px, 1.05vw, 15px); letter-spacing: .24em; }
 .script { font-family: var(--script); font-size: clamp(28px, 3.2vw, 48px); line-height: 1.2; }
-.copy, .e-copy { text-shadow: 0 1px 14px rgba(20, 16, 10, .55), 0 0 2px rgba(20, 16, 10, .35); }
+.hero-copy, .chapter { text-shadow: 0 1px 16px rgba(10, 4, 2, .75), 0 0 2px rgba(10, 4, 2, .5); }
 
 /* ---------- loader ---------- */
-.loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--ink); transition: opacity 1s ease, visibility 1s; }
+.loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--ink); transition: opacity 1.2s ease, visibility 1.2s; }
 .loader.done { opacity: 0; visibility: hidden; }
 .loader p { font-family: var(--caps); letter-spacing: .3em; text-transform: uppercase; font-size: 15px; opacity: .8; animation: breathe 1.8s ease-in-out infinite; }
 .loader span { font-family: var(--script); text-transform: none; letter-spacing: 0; font-size: 1.5em; margin: 0 .3em; }
@@ -38,62 +38,50 @@ sup { font-size: .55em; text-transform: lowercase; }
 .bar-mark { font-family: var(--caps); font-size: 20px; letter-spacing: .16em; text-shadow: 0 1px 10px rgba(0, 0, 0, .5); }
 .bar-mark span { font-family: var(--script); letter-spacing: 0; font-size: 1.2em; margin: 0 .1em; }
 .dots { display: flex; gap: 12px; }
-.dots a { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--cream); opacity: .7; transition: background .3s, opacity .3s; box-shadow: 0 0 6px rgba(0, 0, 0, .4); }
+.dots a { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--cream); opacity: .7; transition: background .3s, opacity .3s; }
 .dots a.on { background: var(--cream); opacity: 1; }
 
-/* ---------- hero: the painting fills the screen ---------- */
-.hero { position: relative; height: 200vh; height: 200svh; }
-.snap { position: absolute; left: 0; top: 0; width: 1px; height: 1px; scroll-snap-align: start; }
-.snap-end { top: 100vh; top: 100svh; }
-.hero .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.hero-blur, .e-blur {
-  /* the painting itself, blurred and dimmed, fills whatever space the full painting leaves */
-  position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover;
-  filter: blur(38px) saturate(1.1) brightness(.62);
-}
-.painting {
-  /* the whole painting is always visible: as large as fits, centred */
-  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
-  width: min(100vw, 100svh * 1156 / 1520); aspect-ratio: 1156 / 1520;
-  overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
-}
-.p-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.p-hand { position: absolute; height: auto; will-change: transform; }
-.p-left { left: -27.68%; top: 38.95%; width: 69.38%; }
-.p-right { left: 44.29%; top: 38.68%; width: 83.39%; }
-.scrim { position: absolute; inset: 0; background: linear-gradient(rgba(30, 24, 12, .28), transparent 30%, transparent 55%, rgba(30, 24, 12, .42)); pointer-events: none; }
-.copy { position: absolute; left: 16px; right: 16px; text-align: center; }
-.p-top { top: max(9svh, 70px); }
-.p-bottom { bottom: 7svh; display: grid; gap: .5em; }
+/* ---------- 3D mode: a fixed canvas, a tall spacer to scroll, text chapters overlaid ---------- */
+.world { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; }
+html:not(.three) .world, html:not(.three) .spacer { display: none; }
+/* candle-lit vignette and a soft band behind the titles */
+html.three body::before { content: ''; position: fixed; inset: 0; z-index: 5; pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 85% at 50% 55%, transparent 45%, rgba(20, 8, 4, .78) 100%),
+    linear-gradient(rgba(20, 8, 4, .55), transparent 32%, transparent 78%, rgba(20, 8, 4, .5)); }
+html.three .chapters { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+html.three .fb-art { display: none; }
+
+.hero-copy .top { position: absolute; left: 16px; right: 16px; top: max(9svh, 72px); text-align: center; }
+.hero-copy .bottom { position: absolute; left: 16px; right: 16px; bottom: 8svh; text-align: center; display: grid; gap: .5em; opacity: 0; }
 .om { font-family: 'Tiro Devanagari Hindi', serif; font-size: clamp(13px, 1.2vw, 17px); opacity: .92; }
-.save { color: var(--rose); text-shadow: 0 0 12px rgba(255, 245, 225, .8), 0 0 2px rgba(255, 245, 225, .9); margin-top: .4em; }
+.save { color: var(--rose); text-shadow: 0 0 14px rgba(255, 240, 220, .6); margin-top: .4em; }
 .names { font-family: var(--caps); font-size: clamp(40px, 7vw, 108px); letter-spacing: .06em; text-transform: uppercase; line-height: 1.05; margin-top: .1em; }
 .names span { font-family: var(--script); text-transform: none; letter-spacing: 0; font-size: .7em; margin: 0 .22em; }
-.formal { font-size: clamp(22px, 2.2vw, 32px); margin-top: .4em; }
-.scroll-cue { position: absolute; left: 50%; bottom: 2svh; translate: -50% 0; font-size: 11px; letter-spacing: .4em; text-transform: uppercase; display: grid; justify-items: center; gap: 8px; opacity: .85; }
+.formal { font-size: clamp(22px, 2.2vw, 32px); margin-top: .3em; }
+.scroll-cue { position: absolute; left: 50%; bottom: 2svh; translate: -50% 0; white-space: nowrap; font-size: 11px; letter-spacing: .4em; text-transform: uppercase; display: grid; justify-items: center; gap: 8px; opacity: .85; }
 .scroll-cue span { width: 1px; height: 26px; background: linear-gradient(var(--cream), transparent); animation: drip 2s ease-in-out infinite; transform-origin: top; }
+html.three .hero-copy .bottom ~ .scroll-cue { transition: opacity .4s; }
 
-/* ---------- events: one full-screen painting per scroll ---------- */
-.event { position: relative; height: 100vh; height: 100svh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
-.e-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; will-change: transform; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .45)); }
-.event::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(20, 12, 6, .62)); pointer-events: none; }
-.e-copy { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 9svh; text-align: center; display: grid; gap: .45em; }
-.e-copy h2 { font-family: var(--caps); font-size: clamp(56px, 9vw, 140px); letter-spacing: .08em; text-transform: uppercase; line-height: 1; }
-.cal { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 1.4em; }
+html.three .chapter {
+  position: absolute; left: 16px; right: 16px; top: max(10svh, 76px); text-align: center; display: grid; gap: .45em;
+  opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+html.three .chapter.on { opacity: 1; transform: none; }
+html.three .chapter .cal { pointer-events: auto; }
+.chapter h2 { font-family: var(--caps); font-size: clamp(52px, 8vw, 128px); letter-spacing: .08em; line-height: 1; }
+.cal { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: .8em; }
 .cal button { cursor: pointer; background: rgba(255, 251, 242, .12); border: 1px solid rgba(255, 251, 242, .7); border-radius: 99px; padding: 10px 18px; font-family: var(--caps); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; backdrop-filter: blur(4px); transition: background .3s, color .3s; }
 .cal button:hover { background: var(--cream); color: var(--ink); text-shadow: none; }
+/* the calendar buttons sit at the bottom in the last scene, clear of the painting's centre */
+html.three #jabalpur .cal { position: fixed; left: 16px; right: 16px; bottom: 5svh; }
 
+/* ---------- fallback (no WebGL or reduced motion): a calm stack of paintings ---------- */
+html.fallback .hero-copy, html.fallback .chapter { position: relative; min-height: 100svh; display: grid; align-content: start; justify-items: center; gap: .5em; padding: 90px 16px 40px; text-align: center; }
+html.fallback .hero-copy .top, html.fallback .hero-copy .bottom { position: static; opacity: 1; }
+html.fallback .scroll-cue { display: none; }
+html.fallback .fb-art { width: min(92vw, 70svh); height: auto; margin-top: 1.2em; box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
 
 @keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { opacity: 0; } }
 @keyframes breathe { 50% { opacity: .35; } }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  html { scroll-snap-type: none; }
-}
-html.static .hero { height: 100vh; height: 100svh; }
-html.static .p-left { translate: 5% 0; }
-
-/* Reception: the twirling lehenga is at the bottom, so the words sit at the top */
-#reception .e-copy { bottom: auto; top: max(11svh, 80px); }
-#reception::after { background: linear-gradient(rgba(20, 12, 6, .6), transparent 45%); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

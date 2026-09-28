@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ekshu &amp; Anvita · Save the Date</title>
   <meta name="description" content="Ekshu &amp; Anvita are getting married. Jaipur, Rajasthan · 19th &amp; 20th February 2027. Reception in Jabalpur · 26th February 2027.">
-  <meta name="theme-color" content="#1c0a07">
+  <meta name="theme-color" content="#1b0c08">
   <meta name="robots" content="noindex, nofollow">
   <meta property="og:title" content="Ekshu &amp; Anvita · Save the Date">
   <meta property="og:description" content="Jaipur, Rajasthan · 19th &amp; 20th February 2027">
   <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/hands-bg.webp" as="image">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -20,7 +19,7 @@
   <header class="bar">
     <a class="bar-mark" href="#top" aria-label="Back to the start">E<span>&amp;</span>A</a>
     <nav class="dots" aria-label="Sections">
-      <a href="#top" aria-label="Save the date"></a>
+      <a href="#top" aria-label="Save the date" class="on"></a>
       <a href="#haldi" aria-label="Haldi"></a>
       <a href="#sangeet" aria-label="Sangeet"></a>
       <a href="#phere" aria-label="Phere"></a>
@@ -29,98 +28,74 @@
     </nav>
   </header>
 
-  <main>
-    <!-- Save the date: two hands, one holding a lotus, come together on the first scroll -->
-    <section class="hero" id="top" aria-label="Save the date">
-      <span class="snap" aria-hidden="true"></span>
-      <span class="snap snap-end" aria-hidden="true"></span>
-      <div class="stage">
-        <img class="hero-blur" src="assets/img/hands-bg.webp" alt="" aria-hidden="true">
-        <div class="painting">
-          <img class="p-bg" src="assets/img/hands-bg.webp" alt="An oil painting of a river at dusk" width="1156" height="1520">
-          <img class="p-hand p-left" src="assets/img/hand-left.webp" alt="A hand offering a pink lotus" width="802" height="352">
-          <img class="p-hand p-right" src="assets/img/hand-right.webp" alt="A hand reaching to receive it" width="964" height="186">
-        </div>
-        <div class="scrim" aria-hidden="true"></div>
-        <div class="copy p-top">
-          <p class="om">॥ श्री गणेशाय नमः ॥</p>
-          <p class="script save">Save the Date</p>
-          <h1 class="names">Ekshu<span>&amp;</span>Anvita</h1>
-        </div>
-        <div class="copy p-bottom">
-          <p class="script">are getting married!</p>
-          <p class="caps big">19<sup>th</sup> &amp; 20<sup>th</sup> February 2027</p>
-          <p class="caps">Jaipur, Rajasthan</p>
-          <p class="caps small">Reception · 26<sup>th</sup> February 2027 · Jabalpur</p>
-          <p class="script formal">Formal invitation to follow</p>
-        </div>
-        <p class="scroll-cue">Scroll<span></span></p>
+  <!-- the 3D walk-through; text chapters float above it -->
+  <canvas class="world" aria-hidden="true"></canvas>
+  <div class="spacer" aria-hidden="true"></div>
+
+  <main class="chapters">
+    <section class="hero-copy" id="top" aria-label="Save the date">
+      <div class="top">
+        <p class="om">॥ श्री गणेशाय नमः ॥</p>
+        <p class="script save">Save the Date</p>
+        <h1 class="names">Ekshu<span>&amp;</span>Anvita</h1>
       </div>
+      <div class="bottom">
+        <p class="script">are getting married!</p>
+        <p class="caps big">19<sup>th</sup> &amp; 20<sup>th</sup> February 2027</p>
+        <p class="caps">Jaipur, Rajasthan</p>
+        <p class="caps small">Reception · 26<sup>th</sup> February 2027 · Jabalpur</p>
+        <p class="script formal">Formal invitation to follow</p>
+      </div>
+      <p class="scroll-cue">Scroll to go deeper<span></span></p>
+      <img class="fb-art" src="assets/img/oil-card-hands.webp" alt="An oil painting of two hands meeting over a lotus" loading="lazy">
     </section>
 
-    <!-- One event per scroll -->
-    <section class="event" id="haldi" aria-label="Haldi">
-      <img class="e-blur" src="assets/img/oil-haldi-tall.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="e-art" src="assets/img/oil-haldi-tall.webp" alt="An oil painting of the couple's haldi-covered hands" width="1200" height="1600">
-      <div class="e-copy">
-        <p class="caps small">Friday · 19<sup>th</sup> February 2027 · Morning</p>
-        <h2>Haldi</h2>
-        <p class="script">a morning of turmeric &amp; marigolds</p>
-        <p class="caps small">Jaipur, Rajasthan</p>
-      </div>
+    <section class="chapter" id="haldi" data-at="1.6" aria-label="Haldi">
+      <p class="caps small">Friday · 19<sup>th</sup> February 2027 · Morning</p>
+      <h2 data-scramble>HALDI</h2>
+      <p class="script">a morning of turmeric &amp; marigolds</p>
+      <p class="caps small">Jaipur, Rajasthan</p>
+      <img class="fb-art" src="assets/img/oil-haldi-tall.webp" alt="An oil painting of the couple's haldi-covered hands" loading="lazy">
     </section>
 
-    <section class="event" id="sangeet" aria-label="Sangeet">
-      <img class="e-blur" src="assets/img/oil-card-sangeet.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="e-art" src="assets/img/oil-card-sangeet.webp" alt="An oil painting of a peacock on a flowering tree" width="1600" height="2296" loading="lazy">
-      <div class="e-copy">
-        <p class="caps small">Friday · 19<sup>th</sup> February 2027 · Night</p>
-        <h2>Sangeet</h2>
-        <p class="script">an evening of music &amp; dance</p>
-        <p class="caps small">Jaipur, Rajasthan</p>
-      </div>
+    <section class="chapter" id="sangeet" data-at="2.6" aria-label="Sangeet">
+      <p class="caps small">Friday · 19<sup>th</sup> February 2027 · Night</p>
+      <h2 data-scramble>SANGEET</h2>
+      <p class="script">an evening of music &amp; dance</p>
+      <p class="caps small">Jaipur, Rajasthan</p>
+      <img class="fb-art" src="assets/img/oil-card-sangeet.webp" alt="An oil painting of a peacock on a flowering tree" loading="lazy">
     </section>
 
-    <section class="event" id="phere" aria-label="Phere">
-      <img class="e-blur" src="assets/img/oil-card-phere.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="e-art" src="assets/img/oil-card-phere.webp" alt="An oil painting of the couple at their phere" width="1600" height="1200" loading="lazy">
-      <div class="e-copy">
-        <p class="caps small">Saturday · 20<sup>th</sup> February 2027 · Afternoon</p>
-        <h2>Phere</h2>
-        <p class="script">seven vows around the sacred fire</p>
-        <p class="caps small">Jaipur, Rajasthan</p>
-      </div>
+    <section class="chapter" id="phere" data-at="3.6" aria-label="Phere">
+      <p class="caps small">Saturday · 20<sup>th</sup> February 2027 · Afternoon</p>
+      <h2 data-scramble>PHERE</h2>
+      <p class="script">seven vows around the sacred fire</p>
+      <p class="caps small">Jaipur, Rajasthan</p>
+      <img class="fb-art" src="assets/img/oil-card-phere.webp" alt="An oil painting of the couple at their phere" loading="lazy">
     </section>
 
-    <section class="event" id="reception" aria-label="Reception, Jaipur">
-      <img class="e-blur" src="assets/img/oil-reception-tall.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="e-art" src="assets/img/oil-reception-tall.webp" alt="An oil painting of the bride twirling in a shower of rose petals as the groom watches" width="1200" height="1800" loading="lazy">
-      <div class="e-copy">
-        <p class="caps small">Saturday · 20<sup>th</sup> February 2027 · Night</p>
-        <h2>Reception</h2>
-        <p class="script">an evening with the newlyweds</p>
-        <p class="caps small">Jaipur, Rajasthan</p>
-      </div>
+    <section class="chapter" id="reception" data-at="4.6" aria-label="Reception, Jaipur">
+      <p class="caps small">Saturday · 20<sup>th</sup> February 2027 · Night</p>
+      <h2 data-scramble>RECEPTION</h2>
+      <p class="script">an evening with the newlyweds</p>
+      <p class="caps small">Jaipur, Rajasthan</p>
+      <img class="fb-art" src="assets/img/oil-reception-tall.webp" alt="An oil painting of the bride twirling in rose petals as the groom watches" loading="lazy">
     </section>
 
-    <section class="event" id="jabalpur" aria-label="Reception, Jabalpur">
-      <img class="e-blur" src="assets/img/oil-card-jabalpur.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="e-art" src="assets/img/oil-card-jabalpur.webp" alt="An oil painting of two deer beneath trees" width="1600" height="2478" loading="lazy">
-      <div class="e-copy">
-        <p class="caps small">Friday · 26<sup>th</sup> February 2027</p>
-        <h2>Reception</h2>
-        <p class="script">celebrating with family &amp; friends</p>
-        <p class="caps small">Jabalpur, Madhya Pradesh</p>
-        <div class="cal">
-          <button type="button" data-cal="jaipur">Add Jaipur to calendar</button>
-          <button type="button" data-cal="jabalpur">Add Jabalpur to calendar</button>
-        </div>
+    <section class="chapter" id="jabalpur" data-at="5.6" aria-label="Reception, Jabalpur">
+      <p class="caps small">Friday · 26<sup>th</sup> February 2027</p>
+      <h2 data-scramble>RECEPTION</h2>
+      <p class="script">celebrating with family &amp; friends</p>
+      <p class="caps small">Jabalpur, Madhya Pradesh</p>
+      <div class="cal">
+        <button type="button" data-cal="jaipur">Add Jaipur to calendar</button>
+        <button type="button" data-cal="jabalpur">Add Jabalpur to calendar</button>
       </div>
+      <img class="fb-art" src="assets/img/oil-card-jabalpur.webp" alt="An oil painting of two deer beneath trees" loading="lazy">
     </section>
   </main>
 
-  <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/calendar.js"></script>
+  <script type="module" src="assets/js/scene.js"></script>
 </body>
 </html>

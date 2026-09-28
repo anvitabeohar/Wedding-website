@@ -80,7 +80,7 @@ def layer(mask, pad_left=0, pad_right=0):
 S2 = 2   # deliver at 2x
 def up(img): return img.resize((img.width * S2, img.height * S2), Image.LANCZOS)
 up(Image.fromarray(bg)).save(f'{prev}/bg.png')
-L, lpos = layer(left, pad_left=160); R, rpos = layer(right, pad_right=160)
+L, lpos = layer(left, pad_left=700); R, rpos = layer(right, pad_right=700)
 up(L).save(f'{out}/hand-left.webp', quality=90, method=6); up(R).save(f'{out}/hand-right.webp', quality=90, method=6)
 print('card', w * S2, h * S2, 'left', lpos, L.size, 'right', rpos, R.size)
 # preview of masks
