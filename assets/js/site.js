@@ -50,8 +50,8 @@
     loader.classList.add('done');
     lenis && lenis.start();
     ScrollTrigger.refresh();
-    gsap.from('.gate .card-3d', { y: 60, opacity: 0, duration: 1.6, ease: 'power3.out', delay: 0.2 });
-    gsap.from('.gate-hint > *', { y: 16, opacity: 0, duration: 1.2, stagger: 0.12, ease: 'power3.out', delay: 0.45 });
+    gsap.from('.painting', { y: 50, opacity: 0, duration: 1.8, ease: 'power3.out', delay: 0.15 });
+    gsap.from('.p-top > *', { y: 18, opacity: 0, duration: 1.4, stagger: 0.15, ease: 'power3.out', delay: 0.7 });
   });
 
   gsap.to('.bar-progress span', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
@@ -79,17 +79,17 @@
     });
   });
 
-  /* ---------- 1 · the gatefold opens ---------- */
-  gsap.set('.invite > *', { opacity: 0, y: 22 });
+  /* ---------- 1 · the hands come together ---------- */
+  // Start apart; as you scroll the lotus is offered and the other hand reaches in to meet it.
+  gsap.set('.p-left', { xPercent: -34, yPercent: 6, rotation: -3 });
+  gsap.set('.p-right', { xPercent: 30, yPercent: -8, rotation: 2 });
+  gsap.set('.p-bottom > *', { opacity: 0, y: 20 });
   sceneTl('.gate')
-    .to('.gate-hint, .scroll-cue', { opacity: 0, y: -24, duration: 0.1 }, 0)
-    .to('.flap-l', { rotateY: -172, duration: 0.5, ease: 'power1.inOut' }, 0.03)
-    .to('.flap-r', { rotateY: 172, duration: 0.5, ease: 'power1.inOut' }, 0.03)
-    .to('.flap .face', { '--shade': 1, duration: 0.25, ease: 'power1.in' }, 0.03)
-    .to('.flap .face', { '--shade': 0.15, duration: 0.25, ease: 'power1.out' }, 0.28)
-    .to('.card', { scale: () => (small() ? 0.94 : 0.9), duration: 0.5, ease: 'power1.inOut' }, 0.03)
-    .to('.invite > *', { opacity: 1, y: 0, duration: 0.14, stagger: 0.035, ease: 'power2.out' }, 0.36)
-    .to('.card', { scale: () => (small() ? 1 : 0.96), y: () => -innerHeight * 0.02, duration: 0.3, ease: 'power1.inOut' }, 0.7);
+    .to('.scroll-cue', { opacity: 0, duration: 0.08 }, 0)
+    .to('.p-bg', { scale: 1.06, duration: 1, ease: 'none' }, 0)
+    .to('.p-left', { xPercent: 5, yPercent: 0, rotation: 0, duration: 0.55, ease: 'power2.inOut' }, 0.02)
+    .to('.p-right', { xPercent: 0, yPercent: 0, rotation: 0, duration: 0.6, ease: 'power2.inOut' }, 0.04)
+    .to('.p-bottom > *', { opacity: 1, y: 0, duration: 0.14, stagger: 0.05, ease: 'power2.out' }, 0.5);
 
   /* ---------- 2 · the Pink City ---------- */
   sceneTl('.city')

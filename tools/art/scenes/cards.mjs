@@ -306,3 +306,50 @@ export function cards() {
     'card-jabalpur': jabalpur(),
   };
 }
+
+/* ---------------- Phere backdrop (the couple is composited on top, then oil-painted) ---------------- */
+import { lotus as lotusFlower, lilyPad } from '../lib/creatures.mjs';
+import { jaalPattern } from '../lib/motifs.mjs';
+
+export function phereBackdrop() {
+  const W2 = 1600, H2 = 1200;
+  const doc = new Doc(W2, H2, { id: 'pb' });
+  const r = rng(801);
+  const { brass, flame, glow } = brassDefs(doc);
+  const gold = foilDefs(doc, W2, H2);
+  const jaal = jaalPattern(doc, { w: 80, h: 104, opacity: 0.35, color: C.gold, flower: C.gold });
+  doc.def(`<radialGradient id="pbLight" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#E0664E"/><stop offset=".55" stop-color="#9E2A33"/><stop offset="1" stop-color="#5A1422"/></radialGradient>`);
+  let s = fill(lineD(rect(0, 0, W2, H2), true), 'url(#pbLight)') + fill(lineD(rect(0, 0, W2, H2), true), jaal);
+  // canopy with toran and jasmine strands
+  s += fill(lineD(rect(0, 0, W2, 90), true), C.maroonDeep) + fill(resample([[0, 46], [W2, 46]], 26).map(([x, y]) => dotD(x, y, 4)).join(''), gold);
+  let fringe = '';
+  for (let x = 0; x < W2; x += 40) fringe += `M${x} 90a20 20 0 0 0 40 0Z`;
+  s += fill(fringe, C.marigold);
+  for (let i = 0; i < 8; i++) s += garland([i * 200, 96], [(i + 1) * 200, 96], 40, { r: 11, pattern: 'ooy', rand: r });
+  for (let x = 30; x < W2; x += 36) if (x < 470 || x > 1130) s += jasmineStrand(x, 100, 120 + Math.abs(Math.sin(x)) * 90, { rand: r, accent: 4 });
+  // banana plants framing
+  s += bananaPlant(doc, 110, 1140, 1.15, { rand: r }) + bananaPlant(doc, 1490, 1140, 1.15, { rand: r });
+  // floor and lotus pond band
+  s += fill(lineD([[0, 930], [W2, 930], [W2, H2], [0, H2]], true), '#7A1A26') + fill(dotsIn([[0, 930], [W2, 930], [W2, 1040], [0, 1040]], { spacing: 26, r: 2.4, rand: r }), '#D9546E', 'opacity=".6"');
+  s += fill(lineD([[0, 1040], [W2, 1040], [W2, H2], [0, H2]], true), '#1E3A5F');
+  let waves = '';
+  for (let y = 1060; y < H2; y += 22) for (let x = r() * 30; x < W2; x += 60) waves += `M${F(x)} ${F(y)}q15 -9 30 0`;
+  s += line(waves, '#6F97C4', 2);
+  for (let i = 0; i < 14; i++) {
+    const x = 60 + i * 112 + r.jit(20);
+    s += lilyPad(doc, x + 40, 1150, 60, 22, { rand: r });
+    s += line(lineD([[x, 1150], [x, 1090]]), C.leafDark, 4) + lotusFlower(doc, x, 1090, 0.9, { tone: i % 2 });
+  }
+  // sacred fire and kalash on the left, diya on the right
+  s += fill(dotD(330, 840, 160), glow);
+  const fx = 330, fy = 900;
+  s += fill(`M${fx} ${fy - 200}C${fx + 36} ${fy - 140} ${fx + 86} ${fy - 110} ${fx + 82} ${fy - 50}C${fx + 80} ${fy - 10} ${fx + 44} ${fy} ${fx} ${fy}C${fx - 44} ${fy} ${fx - 80} ${fy - 10} ${fx - 82} ${fy - 50}C${fx - 86} ${fy - 110} ${fx - 36} ${fy - 140} ${fx} ${fy - 200}Z`, C.red);
+  s += fill(`M${fx} ${fy - 136}C${fx + 24} ${fy - 94} ${fx + 56} ${fy - 76} ${fx + 52} ${fy - 38}C${fx + 50} ${fy - 10} ${fx + 26} ${fy - 2} ${fx} ${fy - 2}C${fx - 26} ${fy - 2} ${fx - 50} ${fy - 10} ${fx - 52} ${fy - 38}C${fx - 56} ${fy - 76} ${fx - 24} ${fy - 94} ${fx} ${fy - 136}Z`, C.marigold);
+  const kund = [[fx - 110, fy - 6], [fx + 110, fy - 6], [fx + 86, fy + 64], [fx - 86, fy + 64]];
+  const ks = shape(kund, { fill: C.maroon, sw: 2 });
+  s += ks.fillOnly + doc.clipped(ks.d, line(scaleArcs(kund, { size: 22, rings: 2 }), C.marigold, 1.6)) + ks.strokeOnly;
+  s += kalash(1300, 1000, 120, { brass, rand: r });
+  s += fill(dashFieldIn(rect(0, 100, W2, 820), { spacing: 90, dash: 7, w: 3, angle: 0.6, rand: r, margin: 0 }), gold, 'opacity=".5"');
+  doc.add(s);
+  return String(doc);
+}

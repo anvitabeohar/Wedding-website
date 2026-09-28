@@ -4,9 +4,9 @@ import { door } from './scenes/door.mjs';
 import { inner, flaps } from './scenes/inner.mjs';
 import { jaipur, pond, pichwai } from './scenes/story.mjs';
 import { botanicals } from './scenes/botanicals.mjs';
-import { cards } from './scenes/cards.mjs';
+import { cards, phereBackdrop } from './scenes/cards.mjs';
 
-const SCENES = { door, inner, flaps, jaipur, pond, pichwai, botanicals, cards };
+const SCENES = { door, inner, flaps, jaipur, pond, pichwai, botanicals, cards, 'phere-backdrop': phereBackdrop };
 
 // Mirror an SVG horizontally (for right-hand copies of trees, cows and plants).
 function mirror(svg) {

@@ -15,6 +15,8 @@ const fonts = {
     'cormorant-garamond-latin-600-normal',
   ],
   'tiro-devanagari-hindi': ['tiro-devanagari-hindi-devanagari-400-normal'],
+  italiana: ['italiana-latin-400-normal'],
+  'pinyon-script': ['pinyon-script-latin-400-normal'],
 };
 for (const [pkg, files] of Object.entries(fonts)) {
   for (const f of files) copy(`${nm}/@fontsource/${pkg}/files/${f}.woff2`, `assets/fonts/${f}.woff2`);
