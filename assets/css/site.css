@@ -92,3 +92,7 @@ sup { font-size: .55em; text-transform: lowercase; }
 }
 html.static .hero { height: 100vh; height: 100svh; }
 html.static .p-left { translate: 5% 0; }
+
+/* Reception: the twirling lehenga is at the bottom, so the words sit at the top */
+#reception .e-copy { bottom: auto; top: max(11svh, 80px); }
+#reception::after { background: linear-gradient(rgba(20, 12, 6, .6), transparent 45%); }
