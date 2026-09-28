@@ -46,7 +46,7 @@
 
   // each event: the painting settles as it arrives, the words rise in once it's in view
   gsap.utils.toArray('.event').forEach((ev) => {
-    gsap.fromTo(ev.querySelector('.e-art'), { scale: 1.14 }, {
+    gsap.fromTo(ev.querySelector('.e-art'), { scale: 1.06 }, {
       scale: 1, ease: 'none',
       scrollTrigger: { trigger: ev, start: 'top bottom', end: 'top top', scrub: true },
     });
