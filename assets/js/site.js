@@ -1,178 +1,70 @@
 /*
- * Scroll choreography. Each .scene is a tall section whose .stage sticks to the viewport;
- * a scrubbed GSAP timeline plays across the scroll range until the next scene slides over it.
+ * Hero: the two hands are scrubbed together across the first 100vh of scroll (the hero is 200vh
+ * tall with a sticky stage and snap points at its start and end). After that, every event is a
+ * full-screen painting and CSS scroll-snap moves one event per scroll.
  */
 (() => {
   const html = document.documentElement;
   const loader = document.querySelector('.loader');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const small = () => innerWidth <= 900;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const decode = (img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
 
   setupCalendar();
+  setupDots();
+
+  const ready = Promise.race([Promise.all([document.fonts.ready, ...[...document.querySelectorAll('.hero img')].map(decode)]), wait(6000)]);
 
   if (reduced || !window.gsap || !window.ScrollTrigger) {
     html.classList.add('static');
-    Promise.race([document.fonts.ready, wait(1500)]).then(() => loader.classList.add('done'));
+    ready.then(() => loader.classList.add('done'));
     return;
   }
-
   gsap.registerPlugin(ScrollTrigger);
 
-  // Wrap each word in a mask so lines can rise into view.
-  document.querySelectorAll('.split').forEach((el) => {
-    const parts = [];
-    el.childNodes.forEach((n) => {
-      if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach((t) => parts.push(/^\s+$/.test(t) || !t ? t : `<span class="w"><span class="wi">${t}</span></span>`));
-      else parts.push(`<span class="w"><span class="wi">${n.outerHTML}</span></span>`);
-    });
-    el.innerHTML = parts.join('');
-  });
-  ScrollTrigger.config({ ignoreMobileResize: true });
-
-  /* ---------- smooth scroll ---------- */
-  const lenis = window.Lenis ? new Lenis({ lerp: 0.09, smoothWheel: true }) : null;
-  if (lenis) {
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-    lenis.stop();
-  }
-  document.querySelector('.bar-mark').addEventListener('click', (e) => {
-    e.preventDefault();
-    lenis ? lenis.scrollTo(0, { duration: 2.2 }) : scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  /* ---------- loader: wait for fonts and the gatefold art ---------- */
-  const firstArt = [...document.querySelectorAll('.gate img')];
-  Promise.race([Promise.all([document.fonts.ready, ...firstArt.map(decode)]), wait(7000)]).then(() => {
-    loader.classList.add('done');
-    lenis && lenis.start();
-    ScrollTrigger.refresh();
-    gsap.from('.painting', { y: 50, opacity: 0, duration: 1.8, ease: 'power3.out', delay: 0.15 });
-    gsap.from('.p-top > *', { y: 18, opacity: 0, duration: 1.4, stagger: 0.15, ease: 'power3.out', delay: 0.7 });
-  });
-
-  gsap.to('.bar-progress span', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
-
-  /* ---------- helpers ---------- */
-  // Timeline scrubbed while the scene is pinned and still uncovered.
-  const sceneTl = (sel) => {
-    const el = document.querySelector(sel);
-    const tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: el, start: 'top top', scrub: 0.8, invalidateOnRefresh: true,
-        end: () => `+=${Math.max(1, el.offsetHeight - 2 * innerHeight)}`,
-      },
-    });
-    // positions below are fractions of the scene, so fix the timeline length at 1
-    return tl.set({}, {}, 1);
-  };
-  // As a scene slides over the previous one, the previous stage recedes a little.
-  document.querySelectorAll('.scene + .scene, .events + .save').forEach((next) => {
-    const prev = next.previousElementSibling.querySelector('.stage');
-    gsap.fromTo(prev, { scale: 1, '--dim': 0 }, {
-      scale: 0.94, '--dim': 0.55, ease: 'none',
-      scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top', scrub: true },
-    });
-  });
-
-  /* ---------- 1 · the hands come together ---------- */
-  // Start apart; as you scroll the lotus is offered and the other hand reaches in to meet it.
+  // hands start apart, the lower text waits for them
   gsap.set('.p-left', { xPercent: -34, yPercent: 6, rotation: -3 });
   gsap.set('.p-right', { xPercent: 30, yPercent: -8, rotation: 2 });
   gsap.set('.p-bottom > *', { opacity: 0, y: 20 });
-  sceneTl('.gate')
-    .to('.scroll-cue', { opacity: 0, duration: 0.08 }, 0)
-    .to('.p-bg', { scale: 1.06, duration: 1, ease: 'none' }, 0)
-    .to('.p-left', { xPercent: 5, yPercent: 0, rotation: 0, duration: 0.55, ease: 'power2.inOut' }, 0.02)
-    .to('.p-right', { xPercent: 0, yPercent: 0, rotation: 0, duration: 0.6, ease: 'power2.inOut' }, 0.04)
-    .to('.p-bottom > *', { opacity: 1, y: 0, duration: 0.14, stagger: 0.05, ease: 'power2.out' }, 0.5);
 
-  /* ---------- 2 · the Pink City ---------- */
-  sceneTl('.city')
-    .fromTo('.city-sky', { yPercent: 0 }, { yPercent: 5, duration: 1 }, 0)
-    .fromTo('.city-kites', { yPercent: 8, xPercent: -3 }, { yPercent: -10, xPercent: 4, duration: 1 }, 0)
-    .fromTo('.city-palace', { yPercent: 22 }, { yPercent: 0, duration: 0.45, ease: 'power2.out' }, 0)
-    .fromTo('.city-elephant', { x: () => -0.55 * innerWidth }, { x: () => 1.05 * innerWidth, duration: 0.95 }, 0.05)
-    .from('.city-a .wi', { yPercent: 110, duration: 0.14, stagger: 0.012, ease: 'power3.out' }, 0.1)
-    .from('.city-b', { opacity: 0, y: 24, duration: 0.16, ease: 'power2.out' }, 0.32);
-  gsap.to('.city-elephant', { y: -6, rotation: 0.8, duration: 0.7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-
-  /* ---------- 3 · the lotus pond ---------- */
-  sceneTl('.pond')
-    .fromTo('.pond-top', { yPercent: -70 }, { yPercent: 0, duration: 0.32, ease: 'power2.out' }, 0)
-    .fromTo('.pond-bottom', { yPercent: 70 }, { yPercent: 0, duration: 0.32, ease: 'power2.out' }, 0)
-    .fromTo('.pond-banana-l', { xPercent: -45 }, { xPercent: 0, duration: 0.36, ease: 'power2.out' }, 0.02)
-    .fromTo('.pond-banana-r', { xPercent: 45 }, { xPercent: 0, duration: 0.36, ease: 'power2.out' }, 0.02)
-    .fromTo('.fish-a', { x: () => -0.62 * innerWidth, xPercent: -100, yPercent: -30 }, { x: () => -0.01 * innerWidth, duration: 0.6 }, 0.08)
-    .fromTo('.fish-b', { x: () => 0.62 * innerWidth, yPercent: -30 }, { x: () => 0.01 * innerWidth, duration: 0.6 }, 0.08)
-    .fromTo('.fish-c', { x: () => 0.7 * innerWidth }, { x: () => -0.9 * innerWidth, duration: 0.9 }, 0.05)
-    .from('.pond-names .wi', { yPercent: 110, duration: 0.16, stagger: 0.03, ease: 'power3.out' }, 0.24)
-    .from('.pond-line .wi', { yPercent: 110, duration: 0.14, stagger: 0.01, ease: 'power3.out' }, 0.46);
-  gsap.to('.fish-a, .fish-b', { y: 8, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.8 });
-
-  /* ---------- 4 · Pichwai ---------- */
-  sceneTl('.pichwai')
-    .fromTo('.pw-tree', { scale: 0.45, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: 'back.out(1.3)', stagger: 0.04 }, 0)
-    .fromTo('.pw-meadow', { yPercent: 100 }, { yPercent: 0, duration: 0.28, ease: 'power2.out' }, 0.04)
-    .fromTo('.pw-stem', { yPercent: 100 }, { yPercent: 0, duration: 0.34, ease: 'power2.out' }, 0.14)
-    .fromTo('.pw-cow-l', { x: () => -0.7 * innerWidth }, { x: 0, duration: 0.46, ease: 'power1.out' }, 0.18)
-    .fromTo('.pw-cow-r', { x: () => 0.7 * innerWidth }, { x: 0, duration: 0.46, ease: 'power1.out' }, 0.18)
-    .from('.pw-card', { opacity: 0, y: 44, duration: 0.18, ease: 'power2.out' }, 0.6);
-
-  /* ---------- 5 · the invitation suite is dealt onto the table ---------- */
-  const cards = gsap.utils.toArray('.ecard');
-  const tilt = [-3.5, 2.5, -1.5, 3, -2.5];
-  const deal = sceneTl('.events');
-  deal.from('.events-head .eyebrow', { opacity: 0, y: 16, duration: 0.06 }, 0)
-    .from('.events-head .wi', { yPercent: 110, duration: 0.08, stagger: 0.01, ease: 'power3.out' }, 0.02);
-  cards.forEach((card, i) => {
-    deal.fromTo(card,
-      { y: () => innerHeight * 1.05, rotation: () => tilt[i] * 5, x: () => (small() ? 0 : (2 - i) * 40) },
-      {
-        y: () => (small() ? i * 10 : 0),
-        x: () => (small() ? (i - 2) * 6 : 0),
-        rotation: () => tilt[i] * (small() ? 1 : 0.5),
-        duration: 0.13, ease: 'power3.out',
-      },
-      0.08 + i * 0.17);
+  ready.then(() => {
+    loader.classList.add('done');
+    ScrollTrigger.refresh();
+    gsap.from('.painting', { scale: 1.08, duration: 2.4, ease: 'power2.out' });
+    gsap.from('.p-top > *', { y: 18, opacity: 0, duration: 1.4, stagger: 0.15, ease: 'power3.out', delay: 0.4 });
   });
 
-  /* ---------- 6 & 7 · reveals ---------- */
-  gsap.set('.reveal', { opacity: 0, y: 36 });
-  ScrollTrigger.batch('.reveal', {
-    start: 'top 88%',
-    onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 1.1, stagger: 0.12, ease: 'power3.out', overwrite: true }),
-  });
-  gsap.utils.toArray('.save-title, .end-names').forEach((el) => {
-    gsap.from(el.querySelectorAll('.wi'), {
-      yPercent: 110, duration: 1.1, stagger: 0.035, ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 86%' },
+  gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: () => `+=${innerHeight}`, scrub: 0.6, invalidateOnRefresh: true },
+  })
+    .to('.scroll-cue', { opacity: 0, duration: 0.1 }, 0)
+    .to('.p-bg', { scale: 1.05, duration: 1 }, 0)
+    .to('.p-left', { xPercent: 5, yPercent: 0, rotation: 0, duration: 0.7, ease: 'power2.inOut' }, 0)
+    .to('.p-right', { xPercent: 0, yPercent: 0, rotation: 0, duration: 0.75, ease: 'power2.inOut' }, 0.05)
+    .to('.p-bottom > *', { opacity: 1, y: 0, duration: 0.2, stagger: 0.06, ease: 'power2.out' }, 0.55);
+
+  // each event: the painting settles as it arrives, the words rise in once it's in view
+  gsap.utils.toArray('.event').forEach((ev) => {
+    gsap.fromTo(ev.querySelector('.e-art'), { scale: 1.14 }, {
+      scale: 1, ease: 'none',
+      scrollTrigger: { trigger: ev, start: 'top bottom', end: 'top top', scrub: true },
+    });
+    gsap.from(ev.querySelectorAll('.e-copy > *'), {
+      y: 30, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: ev, start: 'top 45%', toggleActions: 'play none none reverse' },
     });
   });
-  gsap.fromTo('.end-birds img', { rotation: -24, scale: 0.86 }, {
-    rotation: 12, scale: 1, ease: 'none',
-    scrollTrigger: { trigger: '.end', start: 'top bottom', end: 'center center', scrub: 1 },
-  });
 
-  /* ---------- custom cursor ---------- */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const cur = document.querySelector('.cursor');
-    const dot = cur.querySelector('.cursor-dot'), ring = cur.querySelector('.cursor-ring');
-    const rx = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3.out' });
-    const ry = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3.out' });
-    addEventListener('pointermove', (e) => {
-      cur.classList.add('on');
-      gsap.set(dot, { x: e.clientX, y: e.clientY });
-      rx(e.clientX); ry(e.clientY);
-      cur.classList.toggle('hover', !!e.target.closest('a, button'));
-    });
+  function setupDots() {
+    const dots = [...document.querySelectorAll('.dots a')];
+    const targets = dots.map((d) => document.querySelector(d.getAttribute('href')));
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) dots.forEach((d, i) => d.classList.toggle('on', targets[i] === e.target));
+    }, { threshold: 0.4 });
+    targets.forEach((t) => io.observe(t));
   }
 
-  /* ---------- add to calendar ---------- */
   function setupCalendar() {
     const EVENTS = {
       jaipur: {
