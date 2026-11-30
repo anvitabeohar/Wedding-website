@@ -103,7 +103,9 @@
   .f-title h1 .amp { color: var(--sand); }
   .f-title .date { font: 600 44px/1.2 "DM Sans", sans-serif; margin: 0; }
 
-  /* ---------- Procession panel: the doli and baraat, at the size they had before ---------- */
+  /* ---------- Procession panel ----------
+     The doli and baraat are drawn at the same scale: a front musician spans ~58% of
+     each image's height, so both images get the same height (--fig). */
   .f-proc .ground {
     position: absolute; left: 17px; right: 17px; bottom: 17px; height: 70px;
     background:
@@ -111,14 +113,16 @@
       var(--wine);
     border-top: 5px solid var(--sand);
   }
-  .walker { position: absolute; }
+  .walker { position: absolute; height: var(--fig); }
+  .f-proc { --fig: 460px; }
   .walker img { height: 100%; width: auto; }
   /* phones: baraat rides in high on the right, doli is carried in low on the left */
-  .baraat { right: 4%; top: 5%; height: 520px; }
-  .doli { left: 4%; bottom: 60px; height: 440px; z-index: 1; }
+  .baraat { right: 4%; top: 6%; }
+  .doli { left: 4%; bottom: 60px; z-index: 1; }
   @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
-    .baraat { right: 3%; top: auto; bottom: 60px; height: 450px; }
-    .doli { left: 3%; bottom: 60px; height: 390px; }
+    .f-proc { --fig: 390px; }
+    .baraat { right: 3%; top: auto; bottom: 60px; }
+    .doli { left: 3%; bottom: 60px; }
   }
 
   /* ---------- Event panels ---------- */
