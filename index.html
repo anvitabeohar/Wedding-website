@@ -119,13 +119,16 @@
   /* same scale: a front musician spans ~60% of each image, so both get the same height */
   .band .walker { position: relative; z-index: 1; height: var(--fig); margin-bottom: 18px; }
   .band img { height: 100%; width: auto; max-width: none; }
+  /* the stage rug: a scalloped edge like the valance, a row of cream dots, a yellow trim */
   .floor {
-    position: absolute; left: -10%; right: -10%; bottom: -6px; height: 70px;
-    background: var(--checker) 0 0 / 34px 34px;
-    transform: perspective(240px) rotateX(48deg); transform-origin: bottom;
-    border-top: 4px solid var(--ink);
+    position: absolute; left: 0; right: 0; bottom: 0; height: 52px;
+    background:
+      radial-gradient(circle, var(--cream) 0 4px, transparent 4.5px) 0 22px / 26px 26px repeat-x,
+      linear-gradient(var(--tomato) 0 0) 0 14px / 100% 100% no-repeat,
+      radial-gradient(circle at 50% 100%, var(--tomato) 0 13px, transparent 13.5px) 0 0 / 26px 14px repeat-x;
+    border-bottom: 8px solid var(--sunshine);
+    box-shadow: 0 4px 0 var(--ink);
   }
-  .band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--tomato); }
   /* walk on from the wings, about ten frames a second */
   .js .band .walker { transition: transform 2.4s steps(24); }
   .js .band.doli .walker { transform: translateX(-120vw); }
