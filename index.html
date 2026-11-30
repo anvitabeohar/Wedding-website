@@ -41,7 +41,7 @@
     /* phones and portrait screens: two columns */
     --cw: 1000px;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 320px 1570px 660px 660px 660px;
+    grid-template-rows: 400px 1570px 660px 660px 660px;
     grid-template-areas:
       "title title"
       "proc proc"
@@ -54,7 +54,7 @@
     .canvas {
       --cw: 2000px;
       grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: 280px 720px 720px;
+      grid-template-rows: 400px 720px 720px;
       grid-template-areas:
         "title title title title"
         "proc proc mehendi haldi"
@@ -84,7 +84,7 @@
   .f-venue { grid-area: venue; }
 
   /* ---------- Title panel ---------- */
-  .f-title { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 70px 40px 36px; }
+  .f-title { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 96px 40px 44px; }
   .f-title .arches {
     position: absolute; left: 17px; right: 17px; top: 17px; height: 46px;
     background:
@@ -135,6 +135,8 @@
   /* art that runs off an edge of the original stays flush with the panel's edge */
   .event .art img.bleed-tl { inset: -17px 0 0 -17px; width: calc(100% + 17px); height: calc(100% + 17px); --pos: left top; }
   .event .art img.bleed-r { inset: -17px -17px 0 0; width: calc(100% + 17px); height: calc(100% + 17px); --pos: right top; }
+  /* full-bleed: the picture fills the panel up to the inner ruled line (top, left, right), cropping slightly */
+  .event .art img.bleed-full { inset: -17px -17px 0 -17px; width: calc(100% + 34px); height: calc(100% + 17px); object-fit: cover; }
   .event .cap { padding-top: 18px; }
   .day { display: inline-block; font: 700 22px/1 "DM Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: 10px 18px; border-radius: 999px; background: var(--c, var(--sunshine)); color: var(--tc, var(--ink)); border: 3px solid var(--ink); }
   .event h2 { font: 400 78px/1 "Rozha One", serif; margin: 14px 0 10px; color: var(--cream); text-shadow: 4px 4px 0 var(--ink); }
@@ -274,7 +276,7 @@
       </section>
 
       <article class="frame event f-mehendi" data-frame="mehendi" style="--c:var(--mint)">
-        <div class="art"><img src="assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a patterned sari" width="1314" height="1600"></div>
+        <div class="art"><img class="bleed-full" style="--pos: center 30%" src="assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a patterned sari" width="1314" height="1600"></div>
         <div class="cap">
           <span class="day">Day one · Thursday</span>
           <h2>Mehendi</h2>
@@ -301,7 +303,7 @@
       </article>
 
       <article class="frame event f-phere" data-frame="phere" style="--c:var(--tomato); --tc:var(--cream)">
-        <div class="art"><img class="bleed-r" src="assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600"></div>
+        <div class="art"><img class="bleed-full" style="--pos: right 45%" src="assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600"></div>
         <div class="cap">
           <span class="day">Day three · Saturday</span>
           <h2>Phere</h2>
