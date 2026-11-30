@@ -1,38 +1,24 @@
 /* Ekshu & Anvita: colour palette
-   Based on a bright, playful theatre/carnival poster reference:
-   blush-pink backdrop, hot pink and tomato red, cobalt and sky blue,
-   sunshine yellow, mint green, and a creamy paper white. */
+   Inspired by a traditional Rajasthani painted scroll (red ground, cream figures,
+   beaded black-and-white borders). The illustrations are recoloured into these
+   same colours by tools/prepare_art.py. */
 :root {
-  /* Backgrounds */
-  --blush:       #F6C9D3; /* page backdrop */
-  --cream:       #FBF3E4; /* paper / cards */
+  /* Palette */
+  --poppy:        #D6533F;
+  --terracotta:   #87332B;
+  --sand:         #E5C1A1; /* White sand */
+  --ashwagandha:  #5C4E16;
+  --grass:        #84752F;
+  --wine:         #863B56;
+  --elderberry:   #5B1B3A;
 
-  /* Primaries */
-  --hot-pink:    #EC4F9E;
-  --tomato:      #E8341C;
-  --cobalt:      #2346A8;
-  --sky:         #1BA0DC;
-  --sunshine:    #F6E24A;
+  /* Tint and shade of the palette, for highlights and line work */
+  --sand-light:   #F4E4D2;
+  --ink:          #2A0E1B;
 
-  /* Accents */
-  --mint:        #2BB59A;
-  --tangerine:   #F47A2A;
-  --bubblegum:   #F7A8C4;
-
-  /* Haldi (from assets/events/haldi.jpg) */
-  --haldi-blue:  #1B47AF;
-  --turmeric:    #F2CD72;
-  --marigold:    #DFA75A;
-  --rani:        #A93164; /* magenta flowers */
-
-  /* Ink */
-  --ink:         #1E1414;
-
-  /* Semantic roles */
-  --bg:          var(--blush);
-  --surface:     var(--cream);
-  --text:        var(--ink);
-  --accent:      var(--hot-pink);
-  --accent-2:    var(--cobalt);
-  --highlight:   var(--sunshine);
+  /* Roles */
+  --bg:           var(--elderberry); /* the wall the painting hangs on */
+  --ground:       var(--terracotta); /* the painting's red ground */
+  --text:         var(--sand);
+  --accent:       var(--poppy);
 }

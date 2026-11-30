@@ -1,73 +1,126 @@
-"""Prepare the artwork for the site from the originals in assets/.
+"""Prepare the illustrations for the site from the originals in assets/.
 
-- Event art: trims the empty blue margin around each illustration (keeping a
-  small breathing margin, and keeping art that bleeds off an edge flush to that
-  edge) and writes assets/events/framed/<name>.webp. The site shows these with
-  object-fit: contain on the same blue, so nothing gets cropped.
-- Procession art: keys out the blue background to transparency and trims,
-  writing assets/cutouts/<name>.webp, so the doli and baraat can overlap.
+For each illustration this:
+  1. keys out the blue background (#1B47B0) to transparency, removing the blue
+     fringe from soft edges,
+  2. recolours it into the site palette (Poppy, Terracotta, White sand,
+     Ashwagandha, Grass, Wine, Elderberry) with a soft colour map that keeps the
+     line work and shading,
+  3. trims it to the artwork and writes assets/art/<name>.webp (lossless, with alpha).
 
-Re-run after replacing any original with a higher-resolution file:
+If you supply an illustration that already has a transparent background (PNG),
+put it at assets/originals/<name>.png and it is used instead of the JPG, with no keying.
+
+Re-run after replacing any original:
     python3 tools/prepare_art.py
 """
 from pathlib import Path
-from PIL import Image, ImageChops, ImageFilter
+
+import numpy as np
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-BLUE = (0x1B, 0x47, 0xB0)
-MAX_SIDE = 1200  # cap output size; originals smaller than this are kept as is
+BLUE = np.array([0x1B, 0x47, 0xB0], float)
+MAX_SIDE = 1600
+
+SOURCES = {
+    "doli": "assets/doli-bride.jpg",
+    "baraat": "assets/baraat-groom.jpg",
+    "mehendi": "assets/events/mehendi.jpg",
+    "haldi": "assets/events/haldi.jpg",
+    "sangeet": "assets/events/sangeet.jpg",
+    "phere": "assets/events/phere.jpg",
+}
+
+# Site palette, plus two tints/shades of it for highlights and line work.
+POPPY, TERRACOTTA, SAND = "#D6533F", "#87332B", "#E5C1A1"
+ASHWAGANDHA, GRASS, WINE, ELDERBERRY = "#5C4E16", "#84752F", "#863B56", "#5B1B3A"
+SAND_LIGHT, INK = "#F4E4D2", "#2A0E1B"
+
+# Colours that occur in the original artwork -> palette colour they become.
+COLOUR_MAP = [
+    ((254, 246, 227), SAND_LIGHT),  # cream (skin, white garments)
+    ((253, 238, 211), SAND_LIGHT),
+    ((246, 235, 220), SAND_LIGHT),
+    ((239, 224, 171), SAND_LIGHT),
+    ((194, 189, 170), "#D8BFA8"),   # pale grey
+    ((228, 176, 93), SAND),         # gold
+    ((239, 207, 86), SAND),         # yellow
+    ((236, 208, 149), SAND),
+    ((188, 166, 109), SAND),
+    ((168, 192, 224), SAND),        # pale blue (doli interior)
+    ((131, 158, 135), GRASS),       # sage green garments
+    ((130, 169, 145), GRASS),
+    ((65, 144, 116), GRASS),        # teal
+    ((159, 117, 63), GRASS),        # brown-gold
+    ((164, 146, 99), GRASS),
+    ((41, 122, 98), ASHWAGANDHA),   # dark teal
+    ((88, 103, 82), ASHWAGANDHA),   # dark sage
+    ((128, 112, 70), ASHWAGANDHA),  # olive
+    ((206, 45, 48), POPPY),         # red
+    ((222, 115, 98), POPPY),        # coral
+    ((209, 95, 145), WINE),         # pink
+    ((169, 49, 100), WINE),         # magenta
+    ((110, 80, 70), TERRACOTTA),    # mehendi brown
+    ((107, 35, 31), ELDERBERRY),    # maroon
+    ((53, 57, 58), INK),            # charcoal
+    ((33, 16, 22), INK),            # black outlines
+]
+SIGMA = 26.0     # how softly neighbouring source colours blend
+DETAIL = 0.45    # how much of each pixel's offset from its source colour is kept (shading)
 
 
-def content_box(im, thresh=40):
-    bg = Image.new("RGB", im.size, BLUE)
-    mask = ImageChops.difference(im, bg).convert("L").point(lambda v: 255 if v > thresh else 0)
-    return mask.getbbox()
+def hex_rgb(h):
+    return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
 
 
-def pad_box(box, size, pad):
-    """Grow the box by `pad` of the image size, except on edges the art bleeds off."""
-    w, h = size
-    l, t, r, b = box
-    px, py = int(w * pad), int(h * pad)
-    return (0 if l <= 2 else max(0, l - px), 0 if t <= 2 else max(0, t - py),
-            w if r >= w - 2 else min(w, r + px), h if b >= h - 2 else min(h, b + py))
+ANCHORS = np.array([a for a, _ in COLOUR_MAP], float)
+TARGETS = np.array([hex_rgb(t) for _, t in COLOUR_MAP])
 
 
-def shrink(im):
-    if max(im.size) > MAX_SIDE:
-        im = im.copy()
-        im.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
-    return im
+def key_out_blue(rgb):
+    """Alpha from distance to the stage blue; un-mix the blue from soft edges."""
+    dist = np.abs(rgb - BLUE) @ np.array([0.299, 0.587, 0.114])  # luminance of the difference
+    alpha = np.clip((dist - 24) / 20, 0, 1)
+    a_img = Image.fromarray((alpha * 255).astype(np.uint8))
+    # close pinholes that JPEG noise leaves inside figures (dilate, then erode)
+    a_img = a_img.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
+    alpha = np.asarray(a_img, float) / 255
+    a = np.maximum(alpha, 1e-3)[..., None]
+    rgb = np.clip((rgb - (1 - a) * BLUE) / a, 0, 255)
+    return rgb, alpha
 
 
-def frame_event(name):
-    im = Image.open(ROOT / f"assets/events/{name}.jpg").convert("RGB")
-    out = shrink(im.crop(pad_box(content_box(im), im.size, 0.05)))
-    dest = ROOT / f"assets/events/framed/{name}.webp"
+def recolour(rgb):
+    flat = rgb.reshape(-1, 3)
+    out = np.empty_like(flat)
+    for i in range(0, len(flat), 65536):  # in chunks, to keep memory small
+        c = flat[i:i + 65536]
+        d2 = ((c[:, None, :] - ANCHORS[None]) ** 2).sum(-1)
+        w = np.exp(-(d2 - d2.min(1, keepdims=True)) / (2 * SIGMA ** 2))
+        w /= w.sum(1, keepdims=True)
+        out[i:i + 65536] = (w[..., None] * (TARGETS[None] + DETAIL * (c[:, None, :] - ANCHORS[None]))).sum(1)
+    return np.clip(out, 0, 255).reshape(rgb.shape)
+
+
+def prepare(name, src):
+    png = ROOT / f"assets/originals/{name}.png"
+    if png.exists():
+        im = np.asarray(Image.open(png).convert("RGBA"), float)
+        rgb, alpha = im[..., :3], im[..., 3] / 255
+    else:
+        rgb, alpha = key_out_blue(np.asarray(Image.open(ROOT / src).convert("RGB"), float))
+    rgba = np.dstack([recolour(rgb), alpha * 255]).astype(np.uint8)
+    img = Image.fromarray(rgba, "RGBA")
+    img = img.crop(img.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+    if max(img.size) > MAX_SIDE:
+        img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
+    dest = ROOT / f"assets/art/{name}.webp"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    out.save(dest, quality=88, method=6)
-    print(dest.relative_to(ROOT), out.size)
-
-
-def cutout(src, name):
-    im = Image.open(ROOT / src).convert("RGB")
-    # alpha ramps from 0 (pure stage blue) to 255 (clearly not blue): soft, fringe-free edges
-    r, g, b = im.split()
-    diff = ImageChops.difference(im, Image.new("RGB", im.size, BLUE)).convert("L")
-    alpha = diff.point(lambda v: 0 if v < 24 else 255 if v > 44 else int((v - 24) * 255 / 20))
-    # close pinholes that JPEG noise leaves inside the figures (dilate, then erode)
-    alpha = alpha.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
-    rgba = im.copy()
-    rgba.putalpha(alpha)
-    rgba = shrink(rgba.crop(alpha.getbbox()))
-    dest = ROOT / f"assets/cutouts/{name}.webp"
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    rgba.save(dest, lossless=True, method=6)
-    print(dest.relative_to(ROOT), rgba.size)
+    img.save(dest, lossless=True, method=6)
+    print(dest.relative_to(ROOT), img.size)
 
 
 if __name__ == "__main__":
-    for n in ("mehendi", "haldi", "sangeet", "phere"):
-        frame_event(n)
-    cutout("assets/doli-bride.jpg", "doli")
-    cutout("assets/baraat-groom.jpg", "baraat")
+    for n, s in SOURCES.items():
+        prepare(n, s)
