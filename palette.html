@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palette</title><link rel="stylesheet" href="styles/palette.css">
+<style>
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif}
+h1{margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.sw{background:var(--surface);border-radius:12px;overflow:hidden;border:3px solid var(--ink)}
+.sw div{height:90px}.sw p{margin:8px;font-size:14px}
+</style></head><body>
+<h1>Ekshu &amp; Anvita palette</h1>
+<div class="grid" id="g"></div>
+<script>
+["blush","cream","hot-pink","tomato","cobalt","sky","sunshine","mint","tangerine","bubblegum","ink"].forEach(n=>{
+ const v=getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
+ g.insertAdjacentHTML('beforeend',`<div class="sw"><div style="background:${v}"></div><p><b>${n}</b><br>${v}</p></div>`)});
+</script></body></html>

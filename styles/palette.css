@@ -1,0 +1,32 @@
+/* Ekshu & Anvita: colour palette
+   Based on a bright, playful theatre/carnival poster reference:
+   blush-pink backdrop, hot pink and tomato red, cobalt and sky blue,
+   sunshine yellow, mint green, and a creamy paper white. */
+:root {
+  /* Backgrounds */
+  --blush:       #F6C9D3; /* page backdrop */
+  --cream:       #FBF3E4; /* paper / cards */
+
+  /* Primaries */
+  --hot-pink:    #EC4F9E;
+  --tomato:      #E8341C;
+  --cobalt:      #2346A8;
+  --sky:         #1BA0DC;
+  --sunshine:    #F6E24A;
+
+  /* Accents */
+  --mint:        #2BB59A;
+  --tangerine:   #F47A2A;
+  --bubblegum:   #F7A8C4;
+
+  /* Ink */
+  --ink:         #1E1414;
+
+  /* Semantic roles */
+  --bg:          var(--blush);
+  --surface:     var(--cream);
+  --text:        var(--ink);
+  --accent:      var(--hot-pink);
+  --accent-2:    var(--cobalt);
+  --highlight:   var(--sunshine);
+}
