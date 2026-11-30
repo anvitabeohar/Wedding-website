@@ -26,6 +26,15 @@
     --ease-out: cubic-bezier(.16,1,.3,1);
     --gutter: 16px;
     --checker: conic-gradient(var(--ink) 25%, var(--cream) 0 50%, var(--ink) 0 75%, var(--cream) 0);
+    /* 3D lettering: a solid extrusion in 1px steps (a single far-offset copy looks doubled on thin serifs) */
+    --x-ink: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink);
+    --x-cream: 1px 1px 0 var(--cream), 2px 2px 0 var(--cream);
+  }
+  @media (min-width: 700px) {
+    :root {
+      --x-ink: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink), 3px 3px 0 var(--ink);
+      --x-cream: 1px 1px 0 var(--cream), 2px 2px 0 var(--cream), 3px 3px 0 var(--cream);
+    }
   }
   * { box-sizing: border-box; }
   body { color: var(--ink); font-family: "DM Sans", system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
@@ -92,8 +101,8 @@
   @keyframes bulbsA { 50% { opacity: 0; } }
   @keyframes bulbsB { 50% { opacity: 1; } }
   .marquee .now { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--tomato); }
-  .marquee h1 { margin: 10px 0 6px; font-size: clamp(46px, 13vw, 84px); line-height: .95; color: var(--tomato); text-shadow: 3px 3px 0 var(--ink); }
-  .marquee h1 .amp { display: block; font-size: .55em; color: var(--hot-pink); margin: 4px 0; text-shadow: 2px 2px 0 var(--ink); }
+  .marquee h1 { margin: 10px 0 6px; font-size: clamp(46px, 13vw, 84px); line-height: .95; color: var(--tomato); text-shadow: var(--x-ink); }
+  .marquee h1 .amp { display: block; font-size: .55em; color: var(--hot-pink); margin: 4px 0; text-shadow: var(--x-ink); }
   .marquee .sub { margin: 10px 0 0; font-weight: 600; font-size: 17px; }
   .marquee .when { margin: 14px auto 0; display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .chip { font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--bubblegum); }
@@ -114,7 +123,7 @@
   /* ================= 2. The arrival: each procession on its own stage ================= */
   .arrival { background: var(--stage); color: var(--cream); padding: 36px 0 40px; }
   .arrival header { text-align: center; padding: 0 var(--gutter); }
-  .arrival h2 { margin: 12px 0 0; font-size: clamp(34px, 9vw, 54px); line-height: 1; text-shadow: 3px 3px 0 var(--ink); }
+  .arrival h2 { margin: 12px 0 0; font-size: clamp(34px, 9vw, 54px); line-height: 1; text-shadow: var(--x-ink); }
   .arrival header p { margin: 8px auto 0; max-width: 30ch; opacity: .9; }
   .bands { display: grid; gap: 8px; margin-top: 18px; --fig: min(76vw, 300px); }
   .band { position: relative; overflow: hidden; padding: 10px var(--gutter) 0; display: flex; justify-content: center; }
@@ -166,7 +175,7 @@
   .ticket dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tomato); }
   .ticket dd { margin: 2px 0 0; font-weight: 700; font-size: 15px; line-height: 1.3; }
   .count { display: flex; align-items: baseline; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--ink); }
-  .count b { font: 400 44px/1 "Rozha One", serif; color: var(--hot-pink); text-shadow: 2px 2px 0 var(--ink); font-variant-numeric: tabular-nums; }
+  .count b { font: 400 44px/1 "Rozha One", serif; color: var(--hot-pink); text-shadow: var(--x-ink); font-variant-numeric: tabular-nums; }
   .count span { font-weight: 700; }
   .ticket .stub {
     position: relative; border-radius: 0 0 18px 18px; border-top: 3px dashed var(--ink);
@@ -201,7 +210,7 @@
   /* ================= 4. The programme: five acts, swiped on phones ================= */
   .programme { padding: 36px 0 30px; }
   .programme > header { text-align: center; padding: 0 var(--gutter); }
-  .programme h2, .venue h2 { margin: 12px 0 0; font-size: clamp(36px, 10vw, 60px); line-height: 1; color: var(--tomato); text-shadow: 3px 3px 0 var(--cream); }
+  .programme h2, .venue h2 { margin: 12px 0 0; font-size: clamp(36px, 10vw, 60px); line-height: 1; color: var(--tomato); text-shadow: var(--x-cream); }
   .programme > header p { margin: 8px auto 0; max-width: 32ch; }
   .acts {
     display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 340px); gap: 16px;
@@ -269,7 +278,7 @@
   }
   .venue .arch span {
     position: absolute; left: 50%; bottom: 0; translate: -50% 0;
-    font: 400 30px/1 "Rozha One", serif; color: var(--sunshine); text-shadow: 2px 2px 0 var(--ink); padding-bottom: 22px;
+    font: 400 30px/1 "Rozha One", serif; color: var(--sunshine); text-shadow: var(--x-ink); padding-bottom: 22px;
   }
   .venue .info { padding: 18px 20px 22px; }
   .venue h3 { margin: 0; font-size: 34px; line-height: 1.05; }
@@ -284,7 +293,7 @@
   .sticker.is-wiggling svg { animation: wiggle .6s steps(6); }
   @keyframes wiggle { 20% { rotate: -12deg; scale: 1.08; } 40% { rotate: 10deg; } 60% { rotate: -6deg; } 80% { rotate: 3deg; } }
   footer { text-align: center; padding: 18px var(--gutter) calc(120px + env(safe-area-inset-bottom)); }
-  footer .fin { font: 400 56px/1 "Rozha One", serif; color: var(--tomato); text-shadow: 3px 3px 0 var(--cream); margin: 0; }
+  footer .fin { font: 400 56px/1 "Rozha One", serif; color: var(--tomato); text-shadow: var(--x-cream); margin: 0; }
   footer p { margin: 6px 0 0; font-weight: 600; }
 
   /* ================= Reveal on scroll ================= */
