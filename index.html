@@ -41,7 +41,7 @@
     /* phones and portrait screens: two columns */
     --cw: 1000px;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 320px 900px 660px 660px 660px;
+    grid-template-rows: 320px 1570px 660px 660px 660px;
     grid-template-areas:
       "title title"
       "proc proc"
@@ -104,25 +104,27 @@
   .f-title .date { font: 600 44px/1.2 "DM Sans", sans-serif; margin: 0; }
 
   /* ---------- Procession panel ----------
-     The doli and baraat are drawn at the same scale: a front musician spans ~58% of
-     each image's height, so both images get the same height (--fig). */
-  .f-proc .ground {
-    position: absolute; left: 17px; right: 17px; bottom: 17px; height: 70px;
+     The doli and baraat are drawn at the same scale: a front musician spans ~60% of
+     each image's height, so both images get the same height (--fig).
+     Each walks along its own band (register), like the rows of the painting:
+     stacked on phones so each can use the full width, side by side on wide screens. */
+  .f-proc { display: grid; grid-template-rows: 1fr 1fr; padding: 17px; --fig: 680px; }
+  .register {
+    position: relative; overflow: hidden;
+    display: flex; justify-content: center; align-items: flex-end; padding-bottom: 40px;
+  }
+  .register .ground {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
     background:
       radial-gradient(circle at 50% 0, var(--cream) 0 7px, transparent 7.5px) 0 14px / 36px 36px repeat-x,
       var(--tomato);
     border-top: 5px solid var(--cream);
   }
-  .walker { position: absolute; height: var(--fig); }
-  .f-proc { --fig: 460px; }
+  .walker { position: relative; z-index: 1; height: var(--fig); }
   .walker img { height: 100%; width: auto; }
-  /* phones: baraat rides in high on the right, doli is carried in low on the left */
-  .baraat { right: 4%; top: 6%; }
-  .doli { left: 4%; bottom: 60px; z-index: 1; }
   @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
-    .f-proc { --fig: 390px; }
-    .baraat { right: 3%; top: auto; bottom: 60px; }
-    .doli { left: 3%; bottom: 60px; }
+    /* columns in proportion to each image's width, so both fill their half at the same scale */
+    .f-proc { grid-template-rows: none; grid-template-columns: 1.05fr 1.22fr; --fig: 395px; }
   }
 
   /* ---------- Event panels ---------- */
@@ -261,9 +263,14 @@
       </header>
 
       <section class="frame f-proc" data-frame="proc" aria-label="The doli and the baraat arrive">
-        <div class="ground" aria-hidden="true"></div>
-        <div class="walker baraat"><img src="assets/art/baraat.webp" alt="The groom's baraat: musicians with horn and drums, and the groom on horseback" width="1600" height="1313"></div>
-        <div class="walker doli"><img src="assets/art/doli.webp" alt="The bride's doli, carried by musicians and flower-bearers" width="1600" height="1521"></div>
+        <div class="register">
+          <div class="walker doli"><img src="assets/art/doli.webp" alt="The bride's doli, carried by musicians and flower-bearers" width="1600" height="1521"></div>
+          <div class="ground" aria-hidden="true"></div>
+        </div>
+        <div class="register">
+          <div class="walker baraat"><img src="assets/art/baraat.webp" alt="The groom's baraat: musicians with horn and drums, and the groom on horseback" width="1600" height="1313"></div>
+          <div class="ground" aria-hidden="true"></div>
+        </div>
       </section>
 
       <article class="frame event f-mehendi" data-frame="mehendi" style="--c:var(--mint)">
