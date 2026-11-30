@@ -3,486 +3,533 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F6C9D3">
+<meta name="theme-color" content="#1B47B0">
 <title>Ekshu &amp; Anvita</title>
-<meta name="description" content="Ekshu and Anvita are getting married: 18–20 February 2027, Jaipur.">
+<meta name="description" content="A wedding in five acts. Ekshu and Anvita, 18–20 February 2027, Gopal Bagh Resort, Jaipur.">
+<!-- link preview when the site is shared (WhatsApp, iMessage). Use an absolute URL once the site has its address. -->
+<meta property="og:title" content="Ekshu & Anvita: a wedding in five acts">
+<meta property="og:description" content="18–20 February 2027 · Gopal Bagh Resort, Jaipur">
+<meta property="og:image" content="assets/v2/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="assets/v2/favicon.svg" type="image/svg+xml">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/palette.css">
 <style>
-  html, body { margin: 0; background: var(--bg); }
+  html, body { margin: 0; background: var(--blush); }
+  :root {
+    --ease-out: cubic-bezier(.16,1,.3,1);
+    --gutter: 16px;
+    --checker: conic-gradient(var(--ink) 25%, var(--cream) 0 50%, var(--ink) 0 75%, var(--cream) 0);
+  }
   * { box-sizing: border-box; }
-  body { color: var(--text); font-family: "DM Sans", system-ui, sans-serif; overflow-x: clip; }
-  img { display: block; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+  body { color: var(--ink); font-family: "DM Sans", system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+  img { display: block; max-width: 100%; }
+  a, button { touch-action: manipulation; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--sunshine); outline-offset: 3px; }
+  .display { font-family: "Rozha One", serif; font-weight: 400; }
+  .checker { height: 16px; background: var(--checker) 0 0 / 16px 16px; }
+  .eyebrow {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    padding: 6px 12px; border-radius: 999px; background: var(--sunshine); color: var(--ink); border: 2px solid var(--ink);
+  }
+  section { scroll-margin-top: 8px; }
 
-  /* ======================================================================
-     The story: one painted canvas. A sticky viewport shows it through a
-     "camera" that scroll moves from frame to frame (see the script).
-     ====================================================================== */
-  .story { position: relative; }
-  .viewport {
-    position: sticky; top: 0; height: 100svh; overflow: hidden;
+  /* ================= 1. Opening: curtains part on a lit marquee ================= */
+  .stage {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: 100svh; display: grid; place-items: center;
+    padding: 96px 34px 120px;
     background:
-      radial-gradient(ellipse at 50% 40%, rgba(236,79,158,.22), transparent 70%),
-      var(--bg);
+      radial-gradient(ellipse at 50% 35%, rgba(255,255,255,.14), transparent 60%),
+      var(--stage);
   }
-  .canvas {
-    position: absolute; left: 0; top: 0; transform-origin: 0 0;
-    width: var(--cw);
-    display: grid; gap: 28px; padding: 44px;
-    /* beaded border ground between the panels, like the painting's cream-on-black bands */
+  .valance {
+    position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 64px;
     background:
-      radial-gradient(circle, var(--cream) 0 3px, transparent 3.5px) 0 0 / 14px 14px,
-      var(--ink);
-    box-shadow: 0 0 0 10px var(--cream), 0 0 0 22px var(--ink), 0 30px 80px rgba(0,0,0,.45);
-    /* phones and portrait screens: two columns */
-    --cw: 1000px;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 400px 1570px 660px 660px 660px;
-    grid-template-areas:
-      "title title"
-      "proc proc"
-      "mehendi haldi"
-      "sangeet phere"
-      "reception venue";
+      radial-gradient(circle at 50% 0, var(--tomato) 0 23px, transparent 24px) 0 100% / 48px 24px repeat-x,
+      repeating-linear-gradient(90deg, var(--tomato) 0 24px, var(--hot-pink) 24px 48px) 0 0 / 100% 40px no-repeat;
+    filter: drop-shadow(0 5px 0 rgba(0,0,0,.25));
   }
-  /* wide landscape screens: the panels sit side by side like the painting */
-  @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
-    .canvas {
-      --cw: 2000px;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: 400px 720px 720px;
-      grid-template-areas:
-        "title title title title"
-        "proc proc mehendi haldi"
-        "sangeet phere reception venue";
-    }
-  }
-
-  /* ---------- A panel ---------- */
-  .frame {
-    position: relative; overflow: hidden; color: var(--cream);
-    background: var(--ground);
-    /* inner ruled lines: sand, ink, sand */
-    box-shadow: inset 0 0 0 8px var(--ground), inset 0 0 0 11px var(--cream), inset 0 0 0 15px var(--ground), inset 0 0 0 17px var(--cream);
-  }
-  /* cloth grain over every panel */
-  .frame::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .f-title { grid-area: title; }
-  .f-proc { grid-area: proc; }
-  .f-mehendi { grid-area: mehendi; }
-  .f-haldi { grid-area: haldi; }
-  .f-sangeet { grid-area: sangeet; }
-  .f-phere { grid-area: phere; }
-  .f-reception { grid-area: reception; }
-  .f-venue { grid-area: venue; }
-
-  /* ---------- Title panel ---------- */
-  .f-title { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 96px 40px 44px; }
-  .f-title .arches {
-    position: absolute; left: 17px; right: 17px; top: 17px; height: 46px;
+  .valance::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: var(--checker) 0 0 / 12px 12px; }
+  .curtain {
+    position: absolute; z-index: 2; top: 0; bottom: 0; width: 51%;
     background:
-      radial-gradient(circle at 50% 100%, var(--ground) 0 15px, var(--cream) 15px 19px, transparent 19.5px) 0 0 / 46px 46px repeat-x,
-      repeating-linear-gradient(90deg, var(--tomato) 0 23px, var(--hot-pink) 23px 46px);
-    border-bottom: 4px solid var(--cream);
+      linear-gradient(90deg, rgba(0,0,0,.18), transparent 30%, rgba(255,255,255,.08) 55%, transparent 70%, rgba(0,0,0,.2)) 0 0 / 56px 100%,
+      repeating-linear-gradient(90deg, var(--tomato) 0 28px, #C9271A 28px 56px);
+    transition: transform 1.8s cubic-bezier(.7,0,.2,1);
   }
-  .pill {
-    display: inline-block; font: 700 30px/1 "DM Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase;
-    padding: 12px 26px; border-radius: 999px; background: var(--sunshine); color: var(--ink); border: 4px solid var(--ink);
-  }
-  .f-title h1 {
-    font: 400 112px/1 "Rozha One", serif; margin: 18px 0 10px; white-space: nowrap; color: var(--cream);
-    text-shadow: 5px 5px 0 var(--hot-pink), 10px 10px 0 var(--ink);
-  }
-  .f-title h1 .amp { color: var(--sunshine); }
-  .f-title .date { font: 600 44px/1.2 "DM Sans", sans-serif; margin: 0; }
+  .curtain.l { left: 0; transform-origin: left; border-right: 4px solid var(--ink); }
+  .curtain.r { right: 0; transform-origin: right; border-left: 4px solid var(--ink); }
+  /* the tie-back: curtains gather to the sides */
+  .is-open .curtain.l { transform: translateX(-88%) skewY(-2deg); }
+  .is-open .curtain.r { transform: translateX(88%) skewY(2deg); }
 
-  /* ---------- Procession panel ----------
-     The doli and baraat are drawn at the same scale: a front musician spans ~60% of
-     each image's height, so both images get the same height (--fig).
-     Each walks along its own band (register), like the rows of the painting:
-     stacked on phones so each can use the full width, side by side on wide screens. */
-  .f-proc { display: grid; grid-template-rows: 1fr 1fr; padding: 17px; --fig: 680px; }
-  .register {
-    position: relative; overflow: hidden;
-    display: flex; justify-content: center; align-items: flex-end; padding-bottom: 40px;
+  .marquee {
+    position: relative; z-index: 1; text-align: center; width: min(100%, 520px);
+    background: var(--cream); color: var(--ink);
+    border: 4px solid var(--ink); border-radius: 28px;
+    padding: 34px 22px 28px;
+    box-shadow: 8px 8px 0 var(--ink);
   }
-  .register .ground {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+  /* bulbs chase around the sign, frame by frame: two sets of bulbs blink in turn */
+  .marquee::before, .marquee::after {
+    content: ""; position: absolute; inset: 9px; border-radius: 20px; pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    padding: 9px;
+    background: radial-gradient(circle, var(--sunshine) 0 4px, transparent 4.5px) 0 0 / 22px 22px;
+    filter: drop-shadow(0 0 3px rgba(246,226,74,.9));
+  }
+  .marquee::after { background-position: 11px 11px; opacity: 0; }
+  .is-open .marquee::before { animation: bulbsA 1s steps(1) infinite; }
+  .is-open .marquee::after { animation: bulbsB 1s steps(1) infinite; }
+  @keyframes bulbsA { 50% { opacity: 0; } }
+  @keyframes bulbsB { 50% { opacity: 1; } }
+  .marquee .now { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--tomato); }
+  .marquee h1 { margin: 10px 0 6px; font-size: clamp(46px, 13vw, 84px); line-height: .95; color: var(--tomato); text-shadow: 3px 3px 0 var(--ink); }
+  .marquee h1 .amp { display: block; font-size: .55em; color: var(--hot-pink); margin: 4px 0; text-shadow: 2px 2px 0 var(--ink); }
+  .marquee .sub { margin: 10px 0 0; font-weight: 600; font-size: 17px; }
+  .marquee .when { margin: 14px auto 0; display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .chip { font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--bubblegum); }
+  .chip.b { background: var(--sky); color: var(--cream); }
+
+  .cue {
+    position: absolute; z-index: 1; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); translate: -50% 0;
+    color: var(--cream); font-weight: 700; font-size: 14px; text-decoration: none;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px;
+  }
+  .cue svg { width: 22px; height: 22px; animation: nudge 1s steps(2) infinite; }
+  @keyframes nudge { 50% { translate: 0 5px; } }
+
+  /* entrance of the sign, once the curtains are moving */
+  .js .marquee { opacity: 0; transform: translateY(24px) scale(.96); transition: opacity .8s var(--ease-out) .9s, transform .8s var(--ease-out) .9s; }
+  .js .is-open .marquee { opacity: 1; transform: none; }
+
+  /* ================= 2. The arrival: each procession on its own stage ================= */
+  .arrival { background: var(--stage); color: var(--cream); padding: 36px 0 40px; }
+  .arrival header { text-align: center; padding: 0 var(--gutter); }
+  .arrival h2 { margin: 12px 0 0; font-size: clamp(34px, 9vw, 54px); line-height: 1; text-shadow: 3px 3px 0 var(--ink); }
+  .arrival header p { margin: 8px auto 0; max-width: 30ch; opacity: .9; }
+  .bands { display: grid; gap: 8px; margin-top: 18px; --fig: min(76vw, 300px); }
+  .band { position: relative; overflow: hidden; padding: 10px var(--gutter) 0; display: flex; justify-content: center; }
+  /* same scale: a front musician spans ~60% of each image, so both get the same height */
+  .band .walker { position: relative; z-index: 1; height: var(--fig); margin-bottom: 18px; }
+  .band img { height: 100%; width: auto; max-width: none; }
+  .floor {
+    position: absolute; left: -10%; right: -10%; bottom: -6px; height: 70px;
+    background: var(--checker) 0 0 / 34px 34px;
+    transform: perspective(240px) rotateX(48deg); transform-origin: bottom;
+    border-top: 4px solid var(--ink);
+  }
+  .band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--tomato); }
+  /* walk on from the wings, about ten frames a second */
+  .js .band .walker { transition: transform 2.4s steps(24); }
+  .js .band.doli .walker { transform: translateX(-120vw); }
+  .js .band.baraat .walker { transform: translateX(120vw); }
+  .js .band.is-in .walker { transform: none; }
+  .band.is-in img { animation: bob .3s linear 8; }
+  @keyframes bob { 0%, 49% { translate: 0 0; rotate: -1deg; } 50%, 100% { translate: 0 -6px; rotate: 1deg; } }
+  @media (min-width: 900px) {
+    .bands { grid-template-columns: 1.05fr 1.22fr; gap: 0; --fig: 340px; max-width: 1100px; margin-inline: auto; }
+  }
+
+  /* ================= 3. The ticket ================= */
+  .ticket-wrap { padding: 44px var(--gutter) 28px; }
+  .ticket {
+    --notch: 16px;
+    position: relative; display: grid; grid-template-columns: 1fr; max-width: 560px; margin: 0 auto;
+    filter: drop-shadow(6px 6px 0 var(--ink));
+  }
+  .ticket .main, .ticket .stub { background: var(--cream); border: 3px solid var(--ink); }
+  .ticket .main {
+    border-radius: 18px 18px 0 0; border-bottom: 0; padding: 22px 22px 18px;
+    -webkit-mask: radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+  .ticket .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .ticket .admit { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--tomato); }
+  .ticket .no { font: 700 12px/1 ui-monospace, Menlo, monospace; letter-spacing: .1em; }
+  .ticket h2 { margin: 10px 0 2px; font-size: clamp(34px, 10vw, 48px); line-height: 1; color: var(--cobalt); }
+  .ticket .what { margin: 0; font-weight: 600; }
+  .ticket dl { margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ticket dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tomato); }
+  .ticket dd { margin: 2px 0 0; font-weight: 700; font-size: 15px; line-height: 1.3; }
+  .count { display: flex; align-items: baseline; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--ink); }
+  .count b { font: 400 44px/1 "Rozha One", serif; color: var(--hot-pink); text-shadow: 2px 2px 0 var(--ink); font-variant-numeric: tabular-nums; }
+  .count span { font-weight: 700; }
+  .ticket .stub {
+    position: relative; border-radius: 0 0 18px 18px; border-top: 3px dashed var(--ink);
+    padding: 16px 22px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--sunshine);
+    -webkit-mask: radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+    transform-origin: 100% 0;
+  }
+  .stub p { margin: 0; font-weight: 700; font-size: 15px; line-height: 1.3; }
+  .stub small { display: block; font-weight: 600; opacity: .75; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 20px;
+    border-radius: 999px; border: 3px solid var(--ink); background: var(--ink); color: var(--cream);
+    font: 700 15px/1 "DM Sans", sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap;
+    box-shadow: 3px 3px 0 var(--hot-pink); transition: transform .12s, box-shadow .12s;
+  }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--hot-pink); }
+  .btn svg { width: 18px; height: 18px; }
+  .btn.light { background: var(--sunshine); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  .btn.light:active { box-shadow: 0 0 0 var(--ink); }
+  /* tearing the stub off, a few frames */
+  .stub.is-torn { animation: tear .7s steps(7) forwards; }
+  @keyframes tear { 30% { transform: rotate(4deg) translateY(4px); } 100% { transform: rotate(14deg) translate(30px, 70px); opacity: 0; } }
+  .saved { display: none; text-align: center; margin: 18px auto 0; max-width: 560px; }
+  .saved.is-shown { display: block; animation: pop .5s steps(5) both; }
+  .saved p { margin: 0 0 12px; font-weight: 700; }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.85); } 70% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
+
+  /* ================= 4. The programme: five acts, swiped on phones ================= */
+  .programme { padding: 36px 0 30px; }
+  .programme > header { text-align: center; padding: 0 var(--gutter); }
+  .programme h2, .venue h2 { margin: 12px 0 0; font-size: clamp(36px, 10vw, 60px); line-height: 1; color: var(--tomato); text-shadow: 3px 3px 0 var(--cream); }
+  .programme > header p { margin: 8px auto 0; max-width: 32ch; }
+  .acts {
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 340px); gap: 16px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    padding: 22px var(--gutter) 26px; scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .acts::-webkit-scrollbar { display: none; }
+  .act {
+    --c: var(--sunshine); --tc: var(--ink);
+    scroll-snap-align: center; position: relative;
+    background: var(--cream); border: 3px solid var(--ink); border-radius: 22px; overflow: hidden;
+    box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column;
+  }
+  .act .head {
+    display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
+    background: var(--c); color: var(--tc); border-bottom: 3px solid var(--ink);
+    font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  }
+  .act .head b { font: 400 22px/1 "Rozha One", serif; letter-spacing: 0; }
+  /* the illustration sits in a jharokha (arched window) on the stage blue */
+  .act .window {
+    position: relative; margin: 16px 16px 0; aspect-ratio: 1 / 1.02;
+    border-radius: 999px 999px 14px 14px; overflow: hidden;
+    background: var(--stage); border: 3px solid var(--ink);
+    box-shadow: inset 0 0 0 6px var(--c);
+  }
+  .act .window img { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; object-position: var(--pos, center bottom); }
+  .act .window img.fill { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .act .window .burst {
+    position: absolute; inset: 0;
     background:
-      radial-gradient(circle at 50% 0, var(--cream) 0 7px, transparent 7.5px) 0 14px / 36px 36px repeat-x,
-      var(--tomato);
-    border-top: 5px solid var(--cream);
+      radial-gradient(circle at 50% 58%, var(--cream) 0 15%, var(--ink) 15% 17%, transparent 17%),
+      repeating-conic-gradient(from 0deg at 50% 58%, var(--hot-pink) 0 10deg, var(--sunshine) 10deg 20deg);
   }
-  .walker { position: relative; z-index: 1; height: var(--fig); }
-  .walker img { height: 100%; width: auto; }
-  @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
-    /* columns in proportion to each image's width, so both fill their half at the same scale */
-    .f-proc { grid-template-rows: none; grid-template-columns: 1.05fr 1.22fr; --fig: 395px; }
+  .act .body { padding: 14px 18px 20px; }
+  .act h3 { margin: 0; font-size: 44px; line-height: 1; }
+  .act dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 15px; line-height: 1.35; }
+  .act dt { font-weight: 700; }
+  .act dd { margin: 0; }
+  .dots { display: flex; justify-content: center; gap: 0; }
+  .dots button { width: 44px; height: 44px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); opacity: .25; transition: all .3s var(--ease-out); }
+  .dots button[aria-current="true"]::before { width: 26px; border-radius: 6px; opacity: 1; background: var(--tomato); box-shadow: 0 0 0 2px var(--ink); }
+  @media (min-width: 900px) {
+    .acts { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); grid-auto-columns: auto; overflow: visible; max-width: 1240px; margin: 0 auto; }
+    .act h3 { font-size: 38px; }
+    .dots { display: none; }
   }
 
-  /* ---------- Event panels ---------- */
-  .event { display: flex; flex-direction: column; padding: 34px 34px 40px; }
-  .event .art { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; }
-  /* the picture fills the space above the caption, whole (contain), never over the text */
-  .event .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: var(--pos, center); }
-  /* art that runs off an edge of the original stays flush with the panel's edge */
-  .event .art img.bleed-tl { inset: -17px 0 0 -17px; width: calc(100% + 17px); height: calc(100% + 17px); --pos: left top; }
-  .event .art img.bleed-r { inset: -17px -17px 0 0; width: calc(100% + 17px); height: calc(100% + 17px); --pos: right top; }
-  /* full-bleed: the picture fills the panel up to the inner ruled line (top, left, right), cropping slightly */
-  .event .art img.bleed-full { inset: -17px -17px 0 -17px; width: calc(100% + 34px); height: calc(100% + 17px); object-fit: cover; }
-  .event .cap { padding-top: 18px; }
-  .day { display: inline-block; font: 700 22px/1 "DM Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: 10px 18px; border-radius: 999px; background: var(--c, var(--sunshine)); color: var(--tc, var(--ink)); border: 3px solid var(--ink); }
-  .event h2 { font: 400 78px/1 "Rozha One", serif; margin: 14px 0 10px; color: var(--cream); text-shadow: 4px 4px 0 var(--ink); }
-  .event dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 27px; line-height: 1.3; }
-  .event dt { font-weight: 700; color: var(--cream); }
-  .event dd { margin: 0; }
-
-  /* Reception: a turning medallion in place of an illustration */
-  .medallion {
-    width: min(78%, 340px); aspect-ratio: 1; border-radius: 50%;
-    border: 10px solid var(--ink); box-shadow: 0 0 0 6px var(--cream);
+  /* ================= 5. The venue ================= */
+  .venue { padding: 30px var(--gutter) 40px; text-align: center; }
+  .venue .card {
+    max-width: 560px; margin: 18px auto 0; text-align: left;
+    background: var(--stage); color: var(--cream); border: 3px solid var(--ink); border-radius: 22px; overflow: hidden;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .venue .arch {
+    height: 150px; position: relative;
     background:
-      radial-gradient(circle, var(--cream) 0 26%, var(--ink) 26% 30%, var(--sunshine) 30% 32%, transparent 32%),
-      repeating-conic-gradient(var(--hot-pink) 0 9deg, var(--sunshine) 9deg 18deg);
+      radial-gradient(circle at 50% 100%, transparent 0 78px, var(--cream) 78px 84px, transparent 84px),
+      radial-gradient(circle, rgba(251,243,228,.6) 0 2px, transparent 2.5px) 0 0 / 18px 18px,
+      var(--cobalt);
+    border-bottom: 3px solid var(--ink);
   }
-  /* Venue: a jharokha arch */
-  .jharokha {
-    width: min(70%, 300px); height: 88%; border-radius: 150px 150px 10px 10px;
-    background:
-      radial-gradient(circle, var(--cream) 0 3px, transparent 3.5px) 0 0 / 22px 22px,
-      var(--tomato);
-    border: 10px solid var(--cream); box-shadow: 0 0 0 6px var(--ink), inset 0 0 0 8px var(--ink);
-    display: grid; place-items: center;
+  .venue .arch span {
+    position: absolute; left: 50%; bottom: 0; translate: -50% 0;
+    font: 400 30px/1 "Rozha One", serif; color: var(--sunshine); text-shadow: 2px 2px 0 var(--ink); padding-bottom: 22px;
   }
-  .jharokha span { font: 400 64px/1 "Rozha One", serif; color: var(--cream); text-shadow: 3px 3px 0 var(--ink); }
-  .maps {
-    display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
-    font: 700 26px/1 "DM Sans", sans-serif; color: var(--ink); text-decoration: none;
-    background: var(--sunshine); padding: 18px 26px; border-radius: 999px; box-shadow: 5px 5px 0 var(--ink); border: 3px solid var(--ink);
-  }
-  .maps svg { width: 26px; height: 26px; }
-  .maps:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+  .venue .info { padding: 18px 20px 22px; }
+  .venue h3 { margin: 0; font-size: 34px; line-height: 1.05; }
+  .venue .info p { margin: 8px 0 0; line-height: 1.5; }
+  .venue .note { font-size: 14px; opacity: .85; }
+  .venue .btn { margin-top: 16px; }
 
-  /* ======================================================================
-     Frame-by-frame animation: stepped timing, like a hand-drawn flip book.
-     A panel gets .is-active when the camera arrives on it.
-     ====================================================================== */
-  @keyframes walkInL { from { transform: translateX(-125%); } }
-  @keyframes walkInR { from { transform: translateX(125%); } }
-  @keyframes bob { 0%, 49% { translate: 0 0; rotate: -1deg; } 50%, 100% { translate: 0 -10px; rotate: 1deg; } }
-  @keyframes boil { 0%, 49% { rotate: -.5deg; } 50%, 100% { rotate: .5deg; } }
-  @keyframes popIn { 0% { opacity: 0; scale: .8; rotate: -3deg; } 60% { opacity: 1; scale: 1.05; rotate: 1.5deg; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
-  @keyframes stepUp { from { opacity: 0; translate: 0 30px; } }
-  @keyframes turn { to { rotate: 1turn; } }
+  /* ================= 6. Stickers & curtain call ================= */
+  .stickers { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 20px var(--gutter) 6px; }
+  .sticker { width: 108px; height: 108px; border: 0; padding: 0; background: none; cursor: pointer; }
+  .sticker svg { width: 100%; height: 100%; filter: drop-shadow(3px 3px 0 var(--ink)); }
+  .sticker.is-wiggling svg { animation: wiggle .6s steps(6); }
+  @keyframes wiggle { 20% { rotate: -12deg; scale: 1.08; } 40% { rotate: 10deg; } 60% { rotate: -6deg; } 80% { rotate: 3deg; } }
+  footer { text-align: center; padding: 18px var(--gutter) calc(120px + env(safe-area-inset-bottom)); }
+  footer .fin { font: 400 56px/1 "Rozha One", serif; color: var(--tomato); text-shadow: 3px 3px 0 var(--cream); margin: 0; }
+  footer p { margin: 6px 0 0; font-weight: 600; }
 
-  .is-active .doli   { animation: walkInL 2.6s steps(26) both; }
-  .is-active .baraat { animation: walkInR 2.6s steps(26) .2s both; }
-  .is-active .walker img { animation: bob .3s linear 9, boil .8s linear 2.8s infinite; }
+  /* ================= Reveal on scroll ================= */
+  .js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
 
-  .is-active .art > * { animation: popIn .6s steps(6) both, boil .8s linear .6s infinite; }
-  .is-active .cap > * { animation: stepUp .5s steps(5) both; }
-  .is-active .cap > :nth-child(2) { animation-delay: .1s; }
-  .is-active .cap > :nth-child(3) { animation-delay: .2s; }
-  .is-active .cap > :nth-child(4) { animation-delay: .3s; }
-  .f-reception.is-active .medallion { animation: popIn .6s steps(6) both, turn 24s steps(48) .6s infinite; }
-  .f-title.is-active > :not(.arches) { animation: stepUp .5s steps(5) both; }
-  .f-title.is-active h1 { animation-delay: .12s; }
-  .f-title.is-active .date { animation-delay: .24s; }
-
-  /* ---------- Overlay UI ---------- */
-  .hint {
-    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 5;
-    display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px;
-    background: var(--sunshine); color: var(--ink); font-weight: 700; font-size: 15px; border: 3px solid var(--ink);
-    box-shadow: 0 8px 24px rgba(0,0,0,.3); transition: opacity .4s, translate .4s; white-space: nowrap;
-  }
-  .hint svg { width: 18px; height: 18px; animation: nudge 1s steps(2) infinite; }
-  @keyframes nudge { 50% { translate: 0 4px; } }
-  .hint.is-hidden { opacity: 0; translate: -50% 20px; pointer-events: none; }
-
+  /* ================= Dock ================= */
   .dock {
-    position: fixed; z-index: 10; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
-    display: flex; gap: 4px; padding: 6px;
-    background: var(--ink); border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.4);
-    transform: translate(-50%, 160%); transition: transform .5s cubic-bezier(.16,1,.3,1);
+    position: fixed; z-index: 20; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex; gap: 2px; padding: 5px; background: var(--ink); border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    transform: translate(-50%, 170%); transition: transform .5s var(--ease-out);
   }
   .dock.is-shown { transform: translate(-50%, 0); }
   .dock a {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    min-width: 62px; min-height: 52px; padding: 4px 10px; border-radius: 999px;
-    color: var(--cream); text-decoration: none; line-height: 1;
-    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-    transition: background-color .3s, color .3s, transform .15s;
+    min-width: 68px; min-height: 50px; padding: 4px 10px; border-radius: 999px; color: var(--cream); text-decoration: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    transition: background-color .3s, color .3s, transform .12s;
   }
-  .dock b { font: 400 22px/1 "Rozha One", serif; }
-  .dock span { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; }
-  .dock svg { width: 22px; height: 22px; }
+  .dock svg { width: 20px; height: 20px; }
   .dock a.is-active { background: var(--sunshine); color: var(--ink); }
   .dock a:active { transform: scale(.92); }
 
-  .outro {
-    position: fixed; left: 50%; top: calc(18px + env(safe-area-inset-top)); translate: -50% 0; z-index: 5;
-    font: 400 26px/1.1 "Rozha One", serif; color: var(--cream); text-align: center; white-space: nowrap;
-    padding: 12px 22px; border-radius: 999px; background: var(--hot-pink); box-shadow: 4px 4px 0 var(--ink); border: 3px solid var(--ink);
-    transition: opacity .4s, translate .4s;
-  }
-  .outro.is-hidden { opacity: 0; translate: -50% -20px; }
-
-  footer { text-align: center; padding: 48px 16px calc(120px + env(safe-area-inset-bottom)); }
-  footer { color: var(--ink); }
-  footer b { display: block; font: 400 34px/1.1 "Rozha One", serif; color: var(--tomato); }
-  footer p { margin: 8px 0 0; }
-
-  /* Without JavaScript, show the painting as a plain scrollable picture */
-  html:not(.js) .viewport { position: static; height: auto; overflow: auto; }
-  html:not(.js) .canvas { position: static; }
-
   @media (prefers-reduced-motion: reduce) {
-    .is-active .doli, .is-active .baraat, .is-active .walker img, .is-active .art > *,
-    .is-active .cap > *, .f-reception.is-active .medallion, .f-title.is-active > *, .hint svg { animation: none !important; }
-    .dock, .dock a, .hint, .outro { transition: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .marquee, .js [data-reveal], .js .band .walker { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-<main class="story" id="story">
-  <div class="viewport">
-    <div class="canvas" id="canvas">
-
-      <header class="frame f-title" data-frame="title">
-        <div class="arches" aria-hidden="true"></div>
-        <span class="pill">We're getting married</span>
-        <h1>Ekshu <span class="amp">&amp;</span> Anvita</h1>
-        <p class="date">18–20 February 2027 · Jaipur</p>
-      </header>
-
-      <section class="frame f-proc" data-frame="proc" aria-label="The doli and the baraat arrive">
-        <div class="register">
-          <div class="walker doli"><img src="assets/art/doli.webp" alt="The bride's doli, carried by musicians and flower-bearers" width="1600" height="1521"></div>
-          <div class="ground" aria-hidden="true"></div>
-        </div>
-        <div class="register">
-          <div class="walker baraat"><img src="assets/art/baraat.webp" alt="The groom's baraat: musicians with horn and drums, and the groom on horseback" width="1600" height="1313"></div>
-          <div class="ground" aria-hidden="true"></div>
-        </div>
-      </section>
-
-      <article class="frame event f-mehendi" data-frame="mehendi" style="--c:var(--mint)">
-        <div class="art"><img class="bleed-full" style="--pos: center 30%" src="assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a patterned sari" width="1314" height="1600"></div>
-        <div class="cap">
-          <span class="day">Day one · Thursday</span>
-          <h2>Mehendi</h2>
-          <dl><dt>When</dt><dd>18 February</dd><dt>Where</dt><dd>Venue to be confirmed</dd></dl>
-        </div>
-      </article>
-
-      <article class="frame event f-haldi" data-frame="haldi" style="--c:var(--turmeric)">
-        <div class="art"><img class="bleed-tl" src="assets/art/haldi.webp" alt="Feet with anklets and turmeric, among flowers" width="1521" height="1600"></div>
-        <div class="cap">
-          <span class="day">Day two · Friday</span>
-          <h2>Haldi</h2>
-          <dl><dt>When</dt><dd>19 February, morning</dd><dt>Where</dt><dd>Gopal Bagh Resort, Jaipur</dd></dl>
-        </div>
-      </article>
-
-      <article class="frame event f-sangeet" data-frame="sangeet" style="--c:var(--bubblegum)">
-        <div class="art"><img src="assets/art/sangeet.webp" alt="A couple dancing in traditional dress" width="1247" height="1600"></div>
-        <div class="cap">
-          <span class="day">Day two · Friday</span>
-          <h2>Sangeet</h2>
-          <dl><dt>When</dt><dd>19 February, evening</dd><dt>Where</dt><dd>Gopal Bagh Resort, Jaipur</dd></dl>
-        </div>
-      </article>
-
-      <article class="frame event f-phere" data-frame="phere" style="--c:var(--tomato); --tc:var(--cream)">
-        <div class="art"><img class="bleed-full" style="--pos: right 45%" src="assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600"></div>
-        <div class="cap">
-          <span class="day">Day three · Saturday</span>
-          <h2>Phere</h2>
-          <dl><dt>When</dt><dd>20 February, morning</dd><dt>Where</dt><dd>Gopal Bagh Resort, Jaipur</dd></dl>
-        </div>
-      </article>
-
-      <article class="frame event f-reception" data-frame="reception" style="--c:var(--hot-pink); --tc:var(--cream)">
-        <div class="art"><div class="medallion" aria-hidden="true"></div></div>
-        <div class="cap">
-          <span class="day">Day three · Saturday</span>
-          <h2>Reception</h2>
-          <dl><dt>When</dt><dd>20 February, evening</dd><dt>Where</dt><dd>Gopal Bagh Resort, Jaipur</dd></dl>
-        </div>
-      </article>
-
-      <section class="frame event f-venue" data-frame="venue" style="--c:var(--sky); --tc:var(--cream)" aria-labelledby="venue-title">
-        <div class="art"><div class="jharokha" aria-hidden="true"><span>Jaipur</span></div></div>
-        <div class="cap">
-          <span class="day">The venue</span>
-          <h2 id="venue-title">Gopal Bagh Resort</h2>
-          <dl><dt>For</dt><dd>Haldi, Sangeet, Phere and Reception</dd></dl>
-          <a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Gopal+Bagh+Resort+Jaipur" target="_blank" rel="noopener">
-            Open in Maps
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-        </div>
-      </section>
-
-    </div>
+<!-- 1. Opening -->
+<header class="stage" id="top">
+  <div class="valance" aria-hidden="true"></div>
+  <div class="curtain l" aria-hidden="true"></div>
+  <div class="curtain r" aria-hidden="true"></div>
+  <div class="marquee">
+    <div class="now">Now showing in Jaipur</div>
+    <h1 class="display">Ekshu <span class="amp">&amp;</span> Anvita</h1>
+    <p class="sub">A wedding in five acts</p>
+    <div class="when"><span class="chip">18–20 Feb 2027</span><span class="chip b">Gopal Bagh Resort</span></div>
   </div>
+  <a class="cue" href="#arrival">Take your seats
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </a>
+</header>
+<div class="checker"></div>
+
+<main>
+  <!-- 2. The arrival -->
+  <section class="arrival" id="arrival" aria-labelledby="arrival-title">
+    <header>
+      <span class="eyebrow">Prologue</span>
+      <h2 class="display" id="arrival-title">The arrival</h2>
+      <p>The doli from one wing, the baraat from the other.</p>
+    </header>
+    <div class="bands">
+      <div class="band doli"><div class="walker"><img src="assets/art/doli.webp" alt="The bride's doli, carried by musicians and flower-bearers" width="1600" height="1521"></div><div class="floor" aria-hidden="true"></div></div>
+      <div class="band baraat"><div class="walker"><img src="assets/art/baraat.webp" alt="The groom's baraat: musicians with horn and drums, and the groom on horseback" width="1600" height="1313"></div><div class="floor" aria-hidden="true"></div></div>
+    </div>
+  </section>
+  <div class="checker"></div>
+
+  <!-- 3. The ticket -->
+  <section class="ticket-wrap" id="ticket" aria-labelledby="ticket-title">
+    <div class="ticket" data-reveal>
+      <div class="main">
+        <div class="top"><span class="admit">Admit you</span><span class="no">No. 18·02·27</span></div>
+        <h2 class="display" id="ticket-title">Ekshu &amp; Anvita</h2>
+        <p class="what">A wedding in five acts</p>
+        <dl>
+          <div><dt>Dates</dt><dd>18–20 February 2027</dd></div>
+          <div><dt>City</dt><dd>Jaipur</dd></div>
+          <div><dt>Venue</dt><dd>Gopal Bagh Resort</dd></div>
+          <div><dt>Acts</dt><dd>Five, over three days</dd></div>
+        </dl>
+        <div class="count" aria-live="polite"><b id="days">—</b><span id="days-label">days until curtain up</span></div>
+      </div>
+      <div class="stub" id="stub">
+        <p>Save the dates<small>All five acts, in your calendar</small></p>
+        <button class="btn" type="button" id="tear">
+          Tear here
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M4 12h4M16 12h4"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="saved" id="saved">
+      <p>Your stub is torn. Now save the dates:</p>
+      <a class="btn light" href="assets/v2/ekshu-anvita.ics" download="ekshu-anvita-wedding.ics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Add all five to my calendar
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. The programme -->
+  <section class="programme" id="programme" aria-labelledby="programme-title">
+    <header>
+      <span class="eyebrow">The programme</span>
+      <h2 class="display" id="programme-title">Five acts</h2>
+      <p>Swipe through the three days.</p>
+    </header>
+    <div class="acts" id="acts">
+      <article class="act" style="--c:var(--mint)" aria-label="Act one: Mehendi">
+        <div class="head"><span>Act</span><b>I</b><span>Thursday</span></div>
+        <div class="window"><img class="fill" style="--pos:center 30%" src="assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a green patterned sari" width="1314" height="1600" loading="lazy"></div>
+        <div class="body"><h3 class="display">Mehendi</h3>
+          <dl><dt>When</dt><dd>18 February</dd><dt>Where</dt><dd>Venue to be confirmed</dd></dl></div>
+      </article>
+      <article class="act" style="--c:var(--turmeric)" aria-label="Act two: Haldi">
+        <div class="head"><span>Act</span><b>II</b><span>Friday</span></div>
+        <div class="window"><img style="--pos:left top" src="assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
+        <div class="body"><h3 class="display">Haldi</h3>
+          <dl><dt>When</dt><dd>19 February, morning</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
+      </article>
+      <article class="act" style="--c:var(--bubblegum)" aria-label="Act three: Sangeet">
+        <div class="head"><span>Act</span><b>III</b><span>Friday</span></div>
+        <div class="window"><img src="assets/art/sangeet.webp" alt="A couple dancing in traditional dress" width="1247" height="1600" loading="lazy"></div>
+        <div class="body"><h3 class="display">Sangeet</h3>
+          <dl><dt>When</dt><dd>19 February, evening</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
+      </article>
+      <article class="act" style="--c:var(--tomato); --tc:var(--cream)" aria-label="Act four: Phere">
+        <div class="head"><span>Act</span><b>IV</b><span>Saturday</span></div>
+        <div class="window"><img class="fill" style="--pos:right 40%" src="assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
+        <div class="body"><h3 class="display">Phere</h3>
+          <dl><dt>When</dt><dd>20 February, morning</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
+      </article>
+      <article class="act" style="--c:var(--hot-pink); --tc:var(--cream)" aria-label="Act five: Reception">
+        <div class="head"><span>Act</span><b>V</b><span>Saturday</span></div>
+        <div class="window"><div class="burst" aria-hidden="true"></div></div>
+        <div class="body"><h3 class="display">Reception</h3>
+          <dl><dt>When</dt><dd>20 February, evening</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
+      </article>
+    </div>
+    <div class="dots" id="dots" aria-label="Choose an act"></div>
+  </section>
+
+  <!-- 5. The venue -->
+  <section class="venue" id="venue" aria-labelledby="venue-title">
+    <span class="eyebrow">The theatre</span>
+    <h2 class="display" id="venue-title">The venue</h2>
+    <div class="card" data-reveal>
+      <div class="arch" aria-hidden="true"><span>Jaipur</span></div>
+      <div class="info">
+        <h3 class="display">Gopal Bagh Resort</h3>
+        <p>Acts II to V: Haldi, Sangeet, Phere and Reception, on 19 and 20 February.</p>
+        <p class="note">The Mehendi venue on 18 February will be confirmed soon.</p>
+        <a class="btn light" href="https://www.google.com/maps/search/?api=1&amp;query=Gopal+Bagh+Resort+Jaipur" target="_blank" rel="noopener">
+          Open in Maps
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<div class="hint" aria-hidden="true">
-  Scroll to begin the story
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+<!-- 6. Stickers & curtain call -->
+<div class="stickers" aria-label="Stickers">
+  <button class="sticker" type="button" aria-label="Sticker: Ekshu and Anvita">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring1" d="M60 60 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0"/></defs>
+      <circle cx="60" cy="60" r="56" fill="#1B47B0" stroke="#1E1414" stroke-width="4"/>
+      <text font-family="DM Sans, sans-serif" font-weight="700" font-size="11" letter-spacing="2.4" fill="#F6E24A"><textPath href="#ring1">EKSHU &amp; ANVITA · JAIPUR · 2027 ·</textPath></text>
+      <text x="60" y="68" text-anchor="middle" font-family="Rozha One, serif" font-size="26" fill="#FBF3E4">E&amp;A</text></svg>
+  </button>
+  <button class="sticker" type="button" aria-label="Sticker: five acts">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M60 4 70 20 88 12 90 32 110 34 102 52 116 66 98 76 104 96 84 96 78 114 60 104 42 114 36 96 16 96 22 76 4 66 18 52 10 34 30 32 32 12 50 20Z" fill="#F6E24A" stroke="#1E1414" stroke-width="4" stroke-linejoin="round"/>
+      <text x="60" y="58" text-anchor="middle" font-family="Rozha One, serif" font-size="28" fill="#E8341C">5</text>
+      <text x="60" y="78" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="#1E1414">ACTS</text></svg>
+  </button>
+  <button class="sticker" type="button" aria-label="Sticker: Jaipur">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="8" y="20" width="104" height="80" rx="40" fill="#EC4F9E" stroke="#1E1414" stroke-width="4"/>
+      <rect x="18" y="30" width="84" height="60" rx="30" fill="none" stroke="#FBF3E4" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="60" y="68" text-anchor="middle" font-family="Rozha One, serif" font-size="24" fill="#FBF3E4">Jaipur</text></svg>
+  </button>
 </div>
-<div class="outro is-hidden" aria-hidden="true">See you in Jaipur</div>
-
-<nav class="dock" aria-label="Jump to a day">
-  <a href="#" data-to="mehendi"><b>18</b><span>Thu</span></a>
-  <a href="#" data-to="haldi"><b>19</b><span>Fri</span></a>
-  <a href="#" data-to="phere"><b>20</b><span>Sat</span></a>
-  <a href="#" data-to="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Venue</span></a>
-</nav>
-
 <footer>
-  <b>Ekshu &amp; Anvita</b>
-  <p>18–20 February 2027 · Gopal Bagh Resort, Jaipur</p>
+  <p class="fin">Fin.</p>
+  <p>Ekshu &amp; Anvita · 18–20 February 2027 · Jaipur</p>
 </footer>
 
+<nav class="dock" aria-label="Sections">
+  <a href="#ticket" data-sec="ticket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Ticket</a>
+  <a href="#programme" data-sec="programme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Acts</a>
+  <a href="#venue" data-sec="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Venue</a>
+  <a href="assets/v2/ekshu-anvita.ics" download="ekshu-anvita-wedding.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Save</a>
+</nav>
+
 <script>
-/*
- * Camera over the painted canvas.
- * The page scrolls through a list of "stops" (a panel, a group of panels, or the
- * whole painting). Between two stops the camera eases across, pulling back a little
- * mid-way so you see the neighbouring panels, then pushes in. Panels the camera has
- * arrived on get .is-active, which plays their frame-by-frame animation.
- */
 (function () {
-  const story = document.getElementById('story');
-  const viewport = story.querySelector('.viewport');
-  const canvas = document.getElementById('canvas');
-  const frames = Object.fromEntries([...canvas.querySelectorAll('[data-frame]')].map((f) => [f.dataset.frame, f]));
-  const hint = document.querySelector('.hint');
-  const outro = document.querySelector('.outro');
-  const dock = document.querySelector('.dock');
-  const dockLinks = [...dock.querySelectorAll('a')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const PLAN = [
-    ['title', 'proc'], ['proc'], ['mehendi'], ['haldi'], ['sangeet'],
-    ['phere'], ['reception'], ['venue'], 'overview',
-  ];
-  const DAY_OF = { mehendi: 0, haldi: 1, sangeet: 1, phere: 2, reception: 2, venue: 3 };
-  const PULL_BACK = 0.7;   // how far the camera zooms out mid-travel
-  const SEG = 1.1;         // scroll length of each stop, in screen heights
+  // 1. curtains part shortly after load
+  const stage = document.querySelector('.stage');
+  setTimeout(() => stage.classList.add('is-open'), reduced ? 0 : 450);
 
-  let stops = [], seg = 0, vw = 0, vh = 0, availH = 0, overview;
-  let current = 0, target = 0, raf = 0, idleTimer = 0, lastKey = '';
+  // reveal blocks, and walk each procession on as its band comes into view
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: 0.35 });
+  document.querySelectorAll('[data-reveal], .band').forEach((el) => io.observe(el));
 
-  const rectOf = (names) => {
-    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
-    names.forEach((n) => {
-      const f = frames[n];
-      x1 = Math.min(x1, f.offsetLeft); y1 = Math.min(y1, f.offsetTop);
-      x2 = Math.max(x2, f.offsetLeft + f.offsetWidth); y2 = Math.max(y2, f.offsetTop + f.offsetHeight);
-    });
-    return { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
-  };
-  const fit = (r, pad, cap) => ({
-    s: Math.min(cap, (vw * pad) / r.w, (availH * pad) / r.h),
-    cx: r.x + r.w / 2, cy: r.y + r.h / 2,
+  // 3. countdown to curtain up (18 Feb 2027, India time)
+  const start = new Date('2027-02-18T00:00:00+05:30');
+  const days = Math.ceil((start - Date.now()) / 864e5);
+  const d = document.getElementById('days'), lbl = document.getElementById('days-label');
+  if (days > 1) { d.textContent = days; }
+  else if (days === 1) { d.textContent = '1'; lbl.textContent = 'day until curtain up'; }
+  else { d.textContent = '♥'; lbl.textContent = 'The show is on'; }
+
+  // tear the stub: a few stepped frames, then the calendar button appears
+  const stub = document.getElementById('stub'), saved = document.getElementById('saved');
+  document.getElementById('tear').addEventListener('click', () => {
+    if (navigator.vibrate) navigator.vibrate(18);
+    const done = () => { stub.style.visibility = 'hidden'; saved.classList.add('is-shown'); saved.querySelector('a').focus({ preventScroll: true }); };
+    if (reduced) return done();
+    stub.classList.add('is-torn');
+    stub.addEventListener('animationend', done, { once: true });
   });
 
-  function layout() {
-    vw = viewport.clientWidth; vh = viewport.clientHeight;
-    availH = vh - 84;                                   // keep clear of the dock
-    overview = { ...fit({ x: -22, y: -22, w: canvas.offsetWidth + 44, h: canvas.offsetHeight + 44 }, 0.92, 9), frames: [], overview: true };
-    stops = [];
-    PLAN.forEach((p) => {
-      const st = p === 'overview' ? overview : { ...fit(rectOf(p), 0.94, 1.5), frames: p };
-      const prev = stops[stops.length - 1];
-      // skip a stop the camera would barely move to (e.g. phones, where the hero already shows the procession)
-      if (prev && !st.overview && Math.abs(Math.log(st.s / prev.s)) < 0.12 &&
-          Math.hypot(st.cx - prev.cx, st.cy - prev.cy) * st.s < vh * 0.12) {
-        prev.frames = [...new Set([...prev.frames, ...st.frames])];
-        return;
-      }
-      stops.push(st);
-    });
-    seg = vh * SEG;
-    story.style.height = `${(stops.length - 1) * seg + vh}px`;
-    onScroll(); current = target; render();
-  }
+  // 4. programme carousel: dots follow the swipe, and tapping a dot jumps to that act
+  const acts = [...document.querySelectorAll('.act')], track = document.getElementById('acts'), dots = document.getElementById('dots');
+  acts.forEach((a) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', a.getAttribute('aria-label'));
+    b.addEventListener('click', () => track.scrollTo({ left: a.offsetLeft - (track.clientWidth - a.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' }));
+    dots.append(b);
+  });
+  const setDot = (i) => [...dots.children].forEach((b, k) => b.setAttribute('aria-current', k === i));
+  setDot(0);
+  const carouselIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.intersectionRatio > 0.6) setDot(acts.indexOf(e.target));
+  }), { root: track, threshold: [0.6] });
+  acts.forEach((a) => carouselIO.observe(a));
 
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const ease = (t) => t * t * (3 - 2 * t);
-  const lerp = (a, b, t) => a + (b - a) * t;
-
-  function render() {
-    const n = stops.length;
-    let i = Math.floor(current), f = current - i;
-    if (i >= n - 1) { i = n - 2; f = 1; }
-    const a = stops[i], b = stops[i + 1];
-    const t = ease(clamp((f - 0.2) / 0.6, 0, 1));      // hold at each stop, travel in between
-    let ls = lerp(Math.log(a.s), Math.log(b.s), t) + Math.log(PULL_BACK) * Math.sin(Math.PI * t);
-    const s = Math.exp(Math.max(ls, Math.log(overview.s)));
-    const cx = lerp(a.cx, b.cx, t), cy = lerp(a.cy, b.cy, t);
-    canvas.style.transform = `translate3d(${vw / 2 - cx * s}px, ${availH / 2 - cy * s}px, 0) scale(${s})`;
-
-    // which panels count as "arrived on"
-    let active;
-    if (t < 0.12) active = a.frames;
-    else if (t > 0.88) active = b.frames;
-    else active = a.frames.filter((x) => b.frames.includes(x));
-    const key = active.join();
-    if (key !== lastKey) {
-      lastKey = key;
-      Object.entries(frames).forEach(([name, el]) => el.classList.toggle('is-active', active.includes(name)));
-      const day = active.length === 1 ? DAY_OF[active[0]] : undefined;
-      dockLinks.forEach((l, k) => l.classList.toggle('is-active', k === day));
-    }
-    hint.classList.toggle('is-hidden', current > 0.15);
-    dock.classList.toggle('is-shown', current > 0.6);
-    outro.classList.toggle('is-hidden', current < n - 1.15);
-  }
-
-  function tick() {
-    raf = 0;
-    const d = target - current;
-    current = reduced || Math.abs(d) < 0.0005 ? target : current + d * 0.18;
-    canvas.style.willChange = 'transform';
-    render();
-    if (current !== target) raf = requestAnimationFrame(tick);
-    // once the camera rests, drop will-change so the browser redraws text and art sharply at this zoom
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => { canvas.style.willChange = 'auto'; }, 180);
-  }
-  function onScroll() {
-    target = clamp((scrollY - story.offsetTop) / seg, 0, stops.length - 1);
-    if (!raf) raf = requestAnimationFrame(tick);
-  }
-
-  dockLinks.forEach((l) => l.addEventListener('click', (e) => {
-    e.preventDefault();
-    const k = stops.findIndex((st) => st.frames.includes(l.dataset.to));
-    scrollTo({ top: story.offsetTop + k * seg, behavior: reduced ? 'auto' : 'smooth' });
+  // 6. stickers wiggle when tapped
+  document.querySelectorAll('.sticker').forEach((s) => s.addEventListener('click', () => {
+    s.classList.remove('is-wiggling'); void s.offsetWidth; s.classList.add('is-wiggling');
+    if (navigator.vibrate) navigator.vibrate(10);
   }));
 
-  addEventListener('scroll', onScroll, { passive: true });
-  let lastW = 0, lastH = 0;
-  addEventListener('resize', () => {
-    // ignore the small height changes from mobile browser toolbars
-    if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 120) { lastW = innerWidth; lastH = innerHeight; layout(); }
-  });
-  lastW = innerWidth; lastH = innerHeight;
-  document.fonts.ready.then(layout);
-  layout();
+  // dock: shown after the opening, highlights the section on screen
+  const dock = document.querySelector('.dock'), links = [...dock.querySelectorAll('a[data-sec]')];
+  new IntersectionObserver(([e]) => dock.classList.toggle('is-shown', !e.isIntersecting), { threshold: 0.1 }).observe(stage);
+  const secIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.dataset.sec === e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['ticket', 'programme', 'venue'].forEach((id) => secIO.observe(document.getElementById(id)));
 })();
 </script>
 </body>
