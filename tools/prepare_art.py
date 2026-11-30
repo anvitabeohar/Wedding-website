@@ -8,8 +8,11 @@ For each illustration this:
      line work and shading,
   3. trims it to the artwork and writes assets/art/<name>.webp (lossless, with alpha).
 
-If you supply an illustration that already has a transparent background (PNG),
-put it at assets/originals/<name>.png and it is used instead of the JPG, with no keying.
+Better versions of an illustration go in assets/originals/ and are used instead:
+  assets/originals/<name>.png  transparent background, used as is (no keying)
+  assets/originals/<name>.jpg  on a plain white background; the white that touches
+                               the edge of the picture is removed (enclosed cream areas
+                               inside the figures are kept)
 
 Re-run after replacing any original:
     python3 tools/prepare_art.py
@@ -17,7 +20,7 @@ Re-run after replacing any original:
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 BLUE = np.array([0x1B, 0x47, 0xB0], float)
@@ -91,6 +94,25 @@ def key_out_blue(rgb):
     return rgb, alpha
 
 
+def key_out_white(rgb):
+    """Remove the white background: near-white pixels connected to the picture's edge."""
+    h, w, _ = rgb.shape
+    mn = rgb.min(axis=2)
+    near = Image.fromarray(np.where(mn > 236, 255, 0).astype(np.uint8)).copy()  # copy: writable
+    for x, y in [(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)]:
+        if near.getpixel((x, y)) == 255:
+            ImageDraw.floodfill(near, (x, y), 128)
+    bg = np.asarray(near) == 128
+    # soft edge: in a 2px ring around the background, alpha follows how un-white the pixel is
+    ring = np.asarray(Image.fromarray(bg.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(5))) > 0
+    alpha = np.ones((h, w))
+    alpha[ring] = np.clip((255 - mn[ring]) / 60, 0, 1)
+    alpha[bg] = 0
+    a = np.maximum(alpha, 1e-3)[..., None]
+    rgb = np.clip((rgb - (1 - a) * 255) / a, 0, 255)  # un-mix the white from soft edges
+    return rgb, alpha
+
+
 def recolour(rgb):
     flat = rgb.reshape(-1, 3)
     out = np.empty_like(flat)
@@ -104,10 +126,12 @@ def recolour(rgb):
 
 
 def prepare(name, src):
-    png = ROOT / f"assets/originals/{name}.png"
+    png, jpg = ROOT / f"assets/originals/{name}.png", ROOT / f"assets/originals/{name}.jpg"
     if png.exists():
         im = np.asarray(Image.open(png).convert("RGBA"), float)
         rgb, alpha = im[..., :3], im[..., 3] / 255
+    elif jpg.exists():
+        rgb, alpha = key_out_white(np.asarray(Image.open(jpg).convert("RGB"), float))
     else:
         rgb, alpha = key_out_blue(np.asarray(Image.open(ROOT / src).convert("RGB"), float))
     rgba = np.dstack([recolour(rgb), alpha * 255]).astype(np.uint8)
