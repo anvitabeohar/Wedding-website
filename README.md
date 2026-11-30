@@ -15,5 +15,5 @@ Extra assets: `assets/v2/favicon.svg` (monogram), `assets/v2/og.png` (link previ
 iMessage), `assets/v2/ekshu-anvita.ics` (calendar). Illustrations come from `assets/art/`, built by
 `tools/prepare_art.py` from `assets/originals/`.
 
-Once the site has a public address, change the `og:image` meta tag in `index.html` to an absolute URL
-so link previews show the image.
+Published at https://anvitabeohar.github.io/Wedding-website/v2/ (a copy on `main`, refreshed with
+`tools/publish_v2.sh`).
