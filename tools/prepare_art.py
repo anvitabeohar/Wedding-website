@@ -146,7 +146,7 @@ def prepare(name, src):
         img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
     dest = ROOT / f"assets/art/{name}.webp"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    img.save(dest, lossless=True, method=6)
+    img.save(dest, quality=90, alpha_quality=100, method=6)  # lossy colour, exact edges
     print(dest.relative_to(ROOT), img.size)
 
 
