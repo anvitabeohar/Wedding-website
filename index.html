@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B47B0">
 <title>Ekshu &amp; Anvita</title>
 <meta name="description" content="Ekshu and Anvita are getting married: 18–20 February 2027, Jaipur.">
 <script>document.documentElement.classList.add('js')</script>
@@ -94,9 +95,28 @@
   @keyframes enter-right { from { transform: translateX(110vw); }  to { transform: none; } }
   @keyframes bob { from { transform: translateY(0) rotate(-.6deg); } to { transform: translateY(-8px) rotate(.6deg); } }
 
+  /* Phones: a taller stage, and the two processions overlap as they meet:
+     the baraat rides in high on the right, the doli is carried in low on the left. */
   @media (max-width: 640px) {
-    .stage { min-height: 0; padding-bottom: 64px; }
-    .procession { margin-top: 40px; }
+    .valance { height: 44px; background-size: 44px 22px, 100% 22px; }
+    .valance { background:
+      radial-gradient(circle at 50% 0, var(--tomato) 0 21px, transparent 22px) 0 100% / 44px 22px repeat-x,
+      repeating-linear-gradient(90deg, var(--tomato) 0 22px, var(--hot-pink) 22px 44px) 0 0 / 100% 22px no-repeat; }
+    /* the hero fills the first screen: names on top, the procession takes the rest */
+    .stage { height: calc(100svh - 62px); min-height: 480px; max-height: 900px; padding: 18px 22px 16px; justify-content: flex-start; }
+    .eyebrow { font-size: 11px; padding: 5px 12px; border-width: 2px; }
+    .names h1 { font-size: clamp(32px, 11vw, 60px); white-space: nowrap; margin: 10px 0 6px; text-shadow: 3px 3px 0 var(--hot-pink), 6px 6px 0 var(--ink); }
+    .names .date { font-size: 16px; margin-bottom: 12px; }
+    .names .btn { min-height: 44px; padding: 10px 20px; font-size: 15px; }
+    .procession { display: block; position: relative; flex: 1; width: 100%; margin: 12px 0 0; padding: 0; container-type: size; }
+    /* sized to whichever runs out first, height or width, so the whole scene fits any phone:
+       baraat high on the right, doli low on the left (873x717 and 338x322 artwork) */
+    .walker { position: absolute; }
+    .walker img { height: 100%; width: auto; max-width: none; }
+    .baraat { right: 0; top: 0; height: min(62cqh, 100cqw * 717 / 873); }
+    .doli { left: 0; bottom: 0; height: min(50cqh, 64cqw * 322 / 338); z-index: 1; }
+    .replay { right: 26px; bottom: 16px; padding: 0; width: 44px; justify-content: center; }
+    .replay .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   }
 
   /* Recipe: staggered blur-rise entrance (lands as the processions meet) */
@@ -119,12 +139,19 @@
     content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fill, var(--hot-pink));
     transform: translateX(-101%); transition: transform .6s var(--ease-out-expo);
   }
-  .btn:hover, .btn:focus-visible { color: var(--cream); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-  .btn:hover::before, .btn:focus-visible::before { transform: none; }
-  .btn:active { transform: none; box-shadow: 2px 2px 0 var(--ink); }
+  @media (hover: hover) {
+    .btn:hover { color: var(--cream); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn:hover::before { transform: none; }
+    .btn:hover svg { transform: translateY(3px); }
+  }
+  .btn:focus-visible { color: var(--cream); }
+  .btn:focus-visible::before { transform: none; }
+  /* touch: the fill snaps in while pressed and the button sinks into its shadow */
+  .btn:active { color: var(--cream); transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); transition-duration: .08s; }
+  .btn:active::before { transform: none; transition-duration: .15s; }
+  .btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   .btn svg { width: 18px; height: 18px; transition: transform .6s var(--ease-out-expo); }
-  .btn:hover svg { transform: translateY(3px); }
-  .btn--small { min-height: 36px; padding: 8px 14px; font-size: 13px; background: var(--cream); --fill: var(--cobalt); box-shadow: 3px 3px 0 var(--ink); }
+  .btn--small { min-height: 44px; padding: 8px 14px; font-size: 13px; background: var(--cream); --fill: var(--cobalt); box-shadow: 3px 3px 0 var(--ink); }
 
   .replay { position: absolute; right: clamp(28px, 6vw, 72px); bottom: 16px; z-index: 3; }
 
@@ -177,7 +204,7 @@
     height: 100%; min-width: 0; background: var(--stage);
     border-right: 4px solid var(--ink);
   }
-  .stack-card .media img { width: 100%; height: 100%; object-fit: cover; }
+  .stack-card .media img { width: 100%; height: 100%; object-fit: contain; object-position: var(--pos, center); }
   .stack-card .media.burst {
     background:
       radial-gradient(circle, var(--cream) 0 15%, var(--ink) 15% 17%, transparent 17%),
@@ -198,8 +225,8 @@
   .stack-card dd { margin: 0; }
 
   @media (max-width: 700px) {
-    .stack-slot { padding-top: 3.5rem; }
-    .stack-card { grid-template-columns: 1fr; grid-template-rows: 30vh auto; height: auto; border-radius: 24px; }
+    .stack-slot { height: 85svh; padding-top: 3rem; }
+    .stack-card { grid-template-columns: 1fr; grid-template-rows: 36svh auto; height: auto; border-radius: 24px; }
     .stack-card .media { width: 100%; border-right: 0; border-bottom: 4px solid var(--ink); }
     .stack-card .info { padding: 18px 20px 22px; }
   }
@@ -224,7 +251,28 @@
   .js [data-reveal="scale"] { transform: scale(.95); transition-timing-function: var(--ease-out-quint); }
   .js [data-reveal].is-in { opacity: 1; transform: none; }
 
-  footer { text-align: center; padding: 28px 16px 44px; font-weight: 600; }
+  footer { text-align: center; padding: 28px 16px calc(110px + env(safe-area-inset-bottom)); font-weight: 600; }
+
+  /* ---------- Day dock: thumb-reach jump bar ---------- */
+  .dock {
+    position: fixed; z-index: 10; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
+    display: flex; gap: 4px; padding: 6px;
+    background: var(--ink); border-radius: 999px; box-shadow: 0 10px 30px rgba(30,20,20,.35);
+    transform: translate(-50%, 160%); transition: transform .5s var(--ease-out-expo);
+  }
+  .dock.is-shown { transform: translate(-50%, 0); }
+  .dock a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-width: 62px; min-height: 52px; padding: 4px 10px; border-radius: 999px;
+    color: var(--cream); text-decoration: none; line-height: 1;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    transition: background-color .3s var(--ease-out-quint), color .3s var(--ease-out-quint), transform .15s;
+  }
+  .dock b { font: 400 22px/1 "Rozha One", serif; }
+  .dock span { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; }
+  .dock svg { width: 22px; height: 22px; }
+  .dock a.is-active { background: var(--sunshine); color: var(--ink); }
+  .dock a:active { transform: scale(.92); }
   footer .names-sm { font-family: "Rozha One", serif; font-weight: 400; font-size: 28px; display: block; margin-bottom: 4px; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -232,6 +280,7 @@
     .js [data-reveal] { opacity: 1; transform: none; transition: none; }
     .btn, .btn::before, .btn svg { transition-duration: .01s; }
     .replay { display: none; }
+    .dock, .dock a { transition: none; }
   }
 </style>
 </head>
@@ -256,13 +305,13 @@
   </div>
 
   <div class="procession" aria-hidden="true">
-    <div class="walker doli"><img src="assets/doli-bride.jpg" alt=""></div>
-    <div class="walker baraat"><img src="assets/baraat-groom.jpg" alt=""></div>
+    <div class="walker doli"><img src="assets/cutouts/doli.webp" alt="" width="338" height="321"></div>
+    <div class="walker baraat"><img src="assets/cutouts/baraat.webp" alt="" width="872" height="717"></div>
   </div>
 
   <button class="btn btn--small replay" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-    Replay
+    <span class="label">Replay</span>
   </button>
 </header>
 
@@ -282,8 +331,8 @@
 
   <section class="stack" aria-label="Events">
     <div class="stack-slot">
-      <article class="stack-card" style="--i:0; --c:var(--mint)">
-        <div class="media"><img src="assets/events/mehendi.jpg" alt="Illustration of two hands covered in intricate mehendi, against a green patterned sari"></div>
+      <article class="stack-card" id="card-0" style="--i:0; --c:var(--mint)">
+        <div class="media"><img style="--pos:center top" src="assets/events/framed/mehendi.webp" alt="Illustration of two hands covered in intricate mehendi, against a green patterned sari"></div>
         <div class="info">
           <p class="day">Day one · Thursday</p>
           <h3>Mehendi</h3>
@@ -292,8 +341,8 @@
       </article>
     </div>
     <div class="stack-slot">
-      <article class="stack-card" style="--i:1; --c:var(--turmeric)">
-        <div class="media"><img src="assets/events/haldi.jpg" alt="Illustration of feet adorned with anklets and turmeric, surrounded by pink flowers"></div>
+      <article class="stack-card" id="card-1" style="--i:1; --c:var(--turmeric)">
+        <div class="media"><img style="--pos:left top" src="assets/events/framed/haldi.webp" alt="Illustration of feet adorned with anklets and turmeric, surrounded by pink flowers"></div>
         <div class="info">
           <p class="day">Day two · Friday</p>
           <h3>Haldi</h3>
@@ -302,8 +351,8 @@
       </article>
     </div>
     <div class="stack-slot">
-      <article class="stack-card" style="--i:2; --c:var(--bubblegum)">
-        <div class="media"><img src="assets/events/sangeet.jpg" alt="Illustration of a couple dancing in traditional dress"></div>
+      <article class="stack-card" id="card-2" style="--i:2; --c:var(--bubblegum)">
+        <div class="media"><img style="--pos:center" src="assets/events/framed/sangeet.webp" alt="Illustration of a couple dancing in traditional dress"></div>
         <div class="info">
           <p class="day">Day two · Friday</p>
           <h3>Sangeet</h3>
@@ -312,8 +361,8 @@
       </article>
     </div>
     <div class="stack-slot">
-      <article class="stack-card" style="--i:3; --c:var(--tomato); --tc:var(--cream)">
-        <div class="media"><img src="assets/events/phere.jpg" alt="Illustration of the couple holding hands, their garments tied in a knot"></div>
+      <article class="stack-card" id="card-3" style="--i:3; --c:var(--tomato); --tc:var(--cream)">
+        <div class="media"><img style="--pos:right center" src="assets/events/framed/phere.webp" alt="Illustration of the couple holding hands, their garments tied in a knot"></div>
         <div class="info">
           <p class="day">Day three · Saturday</p>
           <h3>Phere</h3>
@@ -322,7 +371,7 @@
       </article>
     </div>
     <div class="stack-slot">
-      <article class="stack-card" style="--i:4; --c:var(--cobalt); --tc:var(--cream)">
+      <article class="stack-card" id="card-4" style="--i:4; --c:var(--cobalt); --tc:var(--cream)">
         <div class="media burst" aria-hidden="true"></div>
         <div class="info">
           <p class="day">Day three · Saturday</p>
@@ -345,6 +394,13 @@
     </div>
   </section>
 </main>
+
+<nav class="dock" aria-label="Jump to a day">
+  <a href="#card-0" data-card="0"><b>18</b><span>Thu</span></a>
+  <a href="#card-1" data-card="1"><b>19</b><span>Fri</span></a>
+  <a href="#card-3" data-card="3"><b>20</b><span>Sat</span></a>
+  <a href="#venue-title" data-venue><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Venue</span></a>
+</nav>
 
 <div class="stripes"></div>
 <div class="checker"></div>
@@ -382,6 +438,44 @@
     if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); }
   }), { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('[data-reveal]').forEach(el => revealIO.observe(el));
+
+  // Day dock: appears once the hero is scrolled past, tracks the day on screen,
+  // and jumps straight to that day's card (each card has its own sticky slot).
+  (function dock() {
+    const nav = document.querySelector('.dock');
+    const links = [...nav.querySelectorAll('a')];
+    const stack = document.querySelector('.stack');
+    const slots = [...stack.querySelectorAll('.stack-slot')];
+    const venue = document.querySelector('.venue');
+    const dayOf = [0, 1, 1, 2, 2];               // card index -> dock button
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const slotTop = (i) => stack.getBoundingClientRect().top + scrollY + i * slots[0].offsetHeight;
+
+    new IntersectionObserver(([e]) => nav.classList.toggle('is-shown', !e.isIntersecting && e.boundingClientRect.top < 0))
+      .observe(document.querySelector('.stage'));
+
+    links.forEach((a) => a.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const top = a.hasAttribute('data-venue')
+        ? venue.getBoundingClientRect().top + scrollY - 24
+        : slotTop(+a.dataset.card);
+      scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+    }));
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      let active;
+      if (venue.getBoundingClientRect().top < innerHeight * 0.55) active = 3;
+      else {
+        const i = Math.floor((scrollY - slotTop(0) + innerHeight * 0.35) / slots[0].offsetHeight);
+        if (i >= 0) active = dayOf[Math.min(i, slots.length - 1)];
+      }
+      links.forEach((a, k) => a.classList.toggle('is-active', k === active));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  })();
 
   // Stacking cards: earlier cards shrink slightly as later ones slide over them.
   (function stackCards(section) {
