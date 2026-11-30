@@ -3,9 +3,10 @@
 For each illustration this:
   1. keys out the blue background (#1B47B0) to transparency, removing the blue
      fringe from soft edges,
-  2. recolours it into the site palette (Poppy, Terracotta, White sand,
-     Ashwagandha, Grass, Wine, Elderberry) with a soft colour map that keeps the
-     line work and shading,
+  2. optionally recolours it (--palette scroll) into the earthy painted-scroll
+     palette (Poppy, Terracotta, White sand, Ashwagandha, Grass, Wine, Elderberry)
+     with a soft colour map that keeps the line work and shading. By default the
+     illustrations keep their original colours,
   3. trims it to the artwork and writes assets/art/<name>.webp (lossless, with alpha).
 
 Better versions of an illustration go in assets/originals/ and are used instead:
@@ -15,8 +16,10 @@ Better versions of an illustration go in assets/originals/ and are used instead:
                                inside the figures are kept)
 
 Re-run after replacing any original:
-    python3 tools/prepare_art.py
+    python3 tools/prepare_art.py                    # original colours (the site's current look)
+    python3 tools/prepare_art.py --palette scroll   # recoloured into the painted-scroll palette
 """
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -134,7 +137,9 @@ def prepare(name, src):
         rgb, alpha = key_out_white(np.asarray(Image.open(jpg).convert("RGB"), float))
     else:
         rgb, alpha = key_out_blue(np.asarray(Image.open(ROOT / src).convert("RGB"), float))
-    rgba = np.dstack([recolour(rgb), alpha * 255]).astype(np.uint8)
+    if RECOLOUR:
+        rgb = recolour(rgb)
+    rgba = np.dstack([rgb, alpha * 255]).astype(np.uint8)
     img = Image.fromarray(rgba, "RGBA")
     img = img.crop(img.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
     if max(img.size) > MAX_SIDE:
@@ -144,6 +149,8 @@ def prepare(name, src):
     img.save(dest, lossless=True, method=6)
     print(dest.relative_to(ROOT), img.size)
 
+
+RECOLOUR = "--palette" in sys.argv and sys.argv[sys.argv.index("--palette") + 1] == "scroll"
 
 if __name__ == "__main__":
     for n, s in SOURCES.items():

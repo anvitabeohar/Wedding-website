@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#5B1B3A">
+<meta name="theme-color" content="#F6C9D3">
 <title>Ekshu &amp; Anvita</title>
 <meta name="description" content="Ekshu and Anvita are getting married: 18–20 February 2027, Jaipur.">
 <script>document.documentElement.classList.add('js')</script>
@@ -16,7 +16,7 @@
   * { box-sizing: border-box; }
   body { color: var(--text); font-family: "DM Sans", system-ui, sans-serif; overflow-x: clip; }
   img { display: block; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--sand-light); outline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 
   /* ======================================================================
      The story: one painted canvas. A sticky viewport shows it through a
@@ -26,7 +26,7 @@
   .viewport {
     position: sticky; top: 0; height: 100svh; overflow: hidden;
     background:
-      radial-gradient(ellipse at 50% 40%, rgba(214,83,63,.18), transparent 70%),
+      radial-gradient(ellipse at 50% 40%, rgba(236,79,158,.22), transparent 70%),
       var(--bg);
   }
   .canvas {
@@ -35,9 +35,9 @@
     display: grid; gap: 28px; padding: 44px;
     /* beaded border ground between the panels, like the painting's cream-on-black bands */
     background:
-      radial-gradient(circle, var(--sand) 0 3px, transparent 3.5px) 0 0 / 14px 14px,
+      radial-gradient(circle, var(--cream) 0 3px, transparent 3.5px) 0 0 / 14px 14px,
       var(--ink);
-    box-shadow: 0 0 0 10px var(--sand), 0 0 0 22px var(--ink), 0 30px 80px rgba(0,0,0,.45);
+    box-shadow: 0 0 0 10px var(--cream), 0 0 0 22px var(--ink), 0 30px 80px rgba(0,0,0,.45);
     /* phones and portrait screens: two columns */
     --cw: 1000px;
     grid-template-columns: 1fr 1fr;
@@ -64,10 +64,10 @@
 
   /* ---------- A panel ---------- */
   .frame {
-    position: relative; overflow: hidden;
+    position: relative; overflow: hidden; color: var(--cream);
     background: var(--ground);
     /* inner ruled lines: sand, ink, sand */
-    box-shadow: inset 0 0 0 8px var(--ground), inset 0 0 0 11px var(--sand), inset 0 0 0 15px var(--ground), inset 0 0 0 17px var(--sand);
+    box-shadow: inset 0 0 0 8px var(--ground), inset 0 0 0 11px var(--cream), inset 0 0 0 15px var(--ground), inset 0 0 0 17px var(--cream);
   }
   /* cloth grain over every panel */
   .frame::after {
@@ -88,19 +88,19 @@
   .f-title .arches {
     position: absolute; left: 17px; right: 17px; top: 17px; height: 46px;
     background:
-      radial-gradient(circle at 50% 100%, var(--ground) 0 15px, var(--sand) 15px 19px, transparent 19.5px) 0 0 / 46px 46px repeat-x,
-      repeating-linear-gradient(90deg, var(--poppy) 0 23px, var(--wine) 23px 46px);
-    border-bottom: 4px solid var(--sand);
+      radial-gradient(circle at 50% 100%, var(--ground) 0 15px, var(--cream) 15px 19px, transparent 19.5px) 0 0 / 46px 46px repeat-x,
+      repeating-linear-gradient(90deg, var(--tomato) 0 23px, var(--hot-pink) 23px 46px);
+    border-bottom: 4px solid var(--cream);
   }
   .pill {
     display: inline-block; font: 700 30px/1 "DM Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase;
-    padding: 12px 26px; border-radius: 999px; background: var(--sand); color: var(--ink);
+    padding: 12px 26px; border-radius: 999px; background: var(--sunshine); color: var(--ink); border: 4px solid var(--ink);
   }
   .f-title h1 {
-    font: 400 112px/1 "Rozha One", serif; margin: 18px 0 10px; white-space: nowrap; color: var(--sand-light);
-    text-shadow: 5px 5px 0 var(--poppy), 10px 10px 0 var(--ink);
+    font: 400 112px/1 "Rozha One", serif; margin: 18px 0 10px; white-space: nowrap; color: var(--cream);
+    text-shadow: 5px 5px 0 var(--hot-pink), 10px 10px 0 var(--ink);
   }
-  .f-title h1 .amp { color: var(--sand); }
+  .f-title h1 .amp { color: var(--sunshine); }
   .f-title .date { font: 600 44px/1.2 "DM Sans", sans-serif; margin: 0; }
 
   /* ---------- Procession panel ----------
@@ -109,9 +109,9 @@
   .f-proc .ground {
     position: absolute; left: 17px; right: 17px; bottom: 17px; height: 70px;
     background:
-      radial-gradient(circle at 50% 0, var(--sand) 0 7px, transparent 7.5px) 0 14px / 36px 36px repeat-x,
-      var(--wine);
-    border-top: 5px solid var(--sand);
+      radial-gradient(circle at 50% 0, var(--cream) 0 7px, transparent 7.5px) 0 14px / 36px 36px repeat-x,
+      var(--tomato);
+    border-top: 5px solid var(--cream);
   }
   .walker { position: absolute; height: var(--fig); }
   .f-proc { --fig: 460px; }
@@ -134,34 +134,34 @@
   .event .art img.bleed-tl { inset: -17px 0 0 -17px; width: calc(100% + 17px); height: calc(100% + 17px); --pos: left top; }
   .event .art img.bleed-r { inset: -17px -17px 0 0; width: calc(100% + 17px); height: calc(100% + 17px); --pos: right top; }
   .event .cap { padding-top: 18px; }
-  .day { display: inline-block; font: 700 22px/1 "DM Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: 10px 18px; border-radius: 999px; background: var(--sand); color: var(--ink); }
-  .event h2 { font: 400 78px/1 "Rozha One", serif; margin: 14px 0 10px; color: var(--sand-light); text-shadow: 4px 4px 0 var(--ink); }
+  .day { display: inline-block; font: 700 22px/1 "DM Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: 10px 18px; border-radius: 999px; background: var(--c, var(--sunshine)); color: var(--tc, var(--ink)); border: 3px solid var(--ink); }
+  .event h2 { font: 400 78px/1 "Rozha One", serif; margin: 14px 0 10px; color: var(--cream); text-shadow: 4px 4px 0 var(--ink); }
   .event dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 27px; line-height: 1.3; }
-  .event dt { font-weight: 700; color: var(--sand-light); }
+  .event dt { font-weight: 700; color: var(--cream); }
   .event dd { margin: 0; }
 
   /* Reception: a turning medallion in place of an illustration */
   .medallion {
     width: min(78%, 340px); aspect-ratio: 1; border-radius: 50%;
-    border: 10px solid var(--ink); box-shadow: 0 0 0 6px var(--sand);
+    border: 10px solid var(--ink); box-shadow: 0 0 0 6px var(--cream);
     background:
-      radial-gradient(circle, var(--elderberry) 0 26%, var(--sand) 26% 30%, var(--ink) 30% 32%, transparent 32%),
-      repeating-conic-gradient(var(--poppy) 0 9deg, var(--sand) 9deg 18deg);
+      radial-gradient(circle, var(--cream) 0 26%, var(--ink) 26% 30%, var(--sunshine) 30% 32%, transparent 32%),
+      repeating-conic-gradient(var(--hot-pink) 0 9deg, var(--sunshine) 9deg 18deg);
   }
   /* Venue: a jharokha arch */
   .jharokha {
     width: min(70%, 300px); height: 88%; border-radius: 150px 150px 10px 10px;
     background:
-      radial-gradient(circle, var(--sand) 0 3px, transparent 3.5px) 0 0 / 22px 22px,
-      var(--elderberry);
-    border: 10px solid var(--sand); box-shadow: 0 0 0 6px var(--ink), inset 0 0 0 8px var(--ink);
+      radial-gradient(circle, var(--cream) 0 3px, transparent 3.5px) 0 0 / 22px 22px,
+      var(--tomato);
+    border: 10px solid var(--cream); box-shadow: 0 0 0 6px var(--ink), inset 0 0 0 8px var(--ink);
     display: grid; place-items: center;
   }
-  .jharokha span { font: 400 64px/1 "Rozha One", serif; color: var(--sand-light); text-shadow: 3px 3px 0 var(--poppy); }
+  .jharokha span { font: 400 64px/1 "Rozha One", serif; color: var(--cream); text-shadow: 3px 3px 0 var(--ink); }
   .maps {
     display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
     font: 700 26px/1 "DM Sans", sans-serif; color: var(--ink); text-decoration: none;
-    background: var(--sand); padding: 18px 26px; border-radius: 999px; box-shadow: 5px 5px 0 var(--ink);
+    background: var(--sunshine); padding: 18px 26px; border-radius: 999px; box-shadow: 5px 5px 0 var(--ink); border: 3px solid var(--ink);
   }
   .maps svg { width: 26px; height: 26px; }
   .maps:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
@@ -196,7 +196,7 @@
   .hint {
     position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 5;
     display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px;
-    background: var(--sand); color: var(--ink); font-weight: 700; font-size: 15px;
+    background: var(--sunshine); color: var(--ink); font-weight: 700; font-size: 15px; border: 3px solid var(--ink);
     box-shadow: 0 8px 24px rgba(0,0,0,.3); transition: opacity .4s, translate .4s; white-space: nowrap;
   }
   .hint svg { width: 18px; height: 18px; animation: nudge 1s steps(2) infinite; }
@@ -213,26 +213,27 @@
   .dock a {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     min-width: 62px; min-height: 52px; padding: 4px 10px; border-radius: 999px;
-    color: var(--sand); text-decoration: none; line-height: 1;
+    color: var(--cream); text-decoration: none; line-height: 1;
     -webkit-tap-highlight-color: transparent; touch-action: manipulation;
     transition: background-color .3s, color .3s, transform .15s;
   }
   .dock b { font: 400 22px/1 "Rozha One", serif; }
   .dock span { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; }
   .dock svg { width: 22px; height: 22px; }
-  .dock a.is-active { background: var(--poppy); color: var(--sand-light); }
+  .dock a.is-active { background: var(--sunshine); color: var(--ink); }
   .dock a:active { transform: scale(.92); }
 
   .outro {
     position: fixed; left: 50%; top: calc(18px + env(safe-area-inset-top)); translate: -50% 0; z-index: 5;
-    font: 400 26px/1.1 "Rozha One", serif; color: var(--sand-light); text-align: center; white-space: nowrap;
-    padding: 12px 22px; border-radius: 999px; background: var(--poppy); box-shadow: 4px 4px 0 var(--ink);
+    font: 400 26px/1.1 "Rozha One", serif; color: var(--cream); text-align: center; white-space: nowrap;
+    padding: 12px 22px; border-radius: 999px; background: var(--hot-pink); box-shadow: 4px 4px 0 var(--ink); border: 3px solid var(--ink);
     transition: opacity .4s, translate .4s;
   }
   .outro.is-hidden { opacity: 0; translate: -50% -20px; }
 
   footer { text-align: center; padding: 48px 16px calc(120px + env(safe-area-inset-bottom)); }
-  footer b { display: block; font: 400 34px/1.1 "Rozha One", serif; color: var(--sand-light); }
+  footer { color: var(--ink); }
+  footer b { display: block; font: 400 34px/1.1 "Rozha One", serif; color: var(--tomato); }
   footer p { margin: 8px 0 0; }
 
   /* Without JavaScript, show the painting as a plain scrollable picture */
@@ -265,7 +266,7 @@
         <div class="walker doli"><img src="assets/art/doli.webp" alt="The bride's doli, carried by musicians and flower-bearers" width="338" height="322"></div>
       </section>
 
-      <article class="frame event f-mehendi" data-frame="mehendi">
+      <article class="frame event f-mehendi" data-frame="mehendi" style="--c:var(--mint)">
         <div class="art"><img src="assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a patterned sari" width="196" height="360"></div>
         <div class="cap">
           <span class="day">Day one · Thursday</span>
@@ -274,7 +275,7 @@
         </div>
       </article>
 
-      <article class="frame event f-haldi" data-frame="haldi">
+      <article class="frame event f-haldi" data-frame="haldi" style="--c:var(--turmeric)">
         <div class="art"><img class="bleed-tl" src="assets/art/haldi.webp" alt="Feet with anklets and turmeric, among flowers" width="265" height="279"></div>
         <div class="cap">
           <span class="day">Day two · Friday</span>
@@ -283,7 +284,7 @@
         </div>
       </article>
 
-      <article class="frame event f-sangeet" data-frame="sangeet">
+      <article class="frame event f-sangeet" data-frame="sangeet" style="--c:var(--bubblegum)">
         <div class="art"><img src="assets/art/sangeet.webp" alt="A couple dancing in traditional dress" width="200" height="321"></div>
         <div class="cap">
           <span class="day">Day two · Friday</span>
@@ -292,7 +293,7 @@
         </div>
       </article>
 
-      <article class="frame event f-phere" data-frame="phere">
+      <article class="frame event f-phere" data-frame="phere" style="--c:var(--tomato); --tc:var(--cream)">
         <div class="art"><img class="bleed-r" src="assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="575" height="886"></div>
         <div class="cap">
           <span class="day">Day three · Saturday</span>
@@ -301,7 +302,7 @@
         </div>
       </article>
 
-      <article class="frame event f-reception" data-frame="reception">
+      <article class="frame event f-reception" data-frame="reception" style="--c:var(--hot-pink); --tc:var(--cream)">
         <div class="art"><div class="medallion" aria-hidden="true"></div></div>
         <div class="cap">
           <span class="day">Day three · Saturday</span>
@@ -310,7 +311,7 @@
         </div>
       </article>
 
-      <section class="frame event f-venue" data-frame="venue" aria-labelledby="venue-title">
+      <section class="frame event f-venue" data-frame="venue" style="--c:var(--sky); --tc:var(--cream)" aria-labelledby="venue-title">
         <div class="art"><div class="jharokha" aria-hidden="true"><span>Jaipur</span></div></div>
         <div class="cap">
           <span class="day">The venue</span>
