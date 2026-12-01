@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B47B0">
 <title>Ekshu &amp; Anvita</title>
-<meta name="description" content="A wedding in five acts. Ekshu and Anvita, 18–20 February 2027, Gopal Bagh Resort, Jaipur.">
+<meta name="description" content="A wedding in six acts. Ekshu and Anvita: 18–20 February 2027 at Gopal Bagh Resort, Jaipur, and a reception on 26 February in Jabalpur.">
 <!-- link preview when the site is shared (WhatsApp, iMessage); previews need absolute URLs -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anvitabeohar.github.io/Wedding-website/v2/">
-<meta property="og:title" content="Ekshu & Anvita: a wedding in five acts">
-<meta property="og:description" content="18–20 February 2027 · Gopal Bagh Resort, Jaipur">
+<meta property="og:title" content="Ekshu & Anvita: a wedding in six acts">
+<meta property="og:description" content="Jaipur 18–20 February · Jabalpur 26 February 2027">
 <meta property="og:image" content="https://anvitabeohar.github.io/Wedding-website/assets/v2/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -207,7 +207,7 @@
   .saved p { margin: 0 0 12px; font-weight: 700; }
   @keyframes pop { 0% { opacity: 0; transform: scale(.85); } 70% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
 
-  /* ================= 4. The programme: five acts, swiped on phones ================= */
+  /* ================= 4. The programme: six acts, swiped on phones ================= */
   .programme { padding: 36px 0 30px; }
   .programme > header { text-align: center; padding: 0 var(--gutter); }
   .programme h2, .venue h2 { margin: 12px 0 0; font-size: clamp(36px, 10vw, 60px); line-height: 1; color: var(--tomato); text-shadow: var(--x-cream); }
@@ -246,6 +246,11 @@
       radial-gradient(circle at 50% 58%, var(--cream) 0 15%, var(--ink) 15% 17%, transparent 17%),
       repeating-conic-gradient(from 0deg at 50% 58%, var(--hot-pink) 0 10deg, var(--sunshine) 10deg 20deg);
   }
+  .act .window .city {
+    position: absolute; left: 50%; top: 58%; translate: -50% -50%; white-space: nowrap;
+    font: 400 26px/1 "Rozha One", serif; color: var(--ink);
+    background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; padding: 8px 16px 6px;
+  }
   .act .body { padding: 14px 18px 20px; }
   .act h3 { margin: 0; font-size: 44px; line-height: 1; }
   .act dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 15px; line-height: 1.35; }
@@ -256,7 +261,7 @@
   .dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); opacity: .25; transition: all .3s var(--ease-out); }
   .dots button[aria-current="true"]::before { width: 26px; border-radius: 6px; opacity: 1; background: var(--tomato); box-shadow: 0 0 0 2px var(--ink); }
   @media (min-width: 900px) {
-    .acts { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); grid-auto-columns: auto; overflow: visible; max-width: 1240px; margin: 0 auto; }
+    .acts { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); grid-auto-columns: auto; overflow: visible; max-width: 1060px; margin: 0 auto; }
     .act h3 { font-size: 38px; }
     .dots { display: none; }
   }
@@ -332,10 +337,10 @@
   <div class="curtain l" aria-hidden="true"></div>
   <div class="curtain r" aria-hidden="true"></div>
   <div class="marquee">
-    <div class="now">Now showing in Jaipur</div>
+    <div class="now">Now showing in Jaipur &amp; Jabalpur</div>
     <h1 class="display">Ekshu <span class="amp">&amp;</span> Anvita</h1>
-    <p class="sub">A wedding in five acts</p>
-    <div class="when"><span class="chip">18–20 Feb 2027</span><span class="chip b">Gopal Bagh Resort</span></div>
+    <p class="sub">A wedding in six acts</p>
+    <div class="when"><span class="chip">18–26 Feb 2027</span><span class="chip b">Jaipur · Jabalpur</span></div>
   </div>
   <a class="cue" href="#arrival">Take your seats
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -364,17 +369,17 @@
       <div class="main">
         <div class="top"><span class="admit">Admit you</span><span class="no">No. 18·02·27</span></div>
         <h2 class="display" id="ticket-title">Ekshu &amp; Anvita</h2>
-        <p class="what">A wedding in five acts</p>
+        <p class="what">A wedding in six acts</p>
         <dl>
-          <div><dt>Dates</dt><dd>18–20 February 2027</dd></div>
-          <div><dt>City</dt><dd>Jaipur</dd></div>
+          <div><dt>Dates</dt><dd>18–26 February 2027</dd></div>
+          <div><dt>Cities</dt><dd>Jaipur &amp; Jabalpur</dd></div>
           <div><dt>Venue</dt><dd>Gopal Bagh Resort</dd></div>
-          <div><dt>Acts</dt><dd>Five, over three days</dd></div>
+          <div><dt>Acts</dt><dd>Six, in two cities</dd></div>
         </dl>
         <div class="count" aria-live="polite"><b id="days">—</b><span id="days-label">days until curtain up</span></div>
       </div>
       <div class="stub" id="stub">
-        <p>Save the dates<small>All five acts, in your calendar</small></p>
+        <p>Save the dates<small>All six acts, in your calendar</small></p>
         <button class="btn" type="button" id="tear">
           Tear here
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M4 12h4M16 12h4"/></svg>
@@ -385,7 +390,7 @@
       <p>Your stub is torn. Now save the dates:</p>
       <a class="btn light" href="assets/v2/ekshu-anvita.ics" download="ekshu-anvita-wedding.ics">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        Add all five to my calendar
+        Add all six to my calendar
       </a>
     </div>
   </section>
@@ -394,8 +399,8 @@
   <section class="programme" id="programme" aria-labelledby="programme-title">
     <header>
       <span class="eyebrow">The programme</span>
-      <h2 class="display" id="programme-title">Five acts</h2>
-      <p>Swipe through the three days.</p>
+      <h2 class="display" id="programme-title">Six acts</h2>
+      <p>Swipe through all six.</p>
     </header>
     <div class="acts" id="acts">
       <article class="act" style="--c:var(--mint)" aria-label="Act one: Mehendi">
@@ -428,14 +433,20 @@
         <div class="body"><h3 class="display">Reception</h3>
           <dl><dt>When</dt><dd>20 February, evening</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
       </article>
+      <article class="act" style="--c:var(--tangerine)" aria-label="Act six: Reception in Jabalpur">
+        <div class="head"><span>Act</span><b>VI</b><span>Friday</span></div>
+        <div class="window"><div class="burst" aria-hidden="true"></div><span class="city">Jabalpur</span></div>
+        <div class="body"><h3 class="display">Reception</h3>
+          <dl><dt>When</dt><dd>26 February</dd><dt>Where</dt><dd>Jabalpur, venue to be confirmed</dd></dl></div>
+      </article>
     </div>
     <div class="dots" id="dots" aria-label="Choose an act"></div>
   </section>
 
   <!-- 5. The venue -->
   <section class="venue" id="venue" aria-labelledby="venue-title">
-    <span class="eyebrow">The theatre</span>
-    <h2 class="display" id="venue-title">The venue</h2>
+    <span class="eyebrow">The theatres</span>
+    <h2 class="display" id="venue-title">The venues</h2>
     <div class="card" data-reveal>
       <div class="arch" aria-hidden="true"><span>Jaipur</span></div>
       <div class="info">
@@ -446,6 +457,14 @@
           Open in Maps
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
+      </div>
+    </div>
+    <div class="card" data-reveal>
+      <div class="arch" aria-hidden="true"><span>Jabalpur</span></div>
+      <div class="info">
+        <h3 class="display">Jabalpur</h3>
+        <p>Act VI: the Reception, on Friday 26 February.</p>
+        <p class="note">The venue will be confirmed soon.</p>
       </div>
     </div>
   </section>
@@ -459,10 +478,10 @@
       <text font-family="DM Sans, sans-serif" font-weight="700" font-size="11" letter-spacing="2.4" fill="#F6E24A"><textPath href="#ring1">EKSHU &amp; ANVITA · JAIPUR · 2027 ·</textPath></text>
       <text x="60" y="68" text-anchor="middle" font-family="Rozha One, serif" font-size="26" fill="#FBF3E4">E&amp;A</text></svg>
   </button>
-  <button class="sticker" type="button" aria-label="Sticker: five acts">
+  <button class="sticker" type="button" aria-label="Sticker: six acts">
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <path d="M60 4 70 20 88 12 90 32 110 34 102 52 116 66 98 76 104 96 84 96 78 114 60 104 42 114 36 96 16 96 22 76 4 66 18 52 10 34 30 32 32 12 50 20Z" fill="#F6E24A" stroke="#1E1414" stroke-width="4" stroke-linejoin="round"/>
-      <text x="60" y="58" text-anchor="middle" font-family="Rozha One, serif" font-size="28" fill="#E8341C">5</text>
+      <text x="60" y="58" text-anchor="middle" font-family="Rozha One, serif" font-size="28" fill="#E8341C">6</text>
       <text x="60" y="78" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="#1E1414">ACTS</text></svg>
   </button>
   <button class="sticker" type="button" aria-label="Sticker: Jaipur">
@@ -474,7 +493,7 @@
 </div>
 <footer>
   <p class="fin">Fin.</p>
-  <p>Ekshu &amp; Anvita · 18–20 February 2027 · Jaipur</p>
+  <p>Ekshu &amp; Anvita · Jaipur 18–20 February · Jabalpur 26 February 2027</p>
 </footer>
 
 <nav class="dock" aria-label="Sections">
