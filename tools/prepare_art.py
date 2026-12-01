@@ -36,7 +36,6 @@ SOURCES = {
     "haldi": "assets/events/haldi.jpg",
     "sangeet": "assets/events/sangeet.jpg",
     "phere": "assets/events/phere.jpg",
-    # drawn for the site as an SVG; rendered to assets/originals/reception.png by tools/render_svg.js
     "reception": "assets/originals/reception.png",
 }
 
