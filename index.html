@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6C9D3">
 <title>Ekshu &amp; Anvita</title>
-<meta name="description" content="Ekshu and Anvita are getting married: 18–20 February 2027, Jaipur.">
+<meta name="description" content="Ekshu and Anvita are getting married: 18–20 February 2027 in Jaipur, and a reception on 26 February in Jabalpur.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,24 +41,26 @@
     /* phones and portrait screens: two columns */
     --cw: 1000px;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 400px 1570px 660px 660px 660px;
+    grid-template-rows: 400px 1570px 660px 660px 660px 660px;
     grid-template-areas:
       "title title"
       "proc proc"
       "mehendi haldi"
       "sangeet phere"
-      "reception venue";
+      "reception venue"
+      "jabalpur cities";
   }
   /* wide landscape screens: the panels sit side by side like the painting */
   @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
     .canvas {
       --cw: 2000px;
       grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: 400px 720px 720px;
+      grid-template-rows: 400px 720px 720px 560px;
       grid-template-areas:
         "title title title title"
         "proc proc mehendi haldi"
-        "sangeet phere reception venue";
+        "sangeet phere reception venue"
+        "jabalpur cities cities cities";
     }
   }
 
@@ -82,6 +84,16 @@
   .f-phere { grid-area: phere; }
   .f-reception { grid-area: reception; }
   .f-venue { grid-area: venue; }
+  .f-jabalpur { grid-area: jabalpur; }
+  .f-cities { grid-area: cities; }
+  .cities-list dd { font-weight: 600; }
+  @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+    /* the wide closing panel: medallion beside the text */
+    .f-cities { flex-direction: row; align-items: center; gap: 60px; padding-inline: 80px; }
+    .f-cities .art { flex: 0 0 380px; height: 100%; }
+    .f-cities .medallion { width: 340px; }
+    .f-cities .cap { padding-top: 0; }
+  }
 
   /* ---------- Title panel ---------- */
   .f-title { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 96px 40px 44px; }
@@ -101,7 +113,7 @@
     text-shadow: 1px 1px 0 var(--hot-pink), 2px 2px 0 var(--hot-pink), 3px 3px 0 var(--hot-pink), 4px 4px 0 var(--ink), 5px 5px 0 var(--ink), 6px 6px 0 var(--ink);
   }
   .f-title h1 .amp { color: var(--sunshine); }
-  .f-title .date { font: 600 44px/1.2 "DM Sans", sans-serif; margin: 0; }
+  .f-title .date { font: 600 38px/1.2 "DM Sans", sans-serif; margin: 0; }
 
   /* ---------- Procession panel ----------
      The doli and baraat are drawn at the same scale: a front musician spans ~60% of
@@ -191,7 +203,7 @@
   .is-active .cap > :nth-child(2) { animation-delay: .1s; }
   .is-active .cap > :nth-child(3) { animation-delay: .2s; }
   .is-active .cap > :nth-child(4) { animation-delay: .3s; }
-  .f-reception.is-active .medallion { animation: popIn .6s steps(6) both, turn 24s steps(48) .6s infinite; }
+  .f-cities.is-active .medallion { animation: popIn .6s steps(6) both, turn 24s steps(48) .6s infinite; }
   .f-title.is-active > :not(.arches) { animation: stepUp .5s steps(5) both; }
   .f-title.is-active h1 { animation-delay: .12s; }
   .f-title.is-active .date { animation-delay: .24s; }
@@ -229,7 +241,7 @@
 
   .outro {
     position: fixed; left: 50%; top: calc(18px + env(safe-area-inset-top)); translate: -50% 0; z-index: 5;
-    font: 400 26px/1.1 "Rozha One", serif; color: var(--cream); text-align: center; white-space: nowrap;
+    font: 400 clamp(18px, 5.2vw, 26px)/1.1 "Rozha One", serif; color: var(--cream); text-align: center; white-space: nowrap;
     padding: 12px 22px; border-radius: 999px; background: var(--hot-pink); box-shadow: 4px 4px 0 var(--ink); border: 3px solid var(--ink);
     transition: opacity .4s, translate .4s;
   }
@@ -246,7 +258,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .is-active .doli, .is-active .baraat, .is-active .walker img, .is-active .art > *,
-    .is-active .cap > *, .f-reception.is-active .medallion, .f-title.is-active > *, .hint svg { animation: none !important; }
+    .is-active .cap > *, .f-cities.is-active .medallion, .f-title.is-active > *, .hint svg { animation: none !important; }
     .dock, .dock a, .hint, .outro { transition: none; }
   }
 </style>
@@ -261,7 +273,7 @@
         <div class="arches" aria-hidden="true"></div>
         <span class="pill">We're getting married</span>
         <h1>Ekshu <span class="amp">&amp;</span> Anvita</h1>
-        <p class="date">18–20 February 2027 · Jaipur</p>
+        <p class="date">Jaipur 18–20 Feb · Jabalpur 26 Feb 2027</p>
       </header>
 
       <section class="frame f-proc" data-frame="proc" aria-label="The doli and the baraat arrive">
@@ -333,6 +345,24 @@
         </div>
       </section>
 
+      <article class="frame event f-jabalpur" data-frame="jabalpur" style="--c:var(--tangerine)">
+        <div class="art"><div class="jharokha" aria-hidden="true"><span style="font-size: 46px">Jabalpur</span></div></div>
+        <div class="cap">
+          <span class="day">A week later · Friday</span>
+          <h2>Reception</h2>
+          <dl><dt>When</dt><dd>26 February</dd><dt>Where</dt><dd>Jabalpur, venue to be confirmed</dd></dl>
+        </div>
+      </article>
+
+      <section class="frame event f-cities" data-frame="cities" style="--c:var(--sunshine)" aria-labelledby="cities-title">
+        <div class="art"><div class="medallion" aria-hidden="true"></div></div>
+        <div class="cap">
+          <span class="day">Six celebrations</span>
+          <h2 id="cities-title">Two cities</h2>
+          <dl class="cities-list"><dt>Jaipur</dt><dd>18–20 February</dd><dt>Jabalpur</dt><dd>26 February</dd></dl>
+        </div>
+      </section>
+
     </div>
   </div>
 </main>
@@ -341,18 +371,19 @@
   Scroll to begin the story
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
 </div>
-<div class="outro is-hidden" aria-hidden="true">See you in Jaipur</div>
+<div class="outro is-hidden" aria-hidden="true">See you in Jaipur &amp; Jabalpur</div>
 
 <nav class="dock" aria-label="Jump to a day">
   <a href="#" data-to="mehendi"><b>18</b><span>Thu</span></a>
   <a href="#" data-to="haldi"><b>19</b><span>Fri</span></a>
   <a href="#" data-to="phere"><b>20</b><span>Sat</span></a>
+  <a href="#" data-to="jabalpur"><b>26</b><span>Fri</span></a>
   <a href="#" data-to="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Venue</span></a>
 </nav>
 
 <footer>
   <b>Ekshu &amp; Anvita</b>
-  <p>18–20 February 2027 · Gopal Bagh Resort, Jaipur</p>
+  <p>18–20 February 2027 · Gopal Bagh Resort, Jaipur<br>26 February 2027 · Jabalpur</p>
 </footer>
 
 <script>
@@ -376,9 +407,9 @@
 
   const PLAN = [
     ['title', 'proc'], ['proc'], ['mehendi'], ['haldi'], ['sangeet'],
-    ['phere'], ['reception'], ['venue'], 'overview',
+    ['phere'], ['reception'], ['venue'], ['jabalpur'], 'overview',
   ];
-  const DAY_OF = { mehendi: 0, haldi: 1, sangeet: 1, phere: 2, reception: 2, venue: 3 };
+  const DAY_OF = { mehendi: 0, haldi: 1, sangeet: 1, phere: 2, reception: 2, jabalpur: 3, venue: 4 };
   const PULL_BACK = 0.7;   // how far the camera zooms out mid-travel
   const SEG = 1.1;         // scroll length of each stop, in screen heights
 
