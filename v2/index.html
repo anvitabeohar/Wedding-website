@@ -128,22 +128,9 @@
   }
   .side.back {
     transform: rotateY(180deg); padding: 0; overflow: hidden;
-    background:
-      radial-gradient(circle, rgba(251,243,228,.4) 0 2px, transparent 2.5px) 0 0 / 14px 14px,
-      repeating-linear-gradient(45deg, var(--tomato) 0 10px, #C9271A 10px 20px);
+    background: #EE5A45 url("../assets/art/cards/back-red.webp") center / cover no-repeat;
   }
   .spare .side.back { transform: none; }
-  .side.back::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    border-style: solid; border-width: calc(var(--w) * .2);
-    border-image: url("../assets/art/stock/frame.webp") 390 round;
-  }
-  .side.back .mono {
-    position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 1;
-    width: 48%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
-    background: var(--sunshine); border: 3px solid var(--ink);
-    font: 400 calc(var(--w) * .13)/1 "Rozha One", serif; color: var(--tomato);
-  }
   .court .idx {
     position: absolute; display: flex; flex-direction: column; align-items: center;
     font: 400 calc(var(--w) * .11)/1 "Rozha One", serif; color: var(--tomato);
@@ -469,7 +456,7 @@
           <span class="name" aria-hidden="true"><span class="en">Ekshu</span><span class="hi" lang="hi">इक्षु</span></span>
           <span class="idx br" aria-hidden="true"><b>K</b><i>♥</i></span>
         </div>
-        <div class="side back" aria-hidden="true"><span class="mono">E♥A</span></div>
+        <div class="side back" aria-hidden="true"></div>
       </div>
     </div>
     <div class="court queen" role="button" tabindex="0" aria-label="The Queen of hearts: Anvita. Tap to flip.">
@@ -483,13 +470,13 @@
           <span class="name" aria-hidden="true"><span class="en">Anvita</span><span class="hi" lang="hi">अन्विता</span></span>
           <span class="idx br" aria-hidden="true"><b>Q</b><i>♥</i></span>
         </div>
-        <div class="side back" aria-hidden="true"><span class="mono">E♥A</span></div>
+        <div class="side back" aria-hidden="true"></div>
       </div>
     </div>
-    <div class="spare a" aria-hidden="true"><div class="side back"><span class="mono">E♥A</span></div></div>
-    <div class="spare b" aria-hidden="true"><div class="side back"><span class="mono">E♥A</span></div></div>
+    <div class="spare a" aria-hidden="true"><div class="side back"></div></div>
+    <div class="spare b" aria-hidden="true"><div class="side back"></div></div>
   </div>
-  <h1 class="after"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">इक्षु <span class="amp">&amp;</span> अन्विता</span></h1>
+  <h1 class="after"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">इक्षु <span class="amp">संग</span> अन्विता</span></h1>
   <div class="when after"><span class="chip"><span class="en">Jaipur · 18–20 Feb 2027</span><span class="hi" lang="hi">जयपुर · 18–20 फ़रवरी 2027</span></span><span class="chip b"><span class="en">Jabalpur · 26 Feb 2027</span><span class="hi" lang="hi">जबलपुर · 26 फ़रवरी 2027</span></span></div>
   <a class="cue" href="#invite"><span class="en">Open the invitation</span><span class="hi" lang="hi">निमंत्रण खोलें</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -559,7 +546,7 @@
   <!-- Save the date -->
   <section class="savedate" id="savedate" aria-label="Save the date">
     <article class="pcard card-date" style="--c:var(--mint); --suit:var(--tomato)" data-reveal>
-      <p class="names"><span class="en">Ekshu &amp; Anvita</span><span class="hi" lang="hi">इक्षु &amp; अन्विता</span></p>
+      <p class="names"><span class="en">Ekshu &amp; Anvita</span><span class="hi" lang="hi">इक्षु संग अन्विता</span></p>
       <dl>
         <div><dt><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></dt><dd><span class="en">18–20 February 2027</span><span class="hi" lang="hi">18–20 फ़रवरी 2027</span></dd></div>
         <div><dt><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></dt><dd><span class="en">26 February 2027</span><span class="hi" lang="hi">26 फ़रवरी 2027</span></dd></div>
@@ -722,8 +709,8 @@
 
 <footer>
   <p class="love"><span class="en">With love</span><span class="hi" lang="hi">सप्रेम</span></p>
-  <p><span class="en">Ekshu &amp; Anvita · Jaipur 18–20 February · Jabalpur 26 February 2027</span><span class="hi" lang="hi">इक्षु &amp; अन्विता · जयपुर 18–20 फ़रवरी · जबलपुर 26 फ़रवरी 2027</span></p>
-  <p class="credit"><span class="en">Ganesh and elephant artwork: Freepik</span><span class="hi" lang="hi">गणेश और हाथी के चित्र: Freepik</span></p>
+  <p><span class="en">Ekshu &amp; Anvita · Jaipur 18–20 February · Jabalpur 26 February 2027</span><span class="hi" lang="hi">इक्षु संग अन्विता · जयपुर 18–20 फ़रवरी · जबलपुर 26 फ़रवरी 2027</span></p>
+  <p class="credit"><span class="en">Ganesh, elephant, card border and card back artwork: Freepik</span><span class="hi" lang="hi">गणेश, हाथी, कार्ड बॉर्डर और कार्ड के पीछे के चित्र: Freepik</span></p>
 </footer>
 
 <div class="langswitch" role="group" aria-label="Language">
