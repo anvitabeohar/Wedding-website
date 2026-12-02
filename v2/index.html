@@ -167,14 +167,6 @@
   }
   .pcard > * { position: relative; z-index: 1; }
   .pcard p, .pcard h3 { margin: 0; }
-  .pcard .idx {
-    position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1px;
-    font: 400 18px/1 "Rozha One", serif; color: var(--suit); background: var(--cream);
-    padding: 4px 5px 3px; border: 2px solid var(--ink); border-radius: 8px;
-  }
-  .pcard .idx i { font-style: normal; font-size: 17px; }
-  .pcard .idx.tl { position: absolute; top: 8px; left: 8px; z-index: 2; }
-  .pcard .idx.br { position: absolute; bottom: 8px; right: 8px; z-index: 2; rotate: 180deg; }
   .flourish { width: 132px; height: 24px; margin: 12px auto; color: var(--c); flex: none; }
   .script { font-family: "Pinyon Script", cursive; font-weight: 400; color: var(--tomato); line-height: 1.05; }
   .pcard .small { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--cobalt); line-height: 1.6; }
@@ -409,7 +401,6 @@
   <!-- The invitation: a cover card and a blessings card. Content in .ph is placeholder. -->
   <section class="invite" id="invite" aria-label="Invitation">
     <article class="pcard card-cover" data-reveal>
-      <span class="idx tl" aria-hidden="true">A<i>♥</i></span><span class="idx br" aria-hidden="true">A<i>♥</i></span>
       <p class="om">卐 ॥ श्री गणेशाय नमः ॥ 卐</p>
       <p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
       <img class="ganesh" src="../assets/art/stock/ganesh.webp" alt="Lord Ganesh" width="689" height="900">
@@ -426,7 +417,6 @@
       <div class="chips"><span class="chip"><span class="en">Jaipur · 18–20 Feb 2027</span><span class="hi" lang="hi">जयपुर · 18–20 फ़रवरी 2027</span></span><span class="chip b"><span class="en">Jabalpur · 26 Feb 2027</span><span class="hi" lang="hi">जबलपुर · 26 फ़रवरी 2027</span></span></div>
     </article>
     <article class="pcard card-bless" style="--c:var(--cobalt); --suit:var(--tomato)" data-reveal>
-      <span class="idx tl" aria-hidden="true">A<i>♥</i></span><span class="idx br" aria-hidden="true">A<i>♥</i></span>
       <div class="lang-block en">
       <p class="small">With the blessings of</p>
       <p class="elders">Late Shri Premnarayan Beohar<br>&amp; Late Smt. Shanti Beohar</p>
@@ -474,7 +464,6 @@
   <!-- Save the date -->
   <section class="savedate" id="savedate" aria-labelledby="savedate-title">
     <article class="pcard card-date" style="--c:var(--mint); --suit:var(--tomato)" data-reveal>
-      <span class="idx tl" aria-hidden="true">18<i>♥</i></span><span class="idx br" aria-hidden="true">18<i>♥</i></span>
       <h2 class="script" id="savedate-title"><span class="en">Save the date</span><span class="hi" lang="hi">तिथि याद रखें</span></h2>
       <p class="names"><span class="en">Ekshu &amp; Anvita</span><span class="hi" lang="hi">इक्षु &amp; अन्विता</span></p>
       <dl>
@@ -499,7 +488,6 @@
     </header>
     <div class="acts" id="acts">
       <article class="pcard act" style="--c:var(--mint); --suit:var(--tomato)" aria-label="Mehendi" data-reveal>
-        <span class="idx tl" aria-hidden="true">18<i>♥</i></span><span class="idx br" aria-hidden="true">18<i>♥</i></span>
         <p class="day"><span class="en">Thursday</span><span class="hi" lang="hi">गुरुवार</span></p>
         <div class="arch"><img src="../assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a green patterned sari" width="1314" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
@@ -508,7 +496,6 @@
         <div class="details en"><p class="date">Thursday, 18 February</p><p><span class="ph">[Time]</span> onwards</p><p><span class="ph">[Mehendi venue]</span></p></div><div class="details hi" lang="hi"><p class="date">गुरुवार, 18 फ़रवरी</p><p><span class="ph">[समय]</span> से</p><p><span class="ph">[मेहंदी स्थल]</span></p></div>
       </article>
       <article class="pcard act" style="--c:var(--turmeric); --suit:var(--tomato)" aria-label="Haldi" data-reveal>
-        <span class="idx tl" aria-hidden="true">19<i>♥</i></span><span class="idx br" aria-hidden="true">19<i>♥</i></span>
         <p class="day"><span class="en">Friday morning</span><span class="hi" lang="hi">शुक्रवार प्रातः</span></p>
         <div class="arch"><img src="../assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
@@ -518,7 +505,6 @@
         <p class="also"><span class="en">At the same time: <b>Mandap &amp; Matrika Pujan</b></span><span class="hi" lang="hi">साथ ही: <b>मंडपाच्छादन एवं मातृका पूजन</b></span></p>
       </article>
       <article class="pcard act" style="--c:var(--bubblegum); --suit:var(--tomato)" aria-label="Sangeet" data-reveal>
-        <span class="idx tl" aria-hidden="true">19<i>♥</i></span><span class="idx br" aria-hidden="true">19<i>♥</i></span>
         <p class="day"><span class="en">Friday evening</span><span class="hi" lang="hi">शुक्रवार सायं</span></p>
         <div class="arch"><img src="../assets/art/sangeet.webp" alt="A couple dancing in traditional dress" width="1247" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
@@ -527,7 +513,6 @@
         <div class="details en"><p class="date">Friday, 19 February</p><p><span class="ph">[Time]</span> onwards, evening</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>सायं <span class="ph">[समय]</span> से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
       </article>
       <article class="pcard act" style="--c:var(--tomato); --suit:var(--tomato)" aria-label="Panigrahan" data-reveal>
-        <span class="idx tl" aria-hidden="true">20<i>♥</i></span><span class="idx br" aria-hidden="true">20<i>♥</i></span>
         <p class="day"><span class="en">Saturday morning</span><span class="hi" lang="hi">शनिवार प्रातः</span></p>
         <div class="arch"><img src="../assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
@@ -536,7 +521,6 @@
         <div class="details en"><p class="date">Saturday, 20 February</p><p><span class="ph">[Muhurat time]</span>, morning</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>शुभ मुहूर्त: प्रातः <span class="ph">[समय]</span></p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
       </article>
       <article class="pcard act" style="--c:var(--hot-pink); --suit:var(--tomato)" aria-label="Reception" data-reveal>
-        <span class="idx tl" aria-hidden="true">20<i>♥</i></span><span class="idx br" aria-hidden="true">20<i>♥</i></span>
         <p class="day"><span class="en">Saturday evening</span><span class="hi" lang="hi">शनिवार सायं</span></p>
         <div class="arch"><img src="../assets/art/reception.webp" alt="The couple seated together at the reception, the groom raising a sweet, the bride beside him with her hand raised" width="1600" height="1509" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
@@ -545,7 +529,6 @@
         <div class="details en"><p class="date">Saturday, 20 February</p><p><span class="ph">[Time]</span> onwards, evening</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>सायं <span class="ph">[समय]</span> से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
       </article>
       <article class="pcard act" style="--c:var(--tangerine); --suit:var(--tomato)" aria-label="Reception in Jabalpur" data-reveal>
-        <span class="idx tl" aria-hidden="true">26<i>♥</i></span><span class="idx br" aria-hidden="true">26<i>♥</i></span>
         <p class="day"><span class="en">Friday, in Jabalpur</span><span class="hi" lang="hi">शुक्रवार, जबलपुर में</span></p>
         <div class="arch"><div class="burst" aria-hidden="true"></div><img class="elephant" src="../assets/art/stock/elephant.webp" alt="A decorated elephant" width="830" height="549" loading="lazy"><span class="city"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
