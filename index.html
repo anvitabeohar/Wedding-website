@@ -133,6 +133,7 @@
   }
   .card-invite .kalash { width: 86px; height: 104px; margin: 8px auto 4px; display: block; }
   .card-invite .om { margin: 0; font: 400 22px/1.3 "Rozha One", serif; color: var(--tomato); }
+  .card-invite .shloka { margin: 6px auto 0; max-width: 30ch; font: 400 15px/1.5 "Rozha One", serif; color: var(--cobalt); }
   .card-invite .om-en { margin: 2px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
   .card-invite .rule { width: 120px; height: 12px; margin: 18px auto; background: radial-gradient(circle, var(--hot-pink) 0 3px, transparent 3.5px) 0 50% / 20px 12px repeat-x; }
   .card-invite .small { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cobalt); }
@@ -279,6 +280,7 @@
   }
   .act .body { padding: 14px 18px 20px; }
   .act h3 { margin: 0; font-size: 44px; line-height: 1; }
+  .act .blurb { margin: 8px 0 0; font-size: 15px; line-height: 1.45; }
   .act dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 15px; line-height: 1.35; }
   .act dt { font-weight: 700; }
   .act dd { margin: 0; }
@@ -379,7 +381,7 @@
   <section class="invite" id="invite" aria-label="Invitation">
     <div class="card-invite" data-reveal>
       <p class="om">॥ श्री गणेशाय नमः ॥</p>
-      <p class="om-en">Shri Ganeshaya Namah</p>
+      <p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
       <svg class="kalash" viewBox="0 0 86 104" aria-hidden="true">
           <g stroke="#1E1414" stroke-width="2.5" stroke-linejoin="round">
             <path d="M43 22 C28 6 14 10 8 16 C20 16 32 20 43 30 Z" fill="#2BB59A"/>
@@ -395,11 +397,11 @@
             <circle cx="30" cy="84" r="3" fill="#F6E24A"/><circle cx="56" cy="84" r="3" fill="#F6E24A"/>
           </g>
         </svg>
-      <p class="small">With the blessings of</p>
+      <p class="small">With the grace of the divine<br>and the blessings of</p>
       <p class="elders"><span class="ph">[Grandparents' names]</span></p>
       <div class="rule" aria-hidden="true"></div>
       <p class="hosts">Shri <span class="ph">[Bride's father]</span> &amp; Smt. <span class="ph">[Bride's mother]</span></p>
-      <p class="line">request the pleasure of your company at the wedding of their daughter</p>
+      <p class="line">request your gracious presence on the auspicious occasion of the wedding of their daughter</p>
       <p class="name">Anvita</p>
       <p class="with">with</p>
       <p class="name" style="margin-top:0">Ekshu</p>
@@ -407,6 +409,9 @@
       <div class="rule" aria-hidden="true"></div>
       <p class="when">on Saturday, 20 February 2027<br>at Gopal Bagh Resort, Jaipur</p>
       <p class="more">with celebrations from 18 to 20 February in Jaipur, and a reception on 26 February in Jabalpur.</p>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="small">Sharing in the joy</p>
+      <p class="hosts"><span class="ph">[Family names]</span></p>
       <a class="btn" href="#programme">See all six celebrations
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </a>
@@ -472,37 +477,43 @@
         <div class="head"><span>Act</span><b>I</b><span>Thursday</span></div>
         <div class="window"><img class="fill" style="--pos:center 30%" src="assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a green patterned sari" width="1314" height="1600" loading="lazy"></div>
         <div class="body"><h3 class="display">Mehendi</h3>
-          <dl><dt>When</dt><dd>18 February</dd><dt>Where</dt><dd>Venue to be confirmed</dd></dl></div>
+          <p class="blurb">Join us for an afternoon of henna, music and laughter as Anvita’s hands are painted for the days ahead.</p>
+          <dl><dt>Date</dt><dd>Thursday, 18 February</dd><dt>Time</dt><dd><span class="ph">[Time]</span> onwards</dd><dt>Venue</dt><dd><span class="ph">[Mehendi venue]</span></dd></dl></div>
       </article>
       <article class="act" style="--c:var(--turmeric)" aria-label="Act two: Haldi">
         <div class="head"><span>Act</span><b>II</b><span>Friday</span></div>
         <div class="window"><img style="--pos:left top" src="assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
         <div class="body"><h3 class="display">Haldi</h3>
-          <dl><dt>When</dt><dd>19 February, morning</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
+          <p class="blurb">Come dressed in yellow and bring your blessings, as turmeric and marigolds brighten the morning.</p>
+          <dl><dt>Date</dt><dd>Friday, 19 February</dd><dt>Time</dt><dd><span class="ph">[Time]</span> onwards, morning</dd><dt>Venue</dt><dd>Gopal Bagh Resort, Jaipur</dd></dl></div>
       </article>
       <article class="act" style="--c:var(--bubblegum)" aria-label="Act three: Sangeet">
         <div class="head"><span>Act</span><b>III</b><span>Friday</span></div>
         <div class="window"><img src="assets/art/sangeet.webp" alt="A couple dancing in traditional dress" width="1247" height="1600" loading="lazy"></div>
         <div class="body"><h3 class="display">Sangeet</h3>
-          <dl><dt>When</dt><dd>19 February, evening</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
+          <p class="blurb">An evening of music and dance, when both families take to the floor together.</p>
+          <dl><dt>Date</dt><dd>Friday, 19 February</dd><dt>Time</dt><dd><span class="ph">[Time]</span> onwards, evening</dd><dt>Venue</dt><dd>Gopal Bagh Resort, Jaipur</dd></dl></div>
       </article>
       <article class="act" style="--c:var(--tomato); --tc:var(--cream)" aria-label="Act four: Phere">
         <div class="head"><span>Act</span><b>IV</b><span>Saturday</span></div>
         <div class="window"><img class="fill" style="--pos:right 40%" src="assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
         <div class="body"><h3 class="display">Phere</h3>
-          <dl><dt>When</dt><dd>20 February, morning</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
+          <p class="blurb">Witness the seven vows around the sacred fire as Anvita and Ekshu begin their life together.</p>
+          <dl><dt>Date</dt><dd>Saturday, 20 February</dd><dt>Time</dt><dd><span class="ph">[Muhurat time]</span>, morning</dd><dt>Venue</dt><dd>Gopal Bagh Resort, Jaipur</dd></dl></div>
       </article>
       <article class="act" style="--c:var(--hot-pink); --tc:var(--cream)" aria-label="Act five: Reception">
         <div class="head"><span>Act</span><b>V</b><span>Saturday</span></div>
         <div class="window"><img src="assets/art/reception.webp" alt="The couple seated together at the reception, the groom raising a sweet, the bride beside him with her hand raised" width="1600" height="1509" loading="lazy"></div>
         <div class="body"><h3 class="display">Reception</h3>
-          <dl><dt>When</dt><dd>20 February, evening</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
+          <p class="blurb">Dinner, music and good company as we celebrate the newlyweds.</p>
+          <dl><dt>Date</dt><dd>Saturday, 20 February</dd><dt>Time</dt><dd><span class="ph">[Time]</span> onwards, evening</dd><dt>Venue</dt><dd>Gopal Bagh Resort, Jaipur</dd></dl></div>
       </article>
       <article class="act" style="--c:var(--tangerine)" aria-label="Act six: Reception in Jabalpur">
         <div class="head"><span>Act</span><b>VI</b><span>Friday</span></div>
         <div class="window"><div class="burst" aria-hidden="true"></div><span class="city">Jabalpur</span></div>
         <div class="body"><h3 class="display">Reception</h3>
-          <dl><dt>When</dt><dd>26 February</dd><dt>Where</dt><dd>Jabalpur, venue to be confirmed</dd></dl></div>
+          <p class="blurb">A homecoming celebration in Jabalpur with family and friends.</p>
+          <dl><dt>Date</dt><dd>Friday, 26 February</dd><dt>Time</dt><dd><span class="ph">[Time]</span> onwards</dd><dt>Venue</dt><dd><span class="ph">[Venue]</span>, Jabalpur</dd></dl></div>
       </article>
     </div>
     <div class="dots" id="dots" aria-label="Choose an act"></div>
