@@ -11,8 +11,9 @@ mkdir -p v2 assets/v2
 git show "$SRC:index.html" | sed \
   -e 's#href="styles/#href="../styles/#g' \
   -e 's#src="assets/#src="../assets/#g' \
-  -e 's#href="assets/#href="../assets/#g' > v2/index.html
+  -e 's#href="assets/#href="../assets/#g' \
+  -e 's#url("assets/#url("../assets/#g' > v2/index.html
 for f in favicon.svg og.png ekshu-anvita.ics; do git show "$SRC:assets/v2/$f" > "assets/v2/$f"; done
 # artwork only v2 uses
-git checkout "$SRC" -- assets/art/stock
+git checkout "$SRC" -- assets/art/stock assets/art/cards
 echo "v2 copied from $(git rev-parse --short "$SRC"). Commit and push main to publish."
