@@ -18,7 +18,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Pinyon+Script&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Pinyon+Script&family=DM+Sans:wght@400;600;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/palette.css">
 <style>
   html, body { margin: 0; background: var(--blush); }
@@ -37,11 +37,32 @@
     }
   }
   * { box-sizing: border-box; }
-  body { color: var(--ink); font-family: "DM Sans", system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+  body { color: var(--ink); font-family: "DM Sans", "Mukta", system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
   img { display: block; max-width: 100%; }
   a, button { touch-action: manipulation; }
   a:focus-visible, button:focus-visible { outline: 3px solid var(--sunshine); outline-offset: 3px; }
   .display { font-family: "Rozha One", serif; font-weight: 400; }
+
+  /* ---------- Two languages: every text has an English (.en) and a Hindi (.hi) form ---------- */
+  html[lang="hi"] .en, html:not([lang="hi"]) .hi { display: none !important; }
+  .l { display: contents; }
+  /* Pinyon Script has no Devanagari: Hindi names use Rozha One, a little smaller */
+  .script .hi, .l.hi .script { font-family: "Rozha One", serif; }
+  .script .hi { font-size: .72em; line-height: 1.2; }
+  .l.hi .couple { font-size: clamp(44px, 13vw, 58px); line-height: 1.15; }
+  .l.hi .pair { font-size: clamp(30px, 9vw, 38px); line-height: 1.25; }
+  .l.hi .amp { font-size: 26px; }
+  html[lang="hi"] .small, html[lang="hi"] .tag, html[lang="hi"] .eyebrow, html[lang="hi"] .dock a,
+  html[lang="hi"] .admit, html[lang="hi"] dt { letter-spacing: .02em; }
+  .langswitch {
+    position: fixed; z-index: 30; top: calc(10px + env(safe-area-inset-top)); right: 10px;
+    display: flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,.3);
+  }
+  .langswitch button {
+    min-width: 44px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--cream); font: 700 14px/1 "DM Sans", "Mukta", sans-serif;
+  }
+  .langswitch button[aria-pressed="true"] { background: var(--sunshine); color: var(--ink); }
   .checker { height: 16px; background: var(--checker) 0 0 / 16px 16px; }
   .eyebrow {
     display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
@@ -100,7 +121,7 @@
   .is-open .marquee::after { animation: bulbsB 1s steps(1) infinite; }
   @keyframes bulbsA { 50% { opacity: 0; } }
   @keyframes bulbsB { 50% { opacity: 1; } }
-  .marquee .now { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--tomato); }
+  .marquee .now { font-size: 15px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--tomato); }
   .marquee h1 { margin: 10px 0 6px; font-size: clamp(46px, 13vw, 84px); line-height: .95; color: var(--tomato); text-shadow: var(--x-ink); }
   .marquee h1 .amp { display: block; font-size: .55em; color: var(--hot-pink); margin: 4px 0; text-shadow: var(--x-ink); }
   .marquee .sub { margin: 10px 0 0; font-weight: 600; font-size: 17px; }
@@ -383,11 +404,11 @@
   <div class="curtain r" aria-hidden="true"></div>
   <div class="marquee">
     <div class="now">॥ शुभ विवाह ॥</div>
-    <h1 class="display">Ekshu <span class="amp">&amp;</span> Anvita</h1>
-    <p class="sub">A wedding in six acts</p>
-    <div class="when"><span class="chip">18–26 Feb 2027</span><span class="chip b">Jaipur · Jabalpur</span></div>
+    <h1 class="display"><span class="en">Ekshu</span><span class="hi" lang="hi">एक्षु</span> <span class="amp">&amp;</span> <span class="en">Anvita</span><span class="hi" lang="hi">अन्विता</span></h1>
+    <p class="sub"><span class="en">A wedding in six acts</span><span class="hi" lang="hi">छह अंकों में एक विवाह</span></p>
+    <div class="when"><span class="chip"><span class="en">18–26 Feb 2027</span><span class="hi" lang="hi">18–26 फ़रवरी 2027</span></span><span class="chip b"><span class="en">Jaipur · Jabalpur</span><span class="hi" lang="hi">जयपुर · जबलपुर</span></span></div>
   </div>
-  <a class="cue" href="#invite">Open the invitation
+  <a class="cue" href="#invite"><span class="en">Open the invitation</span><span class="hi" lang="hi">निमंत्रण खोलें</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
   </a>
 </header>
@@ -415,14 +436,19 @@
           </g>
         </svg>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-      <p class="small">The wedding invitation of</p>
+      <div class="l en"><p class="small">The wedding invitation of</p>
       <p class="script couple">Anvita</p>
       <p class="script amp">&amp;</p>
-      <p class="script couple">Ekshu</p>
+      <p class="script couple">Ekshu</p></div>
+      <div class="l hi" lang="hi"><p class="small">शुभ विवाह</p>
+      <p class="script couple">अन्विता</p>
+      <p class="script amp">संग</p>
+      <p class="script couple">एक्षु</p></div>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-      <div class="chips"><span class="chip">Jaipur · 18–20 Feb 2027</span><span class="chip b">Jabalpur · 26 Feb 2027</span></div>
+      <div class="chips"><span class="chip"><span class="en">Jaipur · 18–20 Feb 2027</span><span class="hi" lang="hi">जयपुर · 18–20 फ़रवरी 2027</span></span><span class="chip b"><span class="en">Jabalpur · 26 Feb 2027</span><span class="hi" lang="hi">जबलपुर · 26 फ़रवरी 2027</span></span></div>
     </article>
     <article class="pcard card-bless" style="--c:var(--cobalt)" data-reveal>
+      <div class="l en">
       <p class="small">With the grace of the divine<br>and the blessings of</p>
       <p class="elders"><span class="ph">[Grandparents' names]</span></p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
@@ -433,6 +459,20 @@
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
       <p class="small">Sharing in the joy</p>
       <p class="family"><span class="ph">[Family names]</span></p>
+      </div>
+      <div class="l hi" lang="hi">
+      <p class="small">परमपिता परमेश्वर की असीम कृपा<br>एवं पूज्य बुज़ुर्गों के शुभाशीर्वाद से</p>
+      <p class="elders"><span class="ph">[दादा-दादी के नाम]</span></p>
+      <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="hosts">श्रीमती <span class="ph">[वधू की माता]</span> एवं श्री <span class="ph">[वधू के पिता]</span></p>
+      <p class="line">की सुपुत्री</p>
+      <p class="script pair">अन्विता संग एक्षु</p>
+      <p class="of">सुपुत्र श्रीमती <span class="ph">[वर की माता]</span> एवं श्री <span class="ph">[वर के पिता]</span></p>
+      <p class="line">के शुभ विवाह के मंगल अवसर पर आप सपरिवार सादर आमंत्रित हैं।</p>
+      <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="small">दर्शनाभिलाषी</p>
+      <p class="family"><span class="ph">[परिवार के नाम]</span></p>
+      </div>
     </article>
   </section>
   <div class="checker"></div>
@@ -440,9 +480,9 @@
   <!-- 2. The arrival -->
   <section class="arrival" id="arrival" aria-labelledby="arrival-title">
     <header>
-      <span class="eyebrow">Prologue</span>
-      <h2 class="display" id="arrival-title">The arrival</h2>
-      <p>The doli from one wing, the baraat from the other.</p>
+      <span class="eyebrow"><span class="en">Prologue</span><span class="hi" lang="hi">प्रस्तावना</span></span>
+      <h2 class="display" id="arrival-title"><span class="en">The arrival</span><span class="hi" lang="hi">आगमन</span></h2>
+      <p><span class="en">The doli from one wing, the baraat from the other.</span><span class="hi" lang="hi">एक ओर से डोली, दूसरी ओर से बारात।</span></p>
     </header>
     <div class="bands">
       <div class="band doli"><div class="walker"><img src="assets/art/doli.webp" alt="The bride's doli, carried by musicians and flower-bearers" width="1600" height="1521"></div><div class="floor" aria-hidden="true"></div></div>
@@ -455,30 +495,30 @@
   <section class="ticket-wrap" id="ticket" aria-labelledby="ticket-title">
     <div class="ticket" data-reveal>
       <div class="main">
-        <div class="top"><span class="admit">Admit you</span><span class="no">No. 18·02·27</span></div>
-        <h2 class="display" id="ticket-title">Ekshu &amp; Anvita</h2>
-        <p class="what">A wedding in six acts</p>
+        <div class="top"><span class="admit"><span class="en">Admit you</span><span class="hi" lang="hi">प्रवेश-पत्र</span></span><span class="no"><span class="en">No.</span><span class="hi" lang="hi">क्र.</span> 18·02·27</span></div>
+        <h2 class="display" id="ticket-title"><span class="en">Ekshu &amp; Anvita</span><span class="hi" lang="hi">एक्षु &amp; अन्विता</span></h2>
+        <p class="what"><span class="en">A wedding in six acts</span><span class="hi" lang="hi">छह अंकों में एक विवाह</span></p>
         <dl>
-          <div><dt>Dates</dt><dd>18–26 February 2027</dd></div>
-          <div><dt>Cities</dt><dd>Jaipur &amp; Jabalpur</dd></div>
-          <div><dt>Venue</dt><dd>Gopal Bagh Resort</dd></div>
-          <div><dt>Acts</dt><dd>Six, in two cities</dd></div>
+          <div><dt><span class="en">Dates</span><span class="hi" lang="hi">तिथियाँ</span></dt><dd><span class="en">18–26 February 2027</span><span class="hi" lang="hi">18–26 फ़रवरी 2027</span></dd></div>
+          <div><dt><span class="en">Cities</span><span class="hi" lang="hi">शहर</span></dt><dd><span class="en">Jaipur &amp; Jabalpur</span><span class="hi" lang="hi">जयपुर एवं जबलपुर</span></dd></div>
+          <div><dt><span class="en">Venue</span><span class="hi" lang="hi">स्थल</span></dt><dd><span class="en">Gopal Bagh Resort</span><span class="hi" lang="hi">गोपाल बाग रिसॉर्ट</span></dd></div>
+          <div><dt><span class="en">Acts</span><span class="hi" lang="hi">अंक</span></dt><dd><span class="en">Six, in two cities</span><span class="hi" lang="hi">छह, दो शहरों में</span></dd></div>
         </dl>
-        <div class="count" aria-live="polite"><b id="days">—</b><span id="days-label">days until curtain up</span></div>
+        <div class="count" aria-live="polite"><b id="days">—</b><span id="days-label"><span class="en">days until curtain up</span><span class="hi" lang="hi">दिन शेष</span></span></div>
       </div>
       <div class="stub" id="stub">
-        <p>Save the dates<small>All six acts, in your calendar</small></p>
+        <p><span class="en">Save the dates</span><span class="hi" lang="hi">तिथियाँ सहेजें</span><small><span class="en">All six acts, in your calendar</span><span class="hi" lang="hi">सभी छह कार्यक्रम, आपके कैलेंडर में</span></small></p>
         <button class="btn" type="button" id="tear">
-          Tear here
+          <span class="en">Tear here</span><span class="hi" lang="hi">यहाँ से फाड़ें</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M4 12h4M16 12h4"/></svg>
         </button>
       </div>
     </div>
     <div class="saved" id="saved">
-      <p>Your stub is torn. Now save the dates:</p>
+      <p><span class="en">Your stub is torn. Now save the dates:</span><span class="hi" lang="hi">टिकट फट गया! अब तिथियाँ सहेजें:</span></p>
       <a class="btn light" href="assets/v2/ekshu-anvita.ics" download="ekshu-anvita-wedding.ics">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        Add all six to my calendar
+        <span class="en">Add all six to my calendar</span><span class="hi" lang="hi">सभी छह कैलेंडर में जोड़ें</span>
       </a>
     </div>
   </section>
@@ -486,84 +526,84 @@
   <!-- 4. The programme -->
   <section class="programme" id="programme" aria-labelledby="programme-title">
     <header>
-      <span class="eyebrow">The programme</span>
-      <h2 class="display" id="programme-title">The celebrations</h2>
-      <p>Three days in Jaipur, and one in Jabalpur.</p>
+      <span class="eyebrow"><span class="en">The programme</span><span class="hi" lang="hi">कार्यक्रम</span></span>
+      <h2 class="display" id="programme-title"><span class="en">The celebrations</span><span class="hi" lang="hi">मांगलिक कार्यक्रम</span></h2>
+      <p><span class="en">Three days in Jaipur, and one in Jabalpur.</span><span class="hi" lang="hi">तीन दिन जयपुर में, और एक दिन जबलपुर में।</span></p>
     </header>
     <div class="acts" id="acts">
       <article class="pcard act" style="--c:var(--mint); --tc:var(--ink)" aria-label="Act one: Mehendi" data-reveal>
-        <span class="tag">Act I · Thursday</span>
+        <span class="tag"><span class="en">Act I · Thursday</span><span class="hi" lang="hi">प्रथम अंक · गुरुवार</span></span>
         <div class="arch"><img class="fill" style="--pos:center 30%" src="assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a green patterned sari" width="1314" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name">Mehendi</h3>
-        <p class="blurb">Join us for an afternoon of henna, music and laughter as Anvita’s hands are painted for the days ahead.</p>
-        <div class="details"><p class="date">Thursday, 18 February</p><p><span class="ph">[Time]</span> onwards</p><p><span class="ph">[Mehendi venue]</span></p></div>
+        <h3 class="script name"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3>
+        <p class="blurb"><span class="en">Join us for an afternoon of henna, music and laughter as Anvita’s hands are painted for the days ahead.</span><span class="hi" lang="hi">मेहंदी, संगीत और हँसी-ठिठोली से भरी एक दोपहर, जब अन्विता के हाथों पर मेहंदी रचेगी।</span></p>
+        <div class="details l en"><p class="date">Thursday, 18 February</p><p><span class="ph">[Time]</span> onwards</p><p><span class="ph">[Mehendi venue]</span></p></div><div class="details l hi" lang="hi"><p class="date">गुरुवार, 18 फ़रवरी</p><p><span class="ph">[समय]</span> से</p><p><span class="ph">[मेहंदी स्थल]</span></p></div>
       </article>
       <article class="pcard act" style="--c:var(--turmeric); --tc:var(--ink)" aria-label="Act two: Haldi" data-reveal>
-        <span class="tag">Act II · Friday</span>
+        <span class="tag"><span class="en">Act II · Friday</span><span class="hi" lang="hi">द्वितीय अंक · शुक्रवार</span></span>
         <div class="arch"><img style="--pos:left top" src="assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name">Haldi</h3>
-        <p class="blurb">Come dressed in yellow and bring your blessings, as turmeric and marigolds brighten the morning.</p>
-        <div class="details"><p class="date">Friday, 19 February</p><p><span class="ph">[Time]</span> onwards, morning</p><p>Gopal Bagh Resort, Jaipur</p></div>
+        <h3 class="script name"><span class="en">Haldi</span><span class="hi" lang="hi">हल्दी</span></h3>
+        <p class="blurb"><span class="en">Come dressed in yellow and bring your blessings, as turmeric and marigolds brighten the morning.</span><span class="hi" lang="hi">पीले परिधान में पधारें और अपना आशीर्वाद दें, जब हल्दी और गेंदे के फूल सुबह को रंगीन करेंगे।</span></p>
+        <div class="details l en"><p class="date">Friday, 19 February</p><p><span class="ph">[Time]</span> onwards, morning</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details l hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>प्रातः <span class="ph">[समय]</span> से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
       </article>
       <article class="pcard act" style="--c:var(--bubblegum); --tc:var(--ink)" aria-label="Act three: Sangeet" data-reveal>
-        <span class="tag">Act III · Friday</span>
+        <span class="tag"><span class="en">Act III · Friday</span><span class="hi" lang="hi">तृतीय अंक · शुक्रवार</span></span>
         <div class="arch"><img src="assets/art/sangeet.webp" alt="A couple dancing in traditional dress" width="1247" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name">Sangeet</h3>
-        <p class="blurb">An evening of music and dance, when both families take to the floor together.</p>
-        <div class="details"><p class="date">Friday, 19 February</p><p><span class="ph">[Time]</span> onwards, evening</p><p>Gopal Bagh Resort, Jaipur</p></div>
+        <h3 class="script name"><span class="en">Sangeet</span><span class="hi" lang="hi">संगीत</span></h3>
+        <p class="blurb"><span class="en">An evening of music and dance, when both families take to the floor together.</span><span class="hi" lang="hi">संगीत और नृत्य की एक शाम, जब दोनों परिवार साथ थिरकेंगे।</span></p>
+        <div class="details l en"><p class="date">Friday, 19 February</p><p><span class="ph">[Time]</span> onwards, evening</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details l hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>सायं <span class="ph">[समय]</span> से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
       </article>
       <article class="pcard act" style="--c:var(--tomato); --tc:var(--cream)" aria-label="Act four: Phere" data-reveal>
-        <span class="tag">Act IV · Saturday</span>
+        <span class="tag"><span class="en">Act IV · Saturday</span><span class="hi" lang="hi">चतुर्थ अंक · शनिवार</span></span>
         <div class="arch"><img class="fill" style="--pos:right 40%" src="assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name">Phere</h3>
-        <p class="blurb">Witness the seven vows around the sacred fire as Anvita and Ekshu begin their life together.</p>
-        <div class="details"><p class="date">Saturday, 20 February</p><p><span class="ph">[Muhurat time]</span>, morning</p><p>Gopal Bagh Resort, Jaipur</p></div>
+        <h3 class="script name"><span class="en">Phere</span><span class="hi" lang="hi">फेरे</span></h3>
+        <p class="blurb"><span class="en">Witness the seven vows around the sacred fire as Anvita and Ekshu begin their life together.</span><span class="hi" lang="hi">पवित्र अग्नि के समक्ष सात फेरों के साक्षी बनें, जब अन्विता और एक्षु अपने नए जीवन की शुरुआत करेंगे।</span></p>
+        <div class="details l en"><p class="date">Saturday, 20 February</p><p><span class="ph">[Muhurat time]</span>, morning</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details l hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>शुभ मुहूर्त: प्रातः <span class="ph">[समय]</span></p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
       </article>
       <article class="pcard act" style="--c:var(--hot-pink); --tc:var(--cream)" aria-label="Act five: Reception" data-reveal>
-        <span class="tag">Act V · Saturday</span>
+        <span class="tag"><span class="en">Act V · Saturday</span><span class="hi" lang="hi">पंचम अंक · शनिवार</span></span>
         <div class="arch"><img src="assets/art/reception.webp" alt="The couple seated together at the reception, the groom raising a sweet, the bride beside him with her hand raised" width="1600" height="1509" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name">Reception</h3>
-        <p class="blurb">Dinner, music and good company as we celebrate the newlyweds.</p>
-        <div class="details"><p class="date">Saturday, 20 February</p><p><span class="ph">[Time]</span> onwards, evening</p><p>Gopal Bagh Resort, Jaipur</p></div>
+        <h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">प्रीतिभोज</span></h3>
+        <p class="blurb"><span class="en">Dinner, music and good company as we celebrate the newlyweds.</span><span class="hi" lang="hi">नवदंपति के स्वागत में भोज, संगीत और अपनों का साथ।</span></p>
+        <div class="details l en"><p class="date">Saturday, 20 February</p><p><span class="ph">[Time]</span> onwards, evening</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details l hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>सायं <span class="ph">[समय]</span> से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
       </article>
       <article class="pcard act" style="--c:var(--tangerine); --tc:var(--ink)" aria-label="Act six: Reception in Jabalpur" data-reveal>
-        <span class="tag">Act VI · Friday</span>
-        <div class="arch"><div class="burst" aria-hidden="true"></div><span class="city">Jabalpur</span></div>
+        <span class="tag"><span class="en">Act VI · Friday</span><span class="hi" lang="hi">षष्ठ अंक · शुक्रवार</span></span>
+        <div class="arch"><div class="burst" aria-hidden="true"></div><span class="city"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name">Reception</h3>
-        <p class="blurb">A homecoming celebration in Jabalpur with family and friends.</p>
-        <div class="details"><p class="date">Friday, 26 February</p><p><span class="ph">[Time]</span> onwards</p><p><span class="ph">[Venue]</span>, Jabalpur</p></div>
+        <h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">प्रीतिभोज</span></h3>
+        <p class="blurb"><span class="en">A homecoming celebration in Jabalpur with family and friends.</span><span class="hi" lang="hi">जबलपुर में परिवार और मित्रों के साथ गृह-आगमन का उत्सव।</span></p>
+        <div class="details l en"><p class="date">Friday, 26 February</p><p><span class="ph">[Time]</span> onwards</p><p><span class="ph">[Venue]</span>, Jabalpur</p></div><div class="details l hi" lang="hi"><p class="date">शुक्रवार, 26 फ़रवरी</p><p><span class="ph">[समय]</span> से</p><p><span class="ph">[स्थल]</span>, जबलपुर</p></div>
       </article>
     </div>
   </section>
 
   <!-- 5. The venue -->
   <section class="venue" id="venue" aria-labelledby="venue-title">
-    <span class="eyebrow">The theatres</span>
-    <h2 class="display" id="venue-title">The venues</h2>
+    <span class="eyebrow"><span class="en">The theatres</span><span class="hi" lang="hi">रंगमंच</span></span>
+    <h2 class="display" id="venue-title"><span class="en">The venues</span><span class="hi" lang="hi">आयोजन स्थल</span></h2>
     <div class="card" data-reveal>
-      <div class="arch" aria-hidden="true"><span>Jaipur</span></div>
+      <div class="arch" aria-hidden="true"><span><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span></div>
       <div class="info">
-        <h3 class="display">Gopal Bagh Resort</h3>
-        <p>Acts II to V: Haldi, Sangeet, Phere and Reception, on 19 and 20 February.</p>
-        <p class="note">The Mehendi venue on 18 February will be confirmed soon.</p>
+        <h3 class="display"><span class="en">Gopal Bagh Resort</span><span class="hi" lang="hi">गोपाल बाग रिसॉर्ट</span></h3>
+        <p><span class="en">Acts II to V: Haldi, Sangeet, Phere and Reception, on 19 and 20 February.</span><span class="hi" lang="hi">द्वितीय से पंचम अंक: हल्दी, संगीत, फेरे और प्रीतिभोज, 19 और 20 फ़रवरी को।</span></p>
+        <p class="note"><span class="en">The Mehendi venue on 18 February will be confirmed soon.</span><span class="hi" lang="hi">18 फ़रवरी के मेहंदी कार्यक्रम का स्थल शीघ्र सूचित किया जाएगा।</span></p>
         <a class="btn light" href="https://www.google.com/maps/search/?api=1&amp;query=Gopal+Bagh+Resort+Jaipur" target="_blank" rel="noopener">
-          Open in Maps
+          <span class="en">Open in Maps</span><span class="hi" lang="hi">मानचित्र में खोलें</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
       </div>
     </div>
     <div class="card" data-reveal>
-      <div class="arch" aria-hidden="true"><span>Jabalpur</span></div>
+      <div class="arch" aria-hidden="true"><span><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></div>
       <div class="info">
-        <h3 class="display">Jabalpur</h3>
-        <p>Act VI: the Reception, on Friday 26 February.</p>
-        <p class="note">The venue will be confirmed soon.</p>
+        <h3 class="display"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></h3>
+        <p><span class="en">Act VI: the Reception, on Friday 26 February.</span><span class="hi" lang="hi">षष्ठ अंक: प्रीतिभोज, शुक्रवार 26 फ़रवरी को।</span></p>
+        <p class="note"><span class="en">The venue will be confirmed soon.</span><span class="hi" lang="hi">स्थल शीघ्र सूचित किया जाएगा।</span></p>
       </div>
     </div>
   </section>
@@ -581,30 +621,50 @@
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <path d="M60 4 70 20 88 12 90 32 110 34 102 52 116 66 98 76 104 96 84 96 78 114 60 104 42 114 36 96 16 96 22 76 4 66 18 52 10 34 30 32 32 12 50 20Z" fill="#F6E24A" stroke="#1E1414" stroke-width="4" stroke-linejoin="round"/>
       <text x="60" y="58" text-anchor="middle" font-family="Rozha One, serif" font-size="28" fill="#E8341C">6</text>
-      <text x="60" y="78" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="#1E1414">ACTS</text></svg>
+      <text x="60" y="78" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="#1E1414" class="en">ACTS</text><text x="60" y="80" text-anchor="middle" font-family="Mukta, sans-serif" font-weight="700" font-size="15" fill="#1E1414" class="hi">अंक</text></svg>
   </button>
   <button class="sticker" type="button" aria-label="Sticker: Jaipur">
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <rect x="8" y="20" width="104" height="80" rx="40" fill="#EC4F9E" stroke="#1E1414" stroke-width="4"/>
       <rect x="18" y="30" width="84" height="60" rx="30" fill="none" stroke="#FBF3E4" stroke-width="2" stroke-dasharray="4 4"/>
-      <text x="60" y="68" text-anchor="middle" font-family="Rozha One, serif" font-size="24" fill="#FBF3E4">Jaipur</text></svg>
+      <text x="60" y="68" text-anchor="middle" font-family="Rozha One, serif" font-size="24" fill="#FBF3E4" class="en">Jaipur</text><text x="60" y="70" text-anchor="middle" font-family="Rozha One, serif" font-size="24" fill="#FBF3E4" class="hi">जयपुर</text></svg>
   </button>
 </div>
 <footer>
-  <p class="fin">Fin.</p>
-  <p>Ekshu &amp; Anvita · Jaipur 18–20 February · Jabalpur 26 February 2027</p>
+  <p class="fin"><span class="en">Fin.</span><span class="hi" lang="hi">इति</span></p>
+  <p><span class="en">Ekshu &amp; Anvita · Jaipur 18–20 February · Jabalpur 26 February 2027</span><span class="hi" lang="hi">एक्षु &amp; अन्विता · जयपुर 18–20 फ़रवरी · जबलपुर 26 फ़रवरी 2027</span></p>
 </footer>
 
+<div class="langswitch" role="group" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true">EN</button>
+  <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिं</button>
+</div>
+
 <nav class="dock" aria-label="Sections">
-  <a href="#invite" data-sec="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Invite</a>
-  <a href="#programme" data-sec="programme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Acts</a>
-  <a href="#venue" data-sec="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Venue</a>
-  <a href="assets/v2/ekshu-anvita.ics" download="ekshu-anvita-wedding.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Save</a>
+  <a href="#invite" data-sec="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="en">Invite</span><span class="hi" lang="hi">निमंत्रण</span></a>
+  <a href="#programme" data-sec="programme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><span class="en">Acts</span><span class="hi" lang="hi">कार्यक्रम</span></a>
+  <a href="#venue" data-sec="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="en">Venue</span><span class="hi" lang="hi">स्थल</span></a>
+  <a href="assets/v2/ekshu-anvita.ics" download="ekshu-anvita-wedding.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="en">Save</span><span class="hi" lang="hi">सहेजें</span></a>
 </nav>
 
 <script>
 (function () {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // language: ?lang=hi or ?lang=en in the link wins, then the visitor's last choice, else English
+  const langBtns = [...document.querySelectorAll('.langswitch button')];
+  const setLang = (lang, remember) => {
+    document.documentElement.lang = lang;
+    langBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    if (remember) { try { localStorage.setItem('lang', lang); } catch (e) {} }
+    const u = new URL(location.href);
+    if (lang === 'hi') u.searchParams.set('lang', 'hi'); else u.searchParams.delete('lang');
+    history.replaceState(null, '', u);
+  };
+  let savedLang; try { savedLang = localStorage.getItem('lang'); } catch (e) {}
+  const fromLink = new URLSearchParams(location.search).get('lang');
+  setLang(fromLink === 'hi' || fromLink === 'en' ? fromLink : savedLang === 'hi' ? 'hi' : 'en', false);
+  langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
 
   // 1. curtains part shortly after load
   const stage = document.querySelector('.stage');
@@ -621,8 +681,9 @@
   const days = Math.ceil((start - Date.now()) / 864e5);
   const d = document.getElementById('days'), lbl = document.getElementById('days-label');
   if (days > 1) { d.textContent = days; }
-  else if (days === 1) { d.textContent = '1'; lbl.textContent = 'day until curtain up'; }
-  else { d.textContent = '♥'; lbl.textContent = 'The show is on'; }
+  const label = (en, hi) => { lbl.innerHTML = `<span class="en">${en}</span><span class="hi" lang="hi">${hi}</span>`; };
+  if (days === 1) { d.textContent = '1'; label('day until curtain up', 'दिन शेष'); }
+  else if (days < 1) { d.textContent = '♥'; label('The show is on', 'उत्सव आरंभ'); }
 
   // tear the stub: a few stepped frames, then the calendar button appears
   const stub = document.getElementById('stub'), saved = document.getElementById('saved');
