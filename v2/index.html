@@ -211,6 +211,8 @@
   .card-bless .of { margin-top: 4px; line-height: 1.5; }
   .card-bless .family { margin-top: 4px; font: 400 22px/1.3 "Rozha One", serif; }
   .card-bless .pair + .line, .card-bless .line + .line { margin-top: 8px; }
+  .card-bless .flourish { margin: 8px auto; }
+  .card-bless .line { font-size: 14.5px; line-height: 1.45; }
 
   /* ================= 2. The arrival ================= */
   .arrival { background: var(--stage); color: var(--cream); padding: 36px 0 40px; border-block: 4px solid var(--ink); }
@@ -327,7 +329,12 @@
     .card-cover .om { font-size: 19px; }
     .card-cover .shloka { font-size: 13px; }
     .card-bless .pair { font-size: 34px; }
-    .card-bless .hosts { font-size: 18px; }
+    .card-bless .hosts { font-size: 17px; }
+    .card-bless { padding: 18px 20px; }
+    .card-bless .flourish { margin: 4px auto; width: 100px; height: 18px; }
+    .card-bless .line, .card-bless .of, .card-bless .elders { font-size: 13px; line-height: 1.35; }
+    .card-bless .small { line-height: 1.4; }
+    .card-bless .family { font-size: 18px; }
   }
   @media (min-width: 900px) {
     .invite { grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; }
@@ -366,7 +373,7 @@
         <div class="half"><img src="../assets/art/cards/king.webp" alt="" width="520" height="540"></div>
         <div class="half bottom"><img src="../assets/art/cards/king.webp" alt="" width="520" height="540"></div>
       </div>
-      <span class="name" aria-hidden="true"><span class="en">Ekshu</span><span class="hi" lang="hi">एक्षु</span></span>
+      <span class="name" aria-hidden="true"><span class="en">Ekshu</span><span class="hi" lang="hi">इक्षु</span></span>
       <span class="idx br" aria-hidden="true"><b>K</b><i>♥</i></span>
     </div>
     <div class="court queen" role="img" aria-label="The Queen of hearts: Anvita">
@@ -379,7 +386,7 @@
       <span class="idx br" aria-hidden="true"><b>Q</b><i>♥</i></span>
     </div>
   </div>
-  <h1 class="after"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">एक्षु <span class="amp">&amp;</span> अन्विता</span></h1>
+  <h1 class="after"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">इक्षु <span class="amp">&amp;</span> अन्विता</span></h1>
   <div class="when after"><span class="chip"><span class="en">18–26 Feb 2027</span><span class="hi" lang="hi">18–26 फ़रवरी 2027</span></span><span class="chip b"><span class="en">Jaipur · Jabalpur</span><span class="hi" lang="hi">जयपुर · जबलपुर</span></span></div>
   <a class="cue" href="#invite"><span class="en">Open the invitation</span><span class="hi" lang="hi">निमंत्रण खोलें</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -402,32 +409,37 @@
       <div class="lang-block hi" lang="hi"><p class="small">शुभ विवाह</p>
       <p class="script couple">अन्विता</p>
       <p class="script amp">संग</p>
-      <p class="script couple">एक्षु</p></div>
+      <p class="script couple">इक्षु</p></div>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
       <div class="chips"><span class="chip"><span class="en">Jaipur · 18–20 Feb 2027</span><span class="hi" lang="hi">जयपुर · 18–20 फ़रवरी 2027</span></span><span class="chip b"><span class="en">Jabalpur · 26 Feb 2027</span><span class="hi" lang="hi">जबलपुर · 26 फ़रवरी 2027</span></span></div>
     </article>
     <article class="pcard card-bless" style="--c:var(--cobalt); --suit:var(--cobalt)" data-reveal>
       <span class="idx tl" aria-hidden="true">A<i>♠</i></span><span class="idx br" aria-hidden="true">A<i>♠</i></span>
       <div class="lang-block en">
-      <p class="small">Dear family and friends</p>
+      <p class="small">With the blessings of</p>
+      <p class="elders">Late Shri Premnarayan Beohar<br>&amp; Late Smt. Shanti Beohar</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-      <p class="line">The auspicious occasion of the wedding of</p>
+      <p class="hosts">Smt. Rachita Beohar &amp; Shri Arvind Beohar</p>
+      <p class="line">joyfully invite you to the wedding of their daughter</p>
       <p class="script pair">Anvita with Ekshu</p>
-      <p class="line">has arrived. On this sacred and joyous occasion, your loving presence is most warmly requested.</p>
-      <p class="line">It is our heartfelt wish that, with your love and blessings, the life of the newlyweds be filled with happiness and light.</p>
+      <p class="of">son of Smt. Urmila Chauhan &amp; Shri Harishchandra Singh</p>
+      <p class="line">Your loving presence and blessings will make the occasion complete.</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-      <p class="small">With warm regards</p>
-      <p class="family">Rachita &amp; Arvind<br>Arpita &amp; Samit</p>
+      <p class="small">Sharing in the joy</p>
+      <p class="family">Samit Shrivastava<br>Arpita Beohar Shrivastava</p>
       </div>
       <div class="lang-block hi" lang="hi">
       <p class="small">स्नेही स्वजन,</p>
+      <p class="elders">स्व. श्री प्रेमनारायण ब्योहार एवं स्व. शान्ति ब्योहार<br>के शुभाशीर्वाद से</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-      <p class="script pair">अन्विता संग एक्षु</p>
-      <p class="line">के शुभ विवाह का अवसर आया है। पावन परिणय की इस मांगलिक बेला पर आपकी स्नेहिल उपस्थिति प्रार्थनीय है।</p>
-      <p class="line">हमारी हार्दिक अभिलाषा है कि आपके स्नेह एवं शुभाशीष से नव दम्पति का जीवन मंगलमय और आलोकित हो।</p>
+      <p class="hosts">श्रीमती रचिता ब्योहार एवं श्री अरविन्द ब्योहार</p>
+      <p class="line">की सुपुत्री</p>
+      <p class="script pair">अन्विता संग इक्षु</p>
+      <p class="of">सुपुत्र श्रीमती उर्मिला चौहान एवं श्री हरिशचन्द्र सिंह</p>
+      <p class="line">के शुभ विवाह का अवसर आया है। पावन परिणय की इस मांगलिक बेला पर आपकी स्नेहिल उपस्थिति प्रार्थनीय है। हमारी हार्दिक अभिलाषा है कि आपके स्नेह एवं शुभाशीष से नव दम्पति का जीवन मंगलमय और आलोकित हो।</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-      <p class="small">विनीत</p>
-      <p class="family">रचिता – अरविंद<br>अर्पिता – समित</p>
+      <p class="small">दर्शनाभिलाषी</p>
+      <p class="family">समित श्रीवास्तव<br>अर्पिता ब्योहार श्रीवास्तव</p>
       </div>
     </article>
   </section>
@@ -452,7 +464,7 @@
     <article class="pcard card-date" style="--c:var(--mint); --suit:var(--ink)" data-reveal>
       <span class="idx tl" aria-hidden="true">18<i>♣</i></span><span class="idx br" aria-hidden="true">18<i>♣</i></span>
       <h2 class="script" id="savedate-title"><span class="en">Save the date</span><span class="hi" lang="hi">तिथि याद रखें</span></h2>
-      <p class="names"><span class="en">Ekshu &amp; Anvita</span><span class="hi" lang="hi">एक्षु &amp; अन्विता</span></p>
+      <p class="names"><span class="en">Ekshu &amp; Anvita</span><span class="hi" lang="hi">इक्षु &amp; अन्विता</span></p>
       <dl>
         <div><dt><span class="en">Dates</span><span class="hi" lang="hi">तिथियाँ</span></dt><dd><span class="en">18–26 February 2027</span><span class="hi" lang="hi">18–26 फ़रवरी 2027</span></dd></div>
         <div><dt><span class="en">Cities</span><span class="hi" lang="hi">शहर</span></dt><dd><span class="en">Jaipur &amp; Jabalpur</span><span class="hi" lang="hi">जयपुर एवं जबलपुर</span></dd></div>
@@ -498,7 +510,7 @@
         <div class="arch"><img style="--pos:left top" src="../assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
         <h3 class="script name"><span class="en">Haldi</span><span class="hi" lang="hi">हल्दी</span></h3>
-        <p class="blurb"><span class="en">Come dressed in yellow and bring your blessings, as turmeric and marigolds brighten the morning.</span><span class="hi" lang="hi">पीले परिधान में पधारें और अपना आशीर्वाद दें, जब हल्दी और गेंदे के फूल सुबह को रंगीन करेंगे।</span></p>
+        <p class="blurb"><span class="en">Come dressed in haldi orange and bring your blessings, as turmeric and marigolds brighten the morning.</span><span class="hi" lang="hi">नारंगी (हल्दी) परिधान में पधारें और अपना आशीर्वाद दें, जब हल्दी और गेंदे के फूल सुबह को रंगीन करेंगे।</span></p>
         <div class="details en"><p class="date">Friday, 19 February</p><p><span class="ph">[Time]</span> onwards, morning</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>प्रातः <span class="ph">[समय]</span> से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
       </article>
       <article class="pcard act" style="--c:var(--bubblegum); --suit:var(--ink)" aria-label="Sangeet" data-reveal>
@@ -510,13 +522,13 @@
         <p class="blurb"><span class="en">An evening of music and dance, when both families take to the floor together.</span><span class="hi" lang="hi">संगीत और नृत्य की एक शाम, जब दोनों परिवार साथ थिरकेंगे।</span></p>
         <div class="details en"><p class="date">Friday, 19 February</p><p><span class="ph">[Time]</span> onwards, evening</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>सायं <span class="ph">[समय]</span> से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
       </article>
-      <article class="pcard act" style="--c:var(--tomato); --suit:var(--tomato)" aria-label="Phere" data-reveal>
+      <article class="pcard act" style="--c:var(--tomato); --suit:var(--tomato)" aria-label="Panigrahan" data-reveal>
         <span class="idx tl" aria-hidden="true">20<i>♥</i></span><span class="idx br" aria-hidden="true">20<i>♥</i></span>
         <p class="day"><span class="en">Saturday morning</span><span class="hi" lang="hi">शनिवार प्रातः</span></p>
         <div class="arch"><img class="fill" style="--pos:right 40%" src="../assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name"><span class="en">Phere</span><span class="hi" lang="hi">पाणिग्रहण संस्कार</span></h3>
-        <p class="blurb"><span class="en">Witness the seven vows around the sacred fire as Anvita and Ekshu begin their life together.</span><span class="hi" lang="hi">पवित्र अग्नि के समक्ष सात फेरों के साक्षी बनें, जब अन्विता और एक्षु अपने नए जीवन की शुरुआत करेंगे।</span></p>
+        <h3 class="script name"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3>
+        <p class="blurb"><span class="en">Witness the seven vows around the sacred fire as Anvita and Ekshu begin their life together.</span><span class="hi" lang="hi">पवित्र अग्नि के समक्ष सात फेरों के साक्षी बनें, जब अन्विता और इक्षु अपने नए जीवन की शुरुआत करेंगे।</span></p>
         <div class="details en"><p class="date">Saturday, 20 February</p><p><span class="ph">[Muhurat time]</span>, morning</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>शुभ मुहूर्त: प्रातः <span class="ph">[समय]</span></p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
       </article>
       <article class="pcard act" style="--c:var(--hot-pink); --suit:var(--tomato)" aria-label="Reception" data-reveal>
@@ -551,7 +563,7 @@
       <div class="arch" aria-hidden="true"><span><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span></div>
       <div class="info">
         <h3 class="display"><span class="en">Gopal Bagh Resort</span><span class="hi" lang="hi">गोपाल बाग रिसॉर्ट</span></h3>
-        <p><span class="en">Mandap and Matrika Pujan, Haldi, Sangeet, Phere and Reception.</span><span class="hi" lang="hi">मंडपाच्छादन, मातृका पूजन, हल्दी, संगीत, पाणिग्रहण संस्कार, आशीर्वाद समारोह एवं प्रीतिभोज।</span></p>
+        <p><span class="en">Mandap and Matrika Pujan, Haldi, Sangeet, Panigrahan and Reception.</span><span class="hi" lang="hi">मंडपाच्छादन, मातृका पूजन, हल्दी, संगीत, पाणिग्रहण, आशीर्वाद समारोह एवं प्रीतिभोज।</span></p>
         <p class="note"><span class="en">The Mehendi venue on 18 February will be confirmed soon.</span><span class="hi" lang="hi">18 फ़रवरी के मेहंदी कार्यक्रम का स्थल शीघ्र सूचित किया जाएगा।</span></p>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gopal+Bagh+Resort+Jaipur" target="_blank" rel="noopener">
           <span class="en">Open in Maps</span><span class="hi" lang="hi">मानचित्र में खोलें</span>
@@ -572,7 +584,7 @@
 
 <footer>
   <p class="love"><span class="en">With love</span><span class="hi" lang="hi">सप्रेम</span></p>
-  <p><span class="en">Ekshu &amp; Anvita · Jaipur 18–20 February · Jabalpur 26 February 2027</span><span class="hi" lang="hi">एक्षु &amp; अन्विता · जयपुर 18–20 फ़रवरी · जबलपुर 26 फ़रवरी 2027</span></p>
+  <p><span class="en">Ekshu &amp; Anvita · Jaipur 18–20 February · Jabalpur 26 February 2027</span><span class="hi" lang="hi">इक्षु &amp; अन्विता · जयपुर 18–20 फ़रवरी · जबलपुर 26 फ़रवरी 2027</span></p>
   <p class="credit"><span class="en">Ganesh and elephant artwork: Freepik</span><span class="hi" lang="hi">गणेश और हाथी के चित्र: Freepik</span></p>
 </footer>
 
