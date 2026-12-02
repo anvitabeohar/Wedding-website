@@ -120,6 +120,47 @@
   .js .marquee { opacity: 0; transform: translateY(24px) scale(.96); transition: opacity .8s var(--ease-out) .9s, transform .8s var(--ease-out) .9s; }
   .js .is-open .marquee { opacity: 1; transform: none; }
 
+  /* ================= 1b. The invitation card ================= */
+  /* PLACEHOLDER marker: everything in .ph is temporary and is to be replaced with real content */
+  .ph { background: rgba(246,226,74,.55); outline: 2px dashed var(--tomato); outline-offset: 1px; border-radius: 4px; padding: 0 4px; }
+  .invite { padding: 40px var(--gutter) 44px; background: var(--blush); }
+  .card-invite {
+    position: relative; max-width: 520px; margin: 0 auto; text-align: center;
+    background: var(--cream); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 260px 260px 24px 24px;
+    padding: 34px 26px 32px;
+    box-shadow: inset 0 0 0 8px var(--cream), inset 0 0 0 10px var(--tomato), inset 0 0 0 14px var(--cream), inset 0 0 0 15px var(--tomato), 8px 8px 0 var(--ink);
+  }
+  .card-invite .kalash { width: 86px; height: 104px; margin: 8px auto 4px; display: block; }
+  .card-invite .om { margin: 0; font: 400 22px/1.3 "Rozha One", serif; color: var(--tomato); }
+  .card-invite .om-en { margin: 2px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+  .card-invite .rule { width: 120px; height: 12px; margin: 18px auto; background: radial-gradient(circle, var(--hot-pink) 0 3px, transparent 3.5px) 0 50% / 20px 12px repeat-x; }
+  .card-invite .small { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cobalt); }
+  .card-invite .elders { margin: 6px 0 0; font-weight: 600; line-height: 1.5; }
+  .card-invite .hosts { margin: 0; font: 400 22px/1.35 "Rozha One", serif; }
+  .card-invite .line { margin: 8px auto 0; max-width: 30ch; line-height: 1.5; }
+  .card-invite .name { margin: 14px 0 0; font: 400 clamp(52px, 15vw, 72px)/1 "Rozha One", serif; color: var(--tomato); text-shadow: var(--x-ink); }
+  .card-invite .with { margin: 6px 0; font: 400 26px/1 "Rozha One", serif; color: var(--hot-pink); }
+  .card-invite .of { margin: 8px 0 0; line-height: 1.5; }
+  .card-invite .when { margin: 0; font-weight: 700; line-height: 1.5; }
+  .card-invite .more { margin: 10px 0 0; line-height: 1.5; }
+  .card-invite .btn { margin-top: 18px; }
+
+  /* ================= 5b. RSVP ================= */
+  .rsvp { padding: 10px var(--gutter) 40px; text-align: center; }
+  .rsvp h2 { margin: 12px 0 0; font-size: clamp(36px, 10vw, 60px); line-height: 1; color: var(--tomato); text-shadow: var(--x-cream); }
+  .rsvp .card-rsvp {
+    max-width: 520px; margin: 18px auto 0; background: var(--cream); border: 3px solid var(--ink); border-radius: 22px;
+    box-shadow: 6px 6px 0 var(--ink); padding: 22px 20px 24px;
+  }
+  .rsvp .by { margin: 0; font-weight: 700; }
+  .rsvp .people { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+  .rsvp .people li { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; padding: 10px 0; border-top: 2px dashed var(--ink); }
+  .rsvp .people b { display: block; }
+  .rsvp .people small { font-weight: 600; opacity: .75; }
+  .rsvp .compliments { margin: 22px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cobalt); }
+  .rsvp .family { margin: 6px 0 0; font: 400 24px/1.3 "Rozha One", serif; }
+
   /* ================= 2. The arrival: each procession on its own stage ================= */
   .arrival { background: var(--stage); color: var(--cream); padding: 36px 0 40px; }
   .arrival header { text-align: center; padding: 0 var(--gutter); }
@@ -314,7 +355,7 @@
   }
   .dock.is-shown { transform: translate(-50%, 0); }
   .dock a {
-    min-width: 68px; min-height: 50px; padding: 4px 10px; border-radius: 999px; color: var(--cream); text-decoration: none;
+    min-width: 62px; min-height: 50px; padding: 4px 10px; border-radius: 999px; color: var(--cream); text-decoration: none;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
     transition: background-color .3s, color .3s, transform .12s;
@@ -337,18 +378,57 @@
   <div class="curtain l" aria-hidden="true"></div>
   <div class="curtain r" aria-hidden="true"></div>
   <div class="marquee">
-    <div class="now">Now showing in Jaipur &amp; Jabalpur</div>
+    <div class="now">॥ शुभ विवाह ॥</div>
     <h1 class="display">Ekshu <span class="amp">&amp;</span> Anvita</h1>
     <p class="sub">A wedding in six acts</p>
     <div class="when"><span class="chip">18–26 Feb 2027</span><span class="chip b">Jaipur · Jabalpur</span></div>
   </div>
-  <a class="cue" href="#arrival">Take your seats
+  <a class="cue" href="#invite">Open the invitation
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
   </a>
 </header>
 <div class="checker"></div>
 
 <main>
+  <!-- 1b. The invitation card. Content in .ph is placeholder until the family's details arrive. -->
+  <section class="invite" id="invite" aria-label="Invitation">
+    <div class="card-invite" data-reveal>
+      <p class="om">॥ श्री गणेशाय नमः ॥</p>
+      <p class="om-en">Shri Ganeshaya Namah</p>
+      <svg class="kalash" viewBox="0 0 86 104" aria-hidden="true">
+          <g stroke="#1E1414" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M43 22 C28 6 14 10 8 16 C20 16 32 20 43 30 Z" fill="#2BB59A"/>
+            <path d="M43 22 C58 6 72 10 78 16 C66 16 54 20 43 30 Z" fill="#2BB59A"/>
+            <path d="M43 26 C34 10 36 2 43 0 C50 2 52 10 43 26 Z" fill="#2BB59A"/>
+            <ellipse cx="43" cy="26" rx="13" ry="12" fill="#C88A3B"/>
+            <path d="M33 22 q10 -8 20 0" fill="none" stroke-width="2"/>
+            <rect x="26" y="36" width="34" height="8" rx="3" fill="#F2CD72"/>
+            <path d="M31 44 h24 v6 C70 56 76 70 72 82 C68 96 56 102 43 102 C30 102 18 96 14 82 C10 70 16 56 31 50 Z" fill="#E8341C"/>
+            <path d="M16 70 h54" fill="none" stroke="#F2CD72" stroke-width="6"/>
+            <path d="M16 70 h54" fill="none" stroke-width="1.5"/>
+            <circle cx="43" cy="84" r="6" fill="#F6E24A"/>
+            <circle cx="30" cy="84" r="3" fill="#F6E24A"/><circle cx="56" cy="84" r="3" fill="#F6E24A"/>
+          </g>
+        </svg>
+      <p class="small">With the blessings of</p>
+      <p class="elders"><span class="ph">[Grandparents' names]</span></p>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="hosts">Shri <span class="ph">[Bride's father]</span> &amp; Smt. <span class="ph">[Bride's mother]</span></p>
+      <p class="line">request the pleasure of your company at the wedding of their daughter</p>
+      <p class="name">Anvita</p>
+      <p class="with">with</p>
+      <p class="name" style="margin-top:0">Ekshu</p>
+      <p class="of">son of Shri <span class="ph">[Groom's father]</span> &amp; Smt. <span class="ph">[Groom's mother]</span></p>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="when">on Saturday, 20 February 2027<br>at Gopal Bagh Resort, Jaipur</p>
+      <p class="more">with celebrations from 18 to 20 February in Jaipur, and a reception on 26 February in Jabalpur.</p>
+      <a class="btn" href="#programme">See all six celebrations
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+    </div>
+  </section>
+  <div class="checker"></div>
+
   <!-- 2. The arrival -->
   <section class="arrival" id="arrival" aria-labelledby="arrival-title">
     <header>
@@ -468,6 +548,23 @@
       </div>
     </div>
   </section>
+
+  <!-- 5b. RSVP. Content in .ph is placeholder. -->
+  <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+    <span class="eyebrow">Kindly reply</span>
+    <h2 class="display" id="rsvp-title">RSVP</h2>
+    <div class="card-rsvp" data-reveal>
+      <p class="by">Please let us know by <span class="ph">[RSVP date]</span></p>
+      <ul class="people">
+        <li><span><b class="ph">[Name]</b><small>Bride's family</small></span>
+          <a class="btn light" href="tel:" aria-label="Call (number to come)">Call</a></li>
+        <li><span><b class="ph">[Name]</b><small>Groom's family</small></span>
+          <a class="btn light" href="tel:" aria-label="Call (number to come)">Call</a></li>
+      </ul>
+      <p class="compliments">With best compliments from</p>
+      <p class="family"><span class="ph">[Family names]</span></p>
+    </div>
+  </section>
 </main>
 
 <!-- 6. Stickers & curtain call -->
@@ -497,9 +594,10 @@
 </footer>
 
 <nav class="dock" aria-label="Sections">
-  <a href="#ticket" data-sec="ticket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Ticket</a>
+  <a href="#invite" data-sec="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Invite</a>
   <a href="#programme" data-sec="programme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Acts</a>
   <a href="#venue" data-sec="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Venue</a>
+  <a href="#rsvp" data-sec="rsvp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/></svg>RSVP</a>
   <a href="assets/v2/ekshu-anvita.ics" download="ekshu-anvita-wedding.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Save</a>
 </nav>
 
@@ -562,7 +660,7 @@
   const secIO = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.dataset.sec === e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['ticket', 'programme', 'venue'].forEach((id) => secIO.observe(document.getElementById(id)));
+  ['invite', 'programme', 'venue', 'rsvp'].forEach((id) => secIO.observe(document.getElementById(id)));
 })();
 </script>
 </body>
