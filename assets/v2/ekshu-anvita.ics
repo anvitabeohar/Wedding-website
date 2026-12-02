@@ -19,7 +19,7 @@ UID:haldi-2027@ekshu-anvita
 DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
-SUMMARY:Haldi · Ekshu & Anvita
+SUMMARY:Haldi\, Mandap & Matrika Pujan · Ekshu & Anvita
 LOCATION:Gopal Bagh Resort\, Jaipur
 DESCRIPTION:Act II. Morning.
 TRANSP:TRANSPARENT
@@ -60,8 +60,8 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270226T133000Z
 DTEND:20270226T173000Z
 SUMMARY:Reception in Jabalpur · Ekshu & Anvita
-LOCATION:Jabalpur
-DESCRIPTION:Aashirwad Samaroh evam Preetibhoj\, from 7 pm. Venue to be confirmed.
+LOCATION:Orika Club\, Jabalpur
+DESCRIPTION:Aashirwad Samaroh evam Preetibhoj\, from 7 pm.
 TRANSP:OPAQUE
 END:VEVENT
 END:VCALENDAR
