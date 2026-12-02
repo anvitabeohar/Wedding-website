@@ -204,13 +204,15 @@
   .card-bless .line { margin-top: 6px; max-width: 30ch; line-height: 1.5; }
   .card-bless .pair { font-size: clamp(36px, 11vw, 46px); margin-top: 8px; }
   .card-bless .of { margin-top: 4px; line-height: 1.5; }
+  .card-bless .of .hosts { display: block; }
+  .card-bless .of-lead { display: block; font-size: 14px; }
   .card-bless .family { margin-top: 4px; font: 400 22px/1.3 "Rozha One", serif; }
   .card-bless .pair + .line, .card-bless .line + .line { margin-top: 8px; }
-  .card-bless .flourish { margin: 8px auto; }
+  .card-bless .flourish { margin: 5px auto; }
   .card-bless .line { font-size: 14.5px; line-height: 1.45; }
 
   /* ================= 2. The arrival ================= */
-  .arrival { background: var(--stage); color: var(--cream); padding: 36px 0 40px; border-block: 4px solid var(--ink); }
+  .arrival { background: var(--stage); color: var(--cream); padding: 22px 0 40px; border-block: 4px solid var(--ink); }
   .bands { display: grid; gap: 8px; margin-top: 18px; --fig: min(76vw, 300px); }
   .band { position: relative; overflow: hidden; padding: 10px var(--gutter) 0; display: flex; justify-content: center; }
   /* same scale: a front musician spans ~60% of each image, so both get the same height */
@@ -424,7 +426,7 @@
       <p class="hosts">Smt. Rachita Beohar &amp; Shri Arvind Beohar</p>
       <p class="line">joyfully invite you to the wedding of their daughter</p>
       <p class="script pair">Anvita with Ekshu</p>
-      <p class="of">son of Smt. Urmila Chauhan &amp; Shri Harishchandra Singh</p>
+      <p class="of"><span class="of-lead">son of</span><span class="hosts">Smt. Urmila Chauhan &amp; Shri Harishchandra Singh</span></p>
       <p class="line">Your loving presence and blessings will make the occasion complete.</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
       <p class="small">Sharing in the joy</p>
@@ -437,7 +439,7 @@
       <p class="hosts">श्रीमती रचिता ब्योहार एवं श्री अरविन्द ब्योहार</p>
       <p class="line">की सुपुत्री</p>
       <p class="script pair">अन्विता संग इक्षु</p>
-      <p class="of">सुपुत्र श्रीमती उर्मिला चौहान एवं श्री हरिशचन्द्र सिंह</p>
+      <p class="of hosts">सुपुत्र श्रीमती उर्मिला चौहान एवं श्री हरिशचन्द्र सिंह</p>
       <p class="line">के शुभ विवाह का अवसर आया है। पावन परिणय की इस मांगलिक बेला पर आपकी स्नेहिल उपस्थिति प्रार्थनीय है। हमारी हार्दिक अभिलाषा है कि आपके स्नेह एवं शुभाशीष से नव दम्पति का जीवन मंगलमय और आलोकित हो।</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
       <p class="small">दर्शनाभिलाषी</p>
@@ -448,12 +450,7 @@
   <div class="suits" aria-hidden="true"><span>♥</span><span>♦</span><span>♣</span><span>♠</span></div>
 
   <!-- The arrival: the doli and the baraat -->
-  <section class="arrival" id="arrival" aria-labelledby="arrival-title">
-    <header class="section-head">
-      <span class="eyebrow"><span class="en">Here they come</span><span class="hi" lang="hi">बारात आई</span></span>
-      <h2 class="display" id="arrival-title"><span class="en">The arrival</span><span class="hi" lang="hi">आगमन</span></h2>
-      <p><span class="en">The doli from one side, the baraat from the other.</span><span class="hi" lang="hi">एक ओर से डोली, दूसरी ओर से बारात।</span></p>
-    </header>
+  <section class="arrival" id="arrival" aria-label="The doli and the baraat">
     <div class="bands">
       <div class="band doli"><div class="walker"><img src="assets/art/doli.webp" alt="The bride's doli, carried by musicians and flower-bearers" width="1600" height="1521"></div><div class="floor" aria-hidden="true"></div></div>
       <div class="band baraat"><div class="walker"><img src="assets/art/baraat.webp" alt="The groom's baraat: musicians with horn and drums, and the groom on horseback" width="1600" height="1313"></div><div class="floor" aria-hidden="true"></div></div>
@@ -462,9 +459,8 @@
   <div class="suits" aria-hidden="true"><span>♥</span><span>♦</span><span>♣</span><span>♠</span></div>
 
   <!-- Save the date -->
-  <section class="savedate" id="savedate" aria-labelledby="savedate-title">
+  <section class="savedate" id="savedate" aria-label="Save the date">
     <article class="pcard card-date" style="--c:var(--mint); --suit:var(--tomato)" data-reveal>
-      <h2 class="script" id="savedate-title"><span class="en">Save the date</span><span class="hi" lang="hi">तिथि याद रखें</span></h2>
       <p class="names"><span class="en">Ekshu &amp; Anvita</span><span class="hi" lang="hi">इक्षु &amp; अन्विता</span></p>
       <dl>
         <div><dt><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></dt><dd><span class="en">18–20 February 2027</span><span class="hi" lang="hi">18–20 फ़रवरी 2027</span></dd></div>
