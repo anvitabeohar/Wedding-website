@@ -175,12 +175,10 @@
   .deal.is-revealed h1 .amp { animation: beat 1.2s ease-in-out 1.2s infinite; }
   @keyframes beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1.05); } 45% { transform: scale(1.2); } }
   .deal .when { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; position: relative; z-index: 1; }
-  .deal .tools { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; font-size: 13px; font-weight: 600; opacity: .9; }
   .btn.small { min-height: 40px; padding: 8px 14px; font-size: 13px; }
   .js .deal .after { opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .6s var(--ease-out), transform .6s cubic-bezier(.3,1.6,.5,1); }
   .js .deal.is-revealed .after { opacity: 1; transform: none; }
   .js .deal.is-revealed .after:nth-of-type(2) { transition-delay: .12s; }
-  .js .deal.is-revealed .tools { transition-delay: .3s; }
   .cue {
     position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 1;
     color: var(--cream); font-weight: 700; font-size: 14px; text-decoration: none;
@@ -320,7 +318,13 @@
   .act.is-flipped .flip { transform: rotateY(180deg); }
   .act .face { position: absolute; inset: 0; min-height: 0; margin: 0; max-width: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .act .face.back { transform: rotateY(180deg); }
-  .act .front .arch { width: min(82%, 320px); height: min(52%, 420px); }
+  /* the illustration sits straight on the card, as large as it fits, no window around it */
+  .act .front .arch { width: min(92%, 360px); height: min(60%, 470px); background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+  .act .front .arch img { inset: 0; width: 100%; height: 100%; object-position: center; filter: drop-shadow(4px 5px 0 rgba(30,20,20,.18)); }
+  /* Jabalpur has no illustration: a round sunburst medallion with the elephant */
+  .act .front .arch:has(.burst) { width: min(70%, 280px); height: auto; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid var(--ink); box-shadow: inset 0 0 0 5px var(--c); }
+  .act .front .arch:has(.burst) .elephant { inset: auto auto 10% 50%; width: 66%; height: auto; filter: none; }
+  .act .front .arch:has(.burst) .city { top: 20%; }
   .act .hint { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--tomato); opacity: .85; }
   .act .front .hint { animation: nudgeHint 2.4s ease-in-out infinite; }
   @keyframes nudgeHint { 0%, 70%, 100% { transform: none; } 80% { transform: rotate(-3deg); } 90% { transform: rotate(3deg); } }
@@ -397,7 +401,7 @@
     .flourish { margin: 8px auto; }
     .act .name { font-size: 44px; }
     .act .name.name-back { font-size: 38px; }
-    .act .front .arch { height: 50%; }
+    .act .front .arch { height: 56%; }
     .act .blurb, .card-bless .line { font-size: 14px; line-height: 1.4; }
     .act .details { margin-top: 8px; }
     .card-cover .ganesh { height: 52px; margin-top: 4px; }
@@ -487,8 +491,6 @@
   </div>
   <h1 class="after"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">इक्षु <span class="amp">&amp;</span> अन्विता</span></h1>
   <div class="when after"><span class="chip"><span class="en">Jaipur · 18–20 Feb 2027</span><span class="hi" lang="hi">जयपुर · 18–20 फ़रवरी 2027</span></span><span class="chip b"><span class="en">Jabalpur · 26 Feb 2027</span><span class="hi" lang="hi">जबलपुर · 26 फ़रवरी 2027</span></span></div>
-  <div class="tools after"><span><span class="en">Tap a card ♥</span><span class="hi" lang="hi">कार्ड छुएँ ♥</span></span>
-    <button class="btn small" type="button" id="redeal"><span class="en">↻ Deal again</span><span class="hi" lang="hi">↻ फिर से बाँटें</span></button></div>
   <a class="cue" href="#invite"><span class="en">Open the invitation</span><span class="hi" lang="hi">निमंत्रण खोलें</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
   </a>
@@ -792,7 +794,6 @@
     at(3500, () => { deal.classList.add('is-revealed'); burst(...centre(deal.querySelector('.hand')), 46); });
   };
   play();
-  document.getElementById('redeal').addEventListener('click', play);
   courts.forEach((c) => {
     const tap = () => {
       if (!deal.classList.contains('is-dealt')) return;
