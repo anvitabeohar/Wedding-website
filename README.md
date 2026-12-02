@@ -1,8 +1,8 @@
 # Wedding-website
 Ekshu and Anvita
 
-## Version 2: "A wedding in six acts" (branch `claude/design-v2`)
-The wedding as a theatre production, after the playbill-kit reference:
+## Version 2: "A wedding invitation in playing cards" (branch `claude/design-v2`)
+The invitation as a hand of playing cards on a red card table, after a royal-court card stationery reference.
 
 1. **Opening**: curtains part on a lit marquee sign with the names.
 2. **The arrival**: the doli and baraat walk on from opposite wings, each on its own stage, at the same scale.
