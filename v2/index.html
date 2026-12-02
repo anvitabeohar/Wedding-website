@@ -233,11 +233,11 @@
   .pcard .small { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--cobalt); line-height: 1.6; }
   .pcard .day { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--suit); }
   .pcard .arch {
-    position: relative; width: min(80%, 280px); height: clamp(140px, 28svh, 250px); margin-top: 10px; flex: none;
-    border-radius: 12px; overflow: hidden;
+    position: relative; width: min(78%, 270px); height: clamp(150px, 30svh, 260px); margin-top: 0; flex: none;
+    border-radius: 999px 999px 12px 12px; overflow: hidden;
     background: var(--stage); border: 3px solid var(--ink); box-shadow: inset 0 0 0 5px var(--c);
   }
-  .pcard .arch img { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: contain; object-position: center; }
+  .pcard .arch img { position: absolute; inset: 16% 8% 6px; width: 84%; height: calc(84% - 6px); object-fit: contain; object-position: center bottom; }
   .pcard .arch .burst {
     position: absolute; inset: 0;
     background:
@@ -314,14 +314,16 @@
   .programme { padding: 0 0 10px; }
   .acts { display: grid; gap: 26px; padding: 22px var(--gutter) 10px; }
   .act .name { font-size: clamp(50px, 15vw, 62px); margin-top: 2px; line-height: 1; }
-  .act .blurb { max-width: 30ch; font-size: 15px; line-height: 1.5; }
-  .act .details { margin-top: 12px; display: grid; gap: 3px; line-height: 1.45; }
-  .act .details .date { font-weight: 700; font-size: 17px; }
+  .act .blurb { max-width: 30ch; margin-top: 10px; font-size: 14px; line-height: 1.45; color: #5A4A44; font-style: italic; }
+  .act .blurb .hi { font-style: normal; }
+  .act .details { margin-top: 10px; display: grid; gap: 2px; line-height: 1.4; font-size: 16px; }
+  .act .details .date { font-weight: 700; font-size: 18px; color: var(--ink); }
+  .act .details p:last-child { color: var(--tomato); font-weight: 600; }
   .act .also { margin-top: 10px; padding-top: 8px; border-top: 2px dotted var(--c); font-size: 14px; line-height: 1.4; max-width: 26ch; text-wrap: balance; }
   .act .also b { color: var(--tomato); }
   .act .dress { margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; padding: 5px 12px; border-radius: 999px; background: var(--tangerine); color: var(--ink); border: 2px solid var(--ink); }
   .act .dress b { font-weight: 700; }
-  .act:has(.also) .arch { height: clamp(120px, 21svh, 190px); }
+  .act:has(.also) .arch { height: clamp(120px, 21svh, 190px); width: min(56%, 200px); }
   .act:has(.also) .flourish { margin: 8px auto; }
   html[lang="hi"] .act .name { font-size: clamp(44px, 13vw, 54px); }
 
@@ -399,7 +401,7 @@
     .card-bless .line, .card-bless .of, .card-bless .elders { font-size: 13px; line-height: 1.35; }
     .card-bless .small { line-height: 1.4; }
     .card-bless .family { font-size: 18px; }
-    .act:has(.also) .arch { height: 96px; }
+    .act:has(.also) .arch { height: 96px; width: 104px; }
     .act:has(.also) .flourish { margin: 4px auto; width: 100px; height: 18px; }
     .act:has(.also) .name { font-size: 40px; }
     .act:has(.also) .blurb, .act .also { font-size: 13px; line-height: 1.35; }
@@ -564,54 +566,48 @@
     </header>
     <div class="acts" id="acts">
       <article class="pcard act" style="--c:var(--mint); --suit:var(--tomato)" aria-label="Mehendi" data-reveal>
-        <p class="day"><span class="en">Thursday</span><span class="hi" lang="hi">गुरुवार</span></p>
         <div class="arch"><img src="../assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a green patterned sari" width="1314" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
         <h3 class="script name"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3>
-        <p class="blurb"><span class="en">Join us for an afternoon of henna, music and laughter as Anvita’s hands are painted for the days ahead.</span><span class="hi" lang="hi">मेहंदी, संगीत और हँसी-ठिठोली से भरी एक दोपहर, जब अन्विता के हाथों पर मेहंदी रचेगी।</span></p>
         <div class="details en"><p class="date">Thursday, 18 February</p><p><span class="ph">[Time]</span> onwards</p><p><span class="ph">[Mehendi venue]</span></p></div><div class="details hi" lang="hi"><p class="date">गुरुवार, 18 फ़रवरी</p><p><span class="ph">[समय]</span> से</p><p><span class="ph">[मेहंदी स्थल]</span></p></div>
+        <p class="blurb"><span class="en">Join us for an afternoon of henna, music and laughter as Anvita’s hands are painted for the days ahead.</span><span class="hi" lang="hi">मेहंदी, संगीत और हँसी-ठिठोली से भरी एक दोपहर, जब अन्विता के हाथों पर मेहंदी रचेगी।</span></p>
       </article>
       <article class="pcard act" style="--c:var(--turmeric); --suit:var(--tomato)" aria-label="Haldi" data-reveal>
-        <p class="day"><span class="en">Friday morning</span><span class="hi" lang="hi">शुक्रवार प्रातः</span></p>
         <div class="arch"><img src="../assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
         <h3 class="script name"><span class="en">Haldi</span><span class="hi" lang="hi">हल्दी</span></h3>
+        <div class="details en"><p class="date">Friday, 19 February</p><p><span class="ph">[Time]</span> onwards, morning</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>प्रातः <span class="ph">[समय]</span> से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
         <p class="blurb"><span class="en">Bring your blessings as turmeric and marigolds brighten the morning.</span><span class="hi" lang="hi">हल्दी और गेंदे के फूलों से सजी सुबह में अपना आशीर्वाद देने पधारें।</span></p>
         <p class="dress"><span class="en">Dress code: <b>Orange</b></span><span class="hi" lang="hi">परिधान: <b>नारंगी</b></span></p>
-        <div class="details en"><p class="date">Friday, 19 February</p><p><span class="ph">[Time]</span> onwards, morning</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>प्रातः <span class="ph">[समय]</span> से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
         <p class="also"><span class="en">At the same time: <b>Mandap &amp; Matrika Pujan</b></span><span class="hi" lang="hi">साथ ही: <b>मंडपाच्छादन एवं मातृका पूजन</b></span></p>
       </article>
       <article class="pcard act" style="--c:var(--bubblegum); --suit:var(--tomato)" aria-label="Sangeet" data-reveal>
-        <p class="day"><span class="en">Friday evening</span><span class="hi" lang="hi">शुक्रवार सायं</span></p>
         <div class="arch"><img src="../assets/art/sangeet.webp" alt="A couple dancing in traditional dress" width="1247" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
         <h3 class="script name"><span class="en">Sangeet</span><span class="hi" lang="hi">संगीत</span></h3>
-        <p class="blurb"><span class="en">An evening of music and dance, when both families take to the floor together.</span><span class="hi" lang="hi">संगीत और नृत्य की एक शाम, जब दोनों परिवार साथ थिरकेंगे।</span></p>
         <div class="details en"><p class="date">Friday, 19 February</p><p><span class="ph">[Time]</span> onwards, evening</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>सायं <span class="ph">[समय]</span> से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
+        <p class="blurb"><span class="en">An evening of music and dance, when both families take to the floor together.</span><span class="hi" lang="hi">संगीत और नृत्य की एक शाम, जब दोनों परिवार साथ थिरकेंगे।</span></p>
       </article>
       <article class="pcard act" style="--c:var(--tomato); --suit:var(--tomato)" aria-label="Panigrahan" data-reveal>
-        <p class="day"><span class="en">Saturday morning</span><span class="hi" lang="hi">शनिवार प्रातः</span></p>
         <div class="arch"><img src="../assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
         <h3 class="script name"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3>
-        <p class="blurb"><span class="en">Witness the seven vows around the sacred fire as Anvita and Ekshu begin their life together.</span><span class="hi" lang="hi">पवित्र अग्नि के समक्ष सात फेरों के साक्षी बनें, जब अन्विता और इक्षु अपने नए जीवन की शुरुआत करेंगे।</span></p>
         <div class="details en"><p class="date">Saturday, 20 February</p><p><span class="ph">[Muhurat time]</span>, morning</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>शुभ मुहूर्त: प्रातः <span class="ph">[समय]</span></p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
+        <p class="blurb"><span class="en">Witness the seven vows around the sacred fire as Anvita and Ekshu begin their life together.</span><span class="hi" lang="hi">पवित्र अग्नि के समक्ष सात फेरों के साक्षी बनें, जब अन्विता और इक्षु अपने नए जीवन की शुरुआत करेंगे।</span></p>
       </article>
       <article class="pcard act" style="--c:var(--hot-pink); --suit:var(--tomato)" aria-label="Reception" data-reveal>
-        <p class="day"><span class="en">Saturday evening</span><span class="hi" lang="hi">शनिवार सायं</span></p>
         <div class="arch"><img src="../assets/art/reception.webp" alt="The couple seated together at the reception, the groom raising a sweet, the bride beside him with her hand raised" width="1600" height="1509" loading="lazy"></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
         <h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
-        <p class="blurb"><span class="en">Dinner, music and good company as we celebrate the newlyweds.</span><span class="hi" lang="hi">नवदंपति के स्वागत में भोज, संगीत और अपनों का साथ।</span></p>
         <div class="details en"><p class="date">Saturday, 20 February</p><p><span class="ph">[Time]</span> onwards, evening</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>सायं <span class="ph">[समय]</span> से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
+        <p class="blurb"><span class="en">Dinner, music and good company as we celebrate the newlyweds.</span><span class="hi" lang="hi">नवदंपति के स्वागत में भोज, संगीत और अपनों का साथ।</span></p>
       </article>
       <article class="pcard act" style="--c:var(--tangerine); --suit:var(--tomato)" aria-label="Reception in Jabalpur" data-reveal>
-        <p class="day"><span class="en">Friday, in Jabalpur</span><span class="hi" lang="hi">शुक्रवार, जबलपुर में</span></p>
         <div class="arch"><div class="burst" aria-hidden="true"></div><img class="elephant" src="../assets/art/stock/elephant.webp" alt="A decorated elephant" width="830" height="549" loading="lazy"><span class="city"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></div>
         <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
         <h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
-        <p class="blurb"><span class="en">A homecoming celebration in Jabalpur with family and friends.</span><span class="hi" lang="hi">जबलपुर में परिवार और मित्रों के साथ गृह-आगमन का उत्सव।</span></p>
         <div class="details en"><p class="date">Friday, 26 February</p><p>From 7 pm</p><p>Orika Club, Jabalpur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 26 फ़रवरी</p><p>संध्या 7 बजे से</p><p>ओरिका क्लब, जबलपुर</p></div>
+        <p class="blurb"><span class="en">A homecoming celebration in Jabalpur with family and friends.</span><span class="hi" lang="hi">जबलपुर में परिवार और मित्रों के साथ गृह-आगमन का उत्सव।</span></p>
       </article>
     </div>
   </section>
