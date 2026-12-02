@@ -313,7 +313,19 @@
   /* ================= 4. The celebrations ================= */
   .programme { padding: 0 0 10px; }
   .acts { display: grid; gap: 26px; padding: 22px var(--gutter) 10px; }
+  /* two-sided event cards: illustration and name on the front, details on the back */
+  .act { position: relative; width: 100%; max-width: 420px; margin: 0 auto; height: calc(100svh - 112px); max-height: 760px; perspective: 1600px; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+  .act:focus-visible .face { outline: 3px solid var(--sunshine); outline-offset: 3px; }
+  .act .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--ease-out); transform: none; }
+  .act.is-flipped .flip { transform: rotateY(180deg); }
+  .act .face { position: absolute; inset: 0; min-height: 0; margin: 0; max-width: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .act .face.back { transform: rotateY(180deg); }
+  .act .front .arch { width: min(82%, 320px); height: min(52%, 420px); }
+  .act .hint { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--tomato); opacity: .85; }
+  .act .front .hint { animation: nudgeHint 2.4s ease-in-out infinite; }
+  @keyframes nudgeHint { 0%, 70%, 100% { transform: none; } 80% { transform: rotate(-3deg); } 90% { transform: rotate(3deg); } }
   .act .name { font-size: clamp(50px, 15vw, 62px); margin-top: 2px; line-height: 1; }
+  .act .name.name-back { font-size: clamp(40px, 12vw, 50px); }
   .act .blurb { max-width: 30ch; margin-top: 10px; font-size: 14px; line-height: 1.45; color: #5A4A44; font-style: italic; }
   .act .blurb .hi { font-style: normal; }
   .act .details { margin-top: 10px; display: grid; gap: 2px; line-height: 1.4; font-size: 16px; }
@@ -323,8 +335,6 @@
   .act .also b { color: var(--tomato); }
   .act .dress { margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; padding: 5px 12px; border-radius: 999px; background: var(--tangerine); color: var(--ink); border: 2px solid var(--ink); }
   .act .dress b { font-weight: 700; }
-  .act:has(.also) .arch { height: clamp(120px, 21svh, 190px); width: min(56%, 200px); }
-  .act:has(.also) .flourish { margin: 8px auto; }
   html[lang="hi"] .act .name { font-size: clamp(44px, 13vw, 54px); }
 
   /* ================= 5. The venues ================= */
@@ -386,6 +396,8 @@
     .pcard .arch { height: clamp(120px, 22svh, 160px); margin-top: 8px; }
     .flourish { margin: 8px auto; }
     .act .name { font-size: 44px; }
+    .act .name.name-back { font-size: 38px; }
+    .act .front .arch { height: 50%; }
     .act .blurb, .card-bless .line { font-size: 14px; line-height: 1.4; }
     .act .details { margin-top: 8px; }
     .card-cover .ganesh { height: 52px; margin-top: 4px; }
@@ -401,15 +413,12 @@
     .card-bless .line, .card-bless .of, .card-bless .elders { font-size: 13px; line-height: 1.35; }
     .card-bless .small { line-height: 1.4; }
     .card-bless .family { font-size: 18px; }
-    .act:has(.also) .arch { height: 96px; width: 104px; }
-    .act:has(.also) .flourish { margin: 4px auto; width: 100px; height: 18px; }
-    .act:has(.also) .name { font-size: 40px; }
-    .act:has(.also) .blurb, .act .also { font-size: 13px; line-height: 1.35; }
-    .act:has(.also) .details { margin-top: 6px; line-height: 1.35; }
   }
   @media (min-width: 900px) {
     .invite { grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; }
     .acts { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1220px; margin: 0 auto; }
+    .act { height: 600px; }
+    .act .face { height: auto; }
     .pcard { min-height: 0; height: 100%; }
     .invite .pcard:nth-child(1) { --tilt: -2deg; }
     .invite .pcard:nth-child(2) { --tilt: 2deg; }
@@ -417,6 +426,11 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .js [data-reveal], .js .band .walker, .js .deal .after { opacity: 1; transform: none; }
+    .act .flip { transform-style: flat; }
+    .act .face.back { transform: none; visibility: hidden; }
+    .act.is-flipped .face.back { visibility: visible; }
+    .act.is-flipped .face.front { visibility: hidden; }
+    .act.is-flipped .flip { transform: none; }
     .js .deal:not(.is-dealt) .court { transform: rotate(var(--rot)); }
     .spare, .petals { display: none; }
   }
@@ -565,49 +579,109 @@
       <p><span class="en">Three days in Jaipur, and one in Jabalpur.</span><span class="hi" lang="hi">तीन दिन जयपुर में, और एक दिन जबलपुर में।</span></p>
     </header>
     <div class="acts" id="acts">
-      <article class="pcard act" style="--c:var(--mint); --suit:var(--tomato)" aria-label="Mehendi" data-reveal>
-        <div class="arch"><img src="assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a green patterned sari" width="1314" height="1600" loading="lazy"></div>
-        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3>
-        <div class="details en"><p class="date">Thursday, 18 February</p></div><div class="details hi" lang="hi"><p class="date">गुरुवार, 18 फ़रवरी</p></div>
+      <article class="act" style="--c:var(--mint); --suit:var(--tomato)" aria-label="Mehendi" role="button" tabindex="0" aria-pressed="false" data-reveal>
+        <div class="flip">
+          <div class="pcard face front">
+            <div class="arch"><img src="assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a green patterned sari" width="1314" height="1600" loading="lazy"></div>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <h3 class="script name"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3>
+            <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
+          </div>
+          <div class="pcard face back">
+            <h3 class="script name name-back"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <div class="details en"><p class="date">Thursday, 18 February</p></div><div class="details hi" lang="hi"><p class="date">गुरुवार, 18 फ़रवरी</p></div>
         <p class="blurb"><span class="en">Join us for an afternoon of henna, music and laughter as Anvita’s hands are painted for the days ahead.</span><span class="hi" lang="hi">मेहंदी, संगीत और हँसी-ठिठोली से भरी एक दोपहर, जब अन्विता के हाथों पर मेहंदी रचेगी।</span></p>
+            <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
+          </div>
+        </div>
       </article>
-      <article class="pcard act" style="--c:var(--turmeric); --suit:var(--tomato)" aria-label="Haldi" data-reveal>
-        <div class="arch"><img src="assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
-        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name"><span class="en">Haldi</span><span class="hi" lang="hi">हल्दी</span></h3>
-        <div class="details en"><p class="date">Friday, 19 February</p><p>From 10 am</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>प्रातः 10 बजे से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
+      <article class="act" style="--c:var(--turmeric); --suit:var(--tomato)" aria-label="Haldi" role="button" tabindex="0" aria-pressed="false" data-reveal>
+        <div class="flip">
+          <div class="pcard face front">
+            <div class="arch"><img src="assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <h3 class="script name"><span class="en">Haldi</span><span class="hi" lang="hi">हल्दी</span></h3>
+            <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
+          </div>
+          <div class="pcard face back">
+            <h3 class="script name name-back"><span class="en">Haldi</span><span class="hi" lang="hi">हल्दी</span></h3>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <div class="details en"><p class="date">Friday, 19 February</p><p>From 10 am</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>प्रातः 10 बजे से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
         <p class="blurb"><span class="en">Bring your blessings as turmeric and marigolds brighten the morning.</span><span class="hi" lang="hi">हल्दी और गेंदे के फूलों से सजी सुबह में अपना आशीर्वाद देने पधारें।</span></p>
         <p class="dress"><span class="en">Dress code: <b>Orange</b></span><span class="hi" lang="hi">परिधान: <b>नारंगी</b></span></p>
         <p class="also"><span class="en">At the same time: <b>Mandap &amp; Matrika Pujan</b></span><span class="hi" lang="hi">साथ ही: <b>मंडपाच्छादन एवं मातृका पूजन</b></span></p>
+            <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
+          </div>
+        </div>
       </article>
-      <article class="pcard act" style="--c:var(--bubblegum); --suit:var(--tomato)" aria-label="Sangeet" data-reveal>
-        <div class="arch"><img src="assets/art/sangeet.webp" alt="A couple dancing in traditional dress" width="1247" height="1600" loading="lazy"></div>
-        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name"><span class="en">Sangeet</span><span class="hi" lang="hi">संगीत</span></h3>
-        <div class="details en"><p class="date">Friday, 19 February</p><p>From 7 pm</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>संध्या 7 बजे से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
+      <article class="act" style="--c:var(--bubblegum); --suit:var(--tomato)" aria-label="Sangeet" role="button" tabindex="0" aria-pressed="false" data-reveal>
+        <div class="flip">
+          <div class="pcard face front">
+            <div class="arch"><img src="assets/art/sangeet.webp" alt="A couple dancing in traditional dress" width="1247" height="1600" loading="lazy"></div>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <h3 class="script name"><span class="en">Sangeet</span><span class="hi" lang="hi">संगीत</span></h3>
+            <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
+          </div>
+          <div class="pcard face back">
+            <h3 class="script name name-back"><span class="en">Sangeet</span><span class="hi" lang="hi">संगीत</span></h3>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <div class="details en"><p class="date">Friday, 19 February</p><p>From 7 pm</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>संध्या 7 बजे से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
         <p class="blurb"><span class="en">An evening of music and dance, when both families take to the floor together.</span><span class="hi" lang="hi">संगीत और नृत्य की एक शाम, जब दोनों परिवार साथ थिरकेंगे।</span></p>
+            <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
+          </div>
+        </div>
       </article>
-      <article class="pcard act" style="--c:var(--tomato); --suit:var(--tomato)" aria-label="Panigrahan" data-reveal>
-        <div class="arch"><img src="assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
-        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3>
-        <div class="details en"><p class="date">Saturday, 20 February</p><p>Muhurat to be announced</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>शुभ मुहूर्त: शीघ्र सूचित किया जाएगा</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
+      <article class="act" style="--c:var(--tomato); --suit:var(--tomato)" aria-label="Panigrahan" role="button" tabindex="0" aria-pressed="false" data-reveal>
+        <div class="flip">
+          <div class="pcard face front">
+            <div class="arch"><img src="assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <h3 class="script name"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3>
+            <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
+          </div>
+          <div class="pcard face back">
+            <h3 class="script name name-back"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <div class="details en"><p class="date">Saturday, 20 February</p><p>Muhurat to be announced</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>शुभ मुहूर्त: शीघ्र सूचित किया जाएगा</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
         <p class="blurb"><span class="en">Witness the seven vows around the sacred fire as Anvita and Ekshu begin their life together.</span><span class="hi" lang="hi">पवित्र अग्नि के समक्ष सात फेरों के साक्षी बनें, जब अन्विता और इक्षु अपने नए जीवन की शुरुआत करेंगे।</span></p>
+            <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
+          </div>
+        </div>
       </article>
-      <article class="pcard act" style="--c:var(--hot-pink); --suit:var(--tomato)" aria-label="Reception" data-reveal>
-        <div class="arch"><img src="assets/art/reception.webp" alt="The couple seated together at the reception, the groom raising a sweet, the bride beside him with her hand raised" width="1600" height="1509" loading="lazy"></div>
-        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
-        <div class="details en"><p class="date">Saturday, 20 February</p><p>From 7:30 pm</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>संध्या 7:30 बजे से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
+      <article class="act" style="--c:var(--hot-pink); --suit:var(--tomato)" aria-label="Reception" role="button" tabindex="0" aria-pressed="false" data-reveal>
+        <div class="flip">
+          <div class="pcard face front">
+            <div class="arch"><img src="assets/art/reception.webp" alt="The couple seated together at the reception, the groom raising a sweet, the bride beside him with her hand raised" width="1600" height="1509" loading="lazy"></div>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
+            <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
+          </div>
+          <div class="pcard face back">
+            <h3 class="script name name-back"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <div class="details en"><p class="date">Saturday, 20 February</p><p>From 7:30 pm</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>संध्या 7:30 बजे से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
         <p class="blurb"><span class="en">Dinner, music and good company as we celebrate the newlyweds.</span><span class="hi" lang="hi">नवदंपति के स्वागत में भोज, संगीत और अपनों का साथ।</span></p>
+            <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
+          </div>
+        </div>
       </article>
-      <article class="pcard act" style="--c:var(--tangerine); --suit:var(--tomato)" aria-label="Reception in Jabalpur" data-reveal>
-        <div class="arch"><div class="burst" aria-hidden="true"></div><img class="elephant" src="assets/art/stock/elephant.webp" alt="A decorated elephant" width="830" height="549" loading="lazy"><span class="city"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></div>
-        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-        <h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
-        <div class="details en"><p class="date">Friday, 26 February</p><p>From 7 pm</p><p>Orika Club, Jabalpur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 26 फ़रवरी</p><p>संध्या 7 बजे से</p><p>ओरिका क्लब, जबलपुर</p></div>
+      <article class="act" style="--c:var(--tangerine); --suit:var(--tomato)" aria-label="Reception in Jabalpur" role="button" tabindex="0" aria-pressed="false" data-reveal>
+        <div class="flip">
+          <div class="pcard face front">
+            <div class="arch"><div class="burst" aria-hidden="true"></div><img class="elephant" src="assets/art/stock/elephant.webp" alt="A decorated elephant" width="830" height="549" loading="lazy"><span class="city"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></div>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
+            <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
+          </div>
+          <div class="pcard face back">
+            <h3 class="script name name-back"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <div class="details en"><p class="date">Friday, 26 February</p><p>From 7 pm</p><p>Orika Club, Jabalpur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 26 फ़रवरी</p><p>संध्या 7 बजे से</p><p>ओरिका क्लब, जबलपुर</p></div>
         <p class="blurb"><span class="en">A homecoming celebration in Jabalpur with family and friends.</span><span class="hi" lang="hi">जबलपुर में परिवार और मित्रों के साथ गृह-आगमन का उत्सव।</span></p>
+            <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
+          </div>
+        </div>
       </article>
     </div>
   </section>
@@ -736,6 +810,17 @@
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
   }), { threshold: 0.25 });
   document.querySelectorAll('[data-reveal], .band').forEach((el) => io.observe(el));
+
+  // event cards flip between the illustration and the details
+  document.querySelectorAll('.act').forEach((card) => {
+    const flip = () => {
+      const on = card.classList.toggle('is-flipped');
+      card.setAttribute('aria-pressed', on);
+      if (navigator.vibrate) navigator.vibrate(8);
+    };
+    card.addEventListener('click', (e) => { if (!e.target.closest('a')) flip(); });
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
 
   // countdown to the first celebration (18 Feb 2027, India time)
   const start = new Date('2027-02-18T00:00:00+05:30');
