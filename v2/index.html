@@ -18,7 +18,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Pinyon+Script&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles/palette.css">
 <style>
   html, body { margin: 0; background: var(--blush); }
@@ -120,6 +120,66 @@
   .js .marquee { opacity: 0; transform: translateY(24px) scale(.96); transition: opacity .8s var(--ease-out) .9s, transform .8s var(--ease-out) .9s; }
   .js .is-open .marquee { opacity: 1; transform: none; }
 
+  /* ================= Portrait invitation cards =================
+     Used for the invitation (cover + blessings) and for each act. On phones each
+     card is sized to fit one screen above the dock, like a printed invite card. */
+  .ph { background: rgba(246,226,74,.55); outline: 2px dashed var(--tomato); outline-offset: 1px; border-radius: 4px; padding: 0 4px; }
+  .pcard {
+    --c: var(--tomato); --tc: var(--cream);
+    position: relative; isolation: isolate; width: 100%; max-width: 420px; margin: 0 auto;
+    min-height: calc(100svh - 112px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: 26px 26px 28px;
+    background: var(--cream); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--ink);
+  }
+  /* inner printed frame in the card's own colour */
+  .pcard::before {
+    content: ""; position: absolute; inset: 9px; z-index: -1; pointer-events: none;
+    border: 2px solid var(--c); border-radius: 14px;
+    box-shadow: inset 0 0 0 4px var(--cream), inset 0 0 0 5px var(--c);
+  }
+  .pcard p, .pcard h3 { margin: 0; }
+  .pcard .tag {
+    font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    padding: 6px 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--c); color: var(--tc);
+  }
+  .flourish { width: 132px; height: 24px; margin: 12px auto; color: var(--c); flex: none; }
+  .script { font-family: "Pinyon Script", cursive; font-weight: 400; color: var(--tomato); line-height: 1.05; }
+  .pcard .small { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--cobalt); line-height: 1.6; }
+  .pcard .arch {
+    position: relative; width: min(80%, 280px); height: clamp(140px, 28svh, 250px); margin-top: 14px; flex: none;
+    border-radius: 999px 999px 10px 10px; overflow: hidden;
+    background: var(--stage); border: 3px solid var(--ink); box-shadow: inset 0 0 0 5px var(--c);
+  }
+  .pcard .arch img { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); object-fit: contain; object-position: var(--pos, center bottom); }
+  .pcard .arch img.fill { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pcard .arch .burst {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 50% 58%, var(--cream) 0 15%, var(--ink) 15% 17%, transparent 17%),
+      repeating-conic-gradient(from 0deg at 50% 58%, var(--hot-pink) 0 10deg, var(--sunshine) 10deg 20deg);
+  }
+  .pcard .arch .city {
+    position: absolute; left: 50%; top: 58%; translate: -50% -50%; white-space: nowrap;
+    font: 400 22px/1 "Rozha One", serif; background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; padding: 7px 14px 5px;
+  }
+
+  /* the invitation: cover and blessings */
+  .invite { padding: 36px var(--gutter) 40px; display: grid; gap: 26px; }
+  .card-cover .om { font: 400 22px/1.3 "Rozha One", serif; color: var(--tomato); }
+  .card-cover .shloka { margin-top: 4px; max-width: 30ch; font: 400 14px/1.5 "Rozha One", serif; color: var(--cobalt); }
+  .card-cover .kalash { width: 74px; height: 90px; margin: 10px auto 0; display: block; }
+  .card-cover .couple { font-size: clamp(56px, 17vw, 76px); margin-top: 2px; }
+  .card-cover .amp { font: 400 30px/1 "Rozha One", serif; color: var(--hot-pink); margin: 2px 0 4px; }
+  .card-cover .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .card-bless .elders { margin-top: 6px; font-weight: 600; line-height: 1.5; }
+  .card-bless .hosts { font: 400 20px/1.35 "Rozha One", serif; }
+  .card-bless .line { margin-top: 6px; max-width: 30ch; line-height: 1.5; }
+  .card-bless .pair { font-size: clamp(36px, 11vw, 46px); margin-top: 8px; }
+  .card-bless .of { margin-top: 4px; line-height: 1.5; }
+  .card-bless .family { margin-top: 4px; font: 400 22px/1.3 "Rozha One", serif; }
+
   /* ================= 2. The arrival: each procession on its own stage ================= */
   .arrival { background: var(--stage); color: var(--cream); padding: 36px 0 40px; }
   .arrival header { text-align: center; padding: 0 var(--gutter); }
@@ -207,63 +267,37 @@
   .saved p { margin: 0 0 12px; font-weight: 700; }
   @keyframes pop { 0% { opacity: 0; transform: scale(.85); } 70% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
 
-  /* ================= 4. The programme: six acts, swiped on phones ================= */
+  /* ================= 4. The programme: one portrait card per act ================= */
   .programme { padding: 36px 0 30px; }
   .programme > header { text-align: center; padding: 0 var(--gutter); }
   .programme h2, .venue h2 { margin: 12px 0 0; font-size: clamp(36px, 10vw, 60px); line-height: 1; color: var(--tomato); text-shadow: var(--x-cream); }
   .programme > header p { margin: 8px auto 0; max-width: 32ch; }
-  .acts {
-    display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 340px); gap: 16px;
-    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-    padding: 22px var(--gutter) 26px; scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
+  .acts { display: grid; gap: 26px; padding: 22px var(--gutter) 10px; }
+  .act .name { font-size: clamp(50px, 15vw, 62px); margin-top: 2px; }
+  .act .blurb { max-width: 30ch; font-size: 15px; line-height: 1.5; }
+  .act .details { margin-top: 12px; display: grid; gap: 3px; line-height: 1.45; }
+  .act .details .date { font-weight: 700; font-size: 17px; }
+  /* short phones (iPhone SE and similar): tighten so each card still fits one screen */
+  @media (max-height: 620px) {
+    .pcard { padding: 18px 20px 20px; }
+    .pcard .arch { height: clamp(120px, 22svh, 160px); margin-top: 10px; }
+    .flourish { margin: 8px auto; }
+    .act .name { font-size: 44px; }
+    .act .blurb, .card-bless .line { font-size: 14px; line-height: 1.4; }
+    .act .details { margin-top: 8px; }
+    .card-cover .kalash { width: 56px; height: 68px; margin-top: 6px; }
+    .card-cover .couple { font-size: 44px; }
+    .card-cover .chips { gap: 6px; }
+    .card-cover .chip { font-size: 11px; padding: 5px 9px; }
+    .card-cover .om { font-size: 19px; }
+    .card-cover .shloka { font-size: 13px; }
+    .card-bless .pair { font-size: 34px; }
+    .card-bless .hosts { font-size: 18px; }
   }
-  .acts::-webkit-scrollbar { display: none; }
-  .act {
-    --c: var(--sunshine); --tc: var(--ink);
-    scroll-snap-align: center; position: relative;
-    background: var(--cream); border: 3px solid var(--ink); border-radius: 22px; overflow: hidden;
-    box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column;
-  }
-  .act .head {
-    display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
-    background: var(--c); color: var(--tc); border-bottom: 3px solid var(--ink);
-    font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-  }
-  .act .head b { font: 400 22px/1 "Rozha One", serif; letter-spacing: 0; }
-  /* the illustration sits in a jharokha (arched window) on the stage blue */
-  .act .window {
-    position: relative; margin: 16px 16px 0; aspect-ratio: 1 / 1.02;
-    border-radius: 999px 999px 14px 14px; overflow: hidden;
-    background: var(--stage); border: 3px solid var(--ink);
-    box-shadow: inset 0 0 0 6px var(--c);
-  }
-  .act .window img { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; object-position: var(--pos, center bottom); }
-  .act .window img.fill { inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .act .window .burst {
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(circle at 50% 58%, var(--cream) 0 15%, var(--ink) 15% 17%, transparent 17%),
-      repeating-conic-gradient(from 0deg at 50% 58%, var(--hot-pink) 0 10deg, var(--sunshine) 10deg 20deg);
-  }
-  .act .window .city {
-    position: absolute; left: 50%; top: 58%; translate: -50% -50%; white-space: nowrap;
-    font: 400 26px/1 "Rozha One", serif; color: var(--ink);
-    background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; padding: 8px 16px 6px;
-  }
-  .act .body { padding: 14px 18px 20px; }
-  .act h3 { margin: 0; font-size: 44px; line-height: 1; }
-  .act dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 15px; line-height: 1.35; }
-  .act dt { font-weight: 700; }
-  .act dd { margin: 0; }
-  .dots { display: flex; justify-content: center; gap: 0; }
-  .dots button { width: 44px; height: 44px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-  .dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); opacity: .25; transition: all .3s var(--ease-out); }
-  .dots button[aria-current="true"]::before { width: 26px; border-radius: 6px; opacity: 1; background: var(--tomato); box-shadow: 0 0 0 2px var(--ink); }
   @media (min-width: 900px) {
-    .acts { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); grid-auto-columns: auto; overflow: visible; max-width: 1060px; margin: 0 auto; }
-    .act h3 { font-size: 38px; }
-    .dots { display: none; }
+    .invite { grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; }
+    .acts { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1220px; margin: 0 auto; }
+    .pcard { min-height: 0; height: 100%; }
   }
 
   /* ================= 5. The venue ================= */
@@ -314,7 +348,7 @@
   }
   .dock.is-shown { transform: translate(-50%, 0); }
   .dock a {
-    min-width: 68px; min-height: 50px; padding: 4px 10px; border-radius: 999px; color: var(--cream); text-decoration: none;
+    min-width: 62px; min-height: 50px; padding: 4px 10px; border-radius: 999px; color: var(--cream); text-decoration: none;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
     transition: background-color .3s, color .3s, transform .12s;
@@ -330,6 +364,17 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flourish" viewBox="0 0 132 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M66 12 C56 2 44 2 40 8 C37 13 43 17 47 13 M66 12 C76 2 88 2 92 8 C95 13 89 17 85 13"/>
+      <path d="M40 12 H6 M92 12 H126"/>
+      <path d="M66 12 C58 20 50 21 46 18 M66 12 C74 20 82 21 86 18"/>
+    </g>
+    <path d="M66 5 L71 12 L66 19 L61 12 Z" fill="currentColor"/>
+    <circle cx="4" cy="12" r="2.5" fill="currentColor"/><circle cx="128" cy="12" r="2.5" fill="currentColor"/>
+  </symbol>
+</svg>
 
 <!-- 1. Opening -->
 <header class="stage" id="top">
@@ -337,18 +382,61 @@
   <div class="curtain l" aria-hidden="true"></div>
   <div class="curtain r" aria-hidden="true"></div>
   <div class="marquee">
-    <div class="now">Now showing in Jaipur &amp; Jabalpur</div>
+    <div class="now">॥ शुभ विवाह ॥</div>
     <h1 class="display">Ekshu <span class="amp">&amp;</span> Anvita</h1>
     <p class="sub">A wedding in six acts</p>
     <div class="when"><span class="chip">18–26 Feb 2027</span><span class="chip b">Jaipur · Jabalpur</span></div>
   </div>
-  <a class="cue" href="#arrival">Take your seats
+  <a class="cue" href="#invite">Open the invitation
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
   </a>
 </header>
 <div class="checker"></div>
 
 <main>
+  <!-- 1b. The invitation: a cover card and a blessings card. Content in .ph is placeholder. -->
+  <section class="invite" id="invite" aria-label="Invitation">
+    <article class="pcard card-cover" data-reveal>
+      <p class="om">॥ श्री गणेशाय नमः ॥</p>
+      <p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+      <svg class="kalash" viewBox="0 0 86 104" aria-hidden="true">
+          <g stroke="#1E1414" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M43 22 C28 6 14 10 8 16 C20 16 32 20 43 30 Z" fill="#2BB59A"/>
+            <path d="M43 22 C58 6 72 10 78 16 C66 16 54 20 43 30 Z" fill="#2BB59A"/>
+            <path d="M43 26 C34 10 36 2 43 0 C50 2 52 10 43 26 Z" fill="#2BB59A"/>
+            <ellipse cx="43" cy="26" rx="13" ry="12" fill="#C88A3B"/>
+            <path d="M33 22 q10 -8 20 0" fill="none" stroke-width="2"/>
+            <rect x="26" y="36" width="34" height="8" rx="3" fill="#F2CD72"/>
+            <path d="M31 44 h24 v6 C70 56 76 70 72 82 C68 96 56 102 43 102 C30 102 18 96 14 82 C10 70 16 56 31 50 Z" fill="#E8341C"/>
+            <path d="M16 70 h54" fill="none" stroke="#F2CD72" stroke-width="6"/>
+            <path d="M16 70 h54" fill="none" stroke-width="1.5"/>
+            <circle cx="43" cy="84" r="6" fill="#F6E24A"/>
+            <circle cx="30" cy="84" r="3" fill="#F6E24A"/><circle cx="56" cy="84" r="3" fill="#F6E24A"/>
+          </g>
+        </svg>
+      <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="small">The wedding invitation of</p>
+      <p class="script couple">Anvita</p>
+      <p class="script amp">&amp;</p>
+      <p class="script couple">Ekshu</p>
+      <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      <div class="chips"><span class="chip">Jaipur · 18–20 Feb 2027</span><span class="chip b">Jabalpur · 26 Feb 2027</span></div>
+    </article>
+    <article class="pcard card-bless" style="--c:var(--cobalt)" data-reveal>
+      <p class="small">With the grace of the divine<br>and the blessings of</p>
+      <p class="elders"><span class="ph">[Grandparents' names]</span></p>
+      <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="hosts">Shri <span class="ph">[Bride's father]</span> &amp; Smt. <span class="ph">[Bride's mother]</span></p>
+      <p class="line">request your gracious presence on the auspicious occasion of the wedding of their daughter</p>
+      <p class="script pair">Anvita with Ekshu</p>
+      <p class="of">son of Shri <span class="ph">[Groom's father]</span> &amp; Smt. <span class="ph">[Groom's mother]</span></p>
+      <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="small">Sharing in the joy</p>
+      <p class="family"><span class="ph">[Family names]</span></p>
+    </article>
+  </section>
+  <div class="checker"></div>
+
   <!-- 2. The arrival -->
   <section class="arrival" id="arrival" aria-labelledby="arrival-title">
     <header>
@@ -399,48 +487,59 @@
   <section class="programme" id="programme" aria-labelledby="programme-title">
     <header>
       <span class="eyebrow">The programme</span>
-      <h2 class="display" id="programme-title">Six acts</h2>
-      <p>Swipe through all six.</p>
+      <h2 class="display" id="programme-title">The celebrations</h2>
+      <p>Three days in Jaipur, and one in Jabalpur.</p>
     </header>
     <div class="acts" id="acts">
-      <article class="act" style="--c:var(--mint)" aria-label="Act one: Mehendi">
-        <div class="head"><span>Act</span><b>I</b><span>Thursday</span></div>
-        <div class="window"><img class="fill" style="--pos:center 30%" src="../assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a green patterned sari" width="1314" height="1600" loading="lazy"></div>
-        <div class="body"><h3 class="display">Mehendi</h3>
-          <dl><dt>When</dt><dd>18 February</dd><dt>Where</dt><dd>Venue to be confirmed</dd></dl></div>
+      <article class="pcard act" style="--c:var(--mint); --tc:var(--ink)" aria-label="Act one: Mehendi" data-reveal>
+        <span class="tag">Act I · Thursday</span>
+        <div class="arch"><img class="fill" style="--pos:center 30%" src="../assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a green patterned sari" width="1314" height="1600" loading="lazy"></div>
+        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+        <h3 class="script name">Mehendi</h3>
+        <p class="blurb">Join us for an afternoon of henna, music and laughter as Anvita’s hands are painted for the days ahead.</p>
+        <div class="details"><p class="date">Thursday, 18 February</p><p><span class="ph">[Time]</span> onwards</p><p><span class="ph">[Mehendi venue]</span></p></div>
       </article>
-      <article class="act" style="--c:var(--turmeric)" aria-label="Act two: Haldi">
-        <div class="head"><span>Act</span><b>II</b><span>Friday</span></div>
-        <div class="window"><img style="--pos:left top" src="../assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
-        <div class="body"><h3 class="display">Haldi</h3>
-          <dl><dt>When</dt><dd>19 February, morning</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
+      <article class="pcard act" style="--c:var(--turmeric); --tc:var(--ink)" aria-label="Act two: Haldi" data-reveal>
+        <span class="tag">Act II · Friday</span>
+        <div class="arch"><img style="--pos:left top" src="../assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
+        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+        <h3 class="script name">Haldi</h3>
+        <p class="blurb">Come dressed in yellow and bring your blessings, as turmeric and marigolds brighten the morning.</p>
+        <div class="details"><p class="date">Friday, 19 February</p><p><span class="ph">[Time]</span> onwards, morning</p><p>Gopal Bagh Resort, Jaipur</p></div>
       </article>
-      <article class="act" style="--c:var(--bubblegum)" aria-label="Act three: Sangeet">
-        <div class="head"><span>Act</span><b>III</b><span>Friday</span></div>
-        <div class="window"><img src="../assets/art/sangeet.webp" alt="A couple dancing in traditional dress" width="1247" height="1600" loading="lazy"></div>
-        <div class="body"><h3 class="display">Sangeet</h3>
-          <dl><dt>When</dt><dd>19 February, evening</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
+      <article class="pcard act" style="--c:var(--bubblegum); --tc:var(--ink)" aria-label="Act three: Sangeet" data-reveal>
+        <span class="tag">Act III · Friday</span>
+        <div class="arch"><img src="../assets/art/sangeet.webp" alt="A couple dancing in traditional dress" width="1247" height="1600" loading="lazy"></div>
+        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+        <h3 class="script name">Sangeet</h3>
+        <p class="blurb">An evening of music and dance, when both families take to the floor together.</p>
+        <div class="details"><p class="date">Friday, 19 February</p><p><span class="ph">[Time]</span> onwards, evening</p><p>Gopal Bagh Resort, Jaipur</p></div>
       </article>
-      <article class="act" style="--c:var(--tomato); --tc:var(--cream)" aria-label="Act four: Phere">
-        <div class="head"><span>Act</span><b>IV</b><span>Saturday</span></div>
-        <div class="window"><img class="fill" style="--pos:right 40%" src="../assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
-        <div class="body"><h3 class="display">Phere</h3>
-          <dl><dt>When</dt><dd>20 February, morning</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
+      <article class="pcard act" style="--c:var(--tomato); --tc:var(--cream)" aria-label="Act four: Phere" data-reveal>
+        <span class="tag">Act IV · Saturday</span>
+        <div class="arch"><img class="fill" style="--pos:right 40%" src="../assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
+        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+        <h3 class="script name">Phere</h3>
+        <p class="blurb">Witness the seven vows around the sacred fire as Anvita and Ekshu begin their life together.</p>
+        <div class="details"><p class="date">Saturday, 20 February</p><p><span class="ph">[Muhurat time]</span>, morning</p><p>Gopal Bagh Resort, Jaipur</p></div>
       </article>
-      <article class="act" style="--c:var(--hot-pink); --tc:var(--cream)" aria-label="Act five: Reception">
-        <div class="head"><span>Act</span><b>V</b><span>Saturday</span></div>
-        <div class="window"><img src="../assets/art/reception.webp" alt="The couple seated together at the reception, the groom raising a sweet, the bride beside him with her hand raised" width="1600" height="1509" loading="lazy"></div>
-        <div class="body"><h3 class="display">Reception</h3>
-          <dl><dt>When</dt><dd>20 February, evening</dd><dt>Where</dt><dd>Gopal Bagh Resort</dd></dl></div>
+      <article class="pcard act" style="--c:var(--hot-pink); --tc:var(--cream)" aria-label="Act five: Reception" data-reveal>
+        <span class="tag">Act V · Saturday</span>
+        <div class="arch"><img src="../assets/art/reception.webp" alt="The couple seated together at the reception, the groom raising a sweet, the bride beside him with her hand raised" width="1600" height="1509" loading="lazy"></div>
+        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+        <h3 class="script name">Reception</h3>
+        <p class="blurb">Dinner, music and good company as we celebrate the newlyweds.</p>
+        <div class="details"><p class="date">Saturday, 20 February</p><p><span class="ph">[Time]</span> onwards, evening</p><p>Gopal Bagh Resort, Jaipur</p></div>
       </article>
-      <article class="act" style="--c:var(--tangerine)" aria-label="Act six: Reception in Jabalpur">
-        <div class="head"><span>Act</span><b>VI</b><span>Friday</span></div>
-        <div class="window"><div class="burst" aria-hidden="true"></div><span class="city">Jabalpur</span></div>
-        <div class="body"><h3 class="display">Reception</h3>
-          <dl><dt>When</dt><dd>26 February</dd><dt>Where</dt><dd>Jabalpur, venue to be confirmed</dd></dl></div>
+      <article class="pcard act" style="--c:var(--tangerine); --tc:var(--ink)" aria-label="Act six: Reception in Jabalpur" data-reveal>
+        <span class="tag">Act VI · Friday</span>
+        <div class="arch"><div class="burst" aria-hidden="true"></div><span class="city">Jabalpur</span></div>
+        <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+        <h3 class="script name">Reception</h3>
+        <p class="blurb">A homecoming celebration in Jabalpur with family and friends.</p>
+        <div class="details"><p class="date">Friday, 26 February</p><p><span class="ph">[Time]</span> onwards</p><p><span class="ph">[Venue]</span>, Jabalpur</p></div>
       </article>
     </div>
-    <div class="dots" id="dots" aria-label="Choose an act"></div>
   </section>
 
   <!-- 5. The venue -->
@@ -497,7 +596,7 @@
 </footer>
 
 <nav class="dock" aria-label="Sections">
-  <a href="#ticket" data-sec="ticket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Ticket</a>
+  <a href="#invite" data-sec="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Invite</a>
   <a href="#programme" data-sec="programme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Acts</a>
   <a href="#venue" data-sec="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Venue</a>
   <a href="../assets/v2/ekshu-anvita.ics" download="ekshu-anvita-wedding.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Save</a>
@@ -535,21 +634,6 @@
     stub.addEventListener('animationend', done, { once: true });
   });
 
-  // 4. programme carousel: dots follow the swipe, and tapping a dot jumps to that act
-  const acts = [...document.querySelectorAll('.act')], track = document.getElementById('acts'), dots = document.getElementById('dots');
-  acts.forEach((a) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', a.getAttribute('aria-label'));
-    b.addEventListener('click', () => track.scrollTo({ left: a.offsetLeft - (track.clientWidth - a.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' }));
-    dots.append(b);
-  });
-  const setDot = (i) => [...dots.children].forEach((b, k) => b.setAttribute('aria-current', k === i));
-  setDot(0);
-  const carouselIO = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.intersectionRatio > 0.6) setDot(acts.indexOf(e.target));
-  }), { root: track, threshold: [0.6] });
-  acts.forEach((a) => carouselIO.observe(a));
-
   // 6. stickers wiggle when tapped
   document.querySelectorAll('.sticker').forEach((s) => s.addEventListener('click', () => {
     s.classList.remove('is-wiggling'); void s.offsetWidth; s.classList.add('is-wiggling');
@@ -562,7 +646,7 @@
   const secIO = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.dataset.sec === e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['ticket', 'programme', 'venue'].forEach((id) => secIO.observe(document.getElementById(id)));
+  ['invite', 'programme', 'venue'].forEach((id) => secIO.observe(document.getElementById(id)));
 })();
 </script>
 </body>
