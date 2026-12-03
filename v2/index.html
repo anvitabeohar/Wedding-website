@@ -389,8 +389,10 @@
   .act .arch.window {
     position: absolute; top: 14%; left: 9.3%; right: 9.3%; height: 56.5%; width: auto; margin: 0;
     border-radius: 999px 999px 0 0; overflow: hidden; background: var(--stage);
-    border: max(4px, .9vw) solid #F2B90D; box-shadow: none;
+    border: 1.5cqw solid #F2B90D; box-shadow: none;
   }
+  /* the rim is sized from the card, as in the designed cards (about 1.5% of the width) */
+  .act .face.framed { container-type: inline-size; }
   .act .arch.window img { position: absolute; left: 6%; right: 6%; bottom: 4%; width: 88%; height: 80%; top: auto; object-fit: contain; object-position: center bottom; }
   .act .arch.window .burst { position: absolute; inset: 0; }
   .act .arch.window .elephant { left: 14%; right: auto; width: 72%; height: auto; bottom: 8%; translate: none; }
