@@ -289,23 +289,69 @@
   .card-cover .flourish { margin: 6px auto; }
   .card-cover .couple { font-size: clamp(52px, 15.5vw, 72px); margin-top: 2px; }
   .card-cover .amp { font: 400 30px/1 "Wedding Deva", "Rozha One", serif; color: var(--tomato); margin: 2px 0 4px; }
-  .card-bless .elders { margin-top: 6px; font-weight: 600; line-height: 1.5; }
-  .card-bless .hosts { font: 400 20px/1.35 "Wedding Deva", "Rozha One", serif; text-wrap: balance; }
-  .card-bless .line { margin-top: 6px; max-width: 30ch; line-height: 1.5; }
-  .card-bless .pair { font-size: clamp(30px, 9.5vw, 42px); margin-top: 8px; }
-  .card-bless .of { margin-top: 4px; line-height: 1.5; }
-  .card-bless .of .hosts { display: block; }
-  .card-bless .of-lead { display: block; font-size: 14px; }
-  .card-bless .family { margin-top: 4px; font: 400 22px/1.3 "Wedding Deva", "Rozha One", serif; }
-  .card-bless .pair + .line, .card-bless .line + .line { margin-top: 8px; }
-  .card-bless .flourish { margin: 3px auto; }
-  .card-bless, .card-cover { padding-top: 30px; padding-bottom: 30px; }
-  .card-bless .line, .card-bless .of, .card-bless .elders { font-size: 14px; line-height: 1.38; }
-  .card-bless .hosts { font-size: 18px; line-height: 1.3; }
-  html[lang="hi"] .card-bless .line { font-size: 13px; line-height: 1.4; }
-  html[lang="hi"] .card-bless .hosts { font-size: 16.5px; }
+  .card-cover { padding-top: 30px; padding-bottom: 30px; }
   .card-date .btn { white-space: normal; text-align: left; }
-  .card-bless .line { font-size: 14.5px; line-height: 1.45; }
+
+  /* the blessings card: one clear order — the couple, then the parents, then everyone else.
+     Names in the couple's red script are the largest; parents in the display serif; the rest small and quiet. */
+  .pcard.card-bless { padding: 34px 42px; justify-content: center; }
+  .pcard.card-bless .small { font-size: 10.5px; letter-spacing: .2em; line-height: 1.5; opacity: .72; }
+  .pcard.card-bless .elders { margin-top: 4px; font-size: 13px; font-weight: 500; line-height: 1.4; }
+  .pcard.card-bless .flourish { width: 108px; height: 18px; margin: 10px auto; }
+  .pcard.card-bless .hosts { font: 400 17px/1.25 "Wedding Deva", "Rozha One", serif; text-wrap: balance; }
+  .pcard.card-bless .line { margin-top: 6px; max-width: 32ch; font-size: 13px; line-height: 1.45; text-wrap: balance; }
+  .pcard.card-bless .pair { margin: 10px 0 6px; font-size: clamp(32px, 10vw, 40px); line-height: 1.1; }
+  .pcard.card-bless .of { margin: 0; line-height: 1.3; }
+  .pcard.card-bless .of-lead { display: block; font-size: 12px; opacity: .72; margin-bottom: 2px; }
+  .pcard.card-bless .of .hosts { display: block; }
+  .pcard.card-bless .of + .line { margin-top: 10px; }
+  .pcard.card-bless .family { margin-top: 4px; font: 400 15px/1.35 "Wedding Deva", "Rozha One", serif; }
+  html[lang="hi"] .pcard.card-bless .small { font-size: 13px; letter-spacing: .02em; }
+  html[lang="hi"] .pcard.card-bless .elders { font-size: 14px; }
+  html[lang="hi"] .pcard.card-bless .hosts { font-size: 18px; }
+  html[lang="hi"] .pcard.card-bless .line { font-size: 13px; line-height: 1.55; max-width: 34ch; }
+  html[lang="hi"] .pcard.card-bless .family { font-size: 17px; }
+  /* tall phones: the same order, one step larger */
+  @media (min-height: 720px) and (max-width: 899px) {
+    .pcard.card-bless .small { font-size: 11.5px; }
+    .pcard.card-bless .elders { font-size: 14.5px; }
+    .pcard.card-bless .flourish { width: 120px; height: 20px; margin: 12px auto; }
+    .pcard.card-bless .hosts { font-size: 19px; }
+    .pcard.card-bless .line { font-size: 14.5px; }
+    .pcard.card-bless .pair { font-size: clamp(36px, 11vw, 44px); margin: 14px 0 8px; }
+    .pcard.card-bless .of-lead { font-size: 13px; }
+    .pcard.card-bless .family { font-size: 17px; }
+    html[lang="hi"] .pcard.card-bless .small { font-size: 14px; }
+    html[lang="hi"] .pcard.card-bless .elders { font-size: 15px; }
+    html[lang="hi"] .pcard.card-bless .hosts { font-size: 19.5px; }
+    html[lang="hi"] .pcard.card-bless .line { font-size: 14px; line-height: 1.5; }
+    html[lang="hi"] .pcard.card-bless .family { font-size: 19px; }
+  }
+  /* phones with less height (browser bars showing) */
+  @media (max-height: 719px) {
+    .pcard.card-bless { padding: 30px 40px; }
+    .pcard.card-bless .flourish { margin: 7px auto; height: 16px; }
+    .pcard.card-bless .pair { margin: 8px 0 4px; font-size: clamp(30px, 9vw, 36px); }
+    .pcard.card-bless .line { font-size: 12.5px; line-height: 1.4; }
+    html[lang="hi"] .pcard.card-bless .line { font-size: 12.5px; line-height: 1.5; }
+  }
+  @media (max-height: 620px) {
+    .pcard.card-bless { padding: 26px 34px; }
+    .pcard.card-bless .small { font-size: 9.5px; }
+    .pcard.card-bless .elders { font-size: 12px; }
+    .pcard.card-bless .flourish { margin: 4px auto; width: 90px; height: 14px; }
+    .pcard.card-bless .hosts { font-size: 15px; }
+    .pcard.card-bless .line { font-size: 11.5px; line-height: 1.35; margin-top: 4px; }
+    .pcard.card-bless .pair { margin: 6px 0 2px; font-size: 28px; }
+    .pcard.card-bless .of-lead { font-size: 11px; }
+    .pcard.card-bless .family { font-size: 14px; }
+    html[lang="hi"] .pcard.card-bless .small { font-size: 12px; }
+    html[lang="hi"] .pcard.card-bless .elders { font-size: 12.5px; }
+    html[lang="hi"] .pcard.card-bless .hosts { font-size: 15.5px; }
+    html[lang="hi"] .pcard.card-bless .line { font-size: 11px; line-height: 1.4; }
+    html[lang="hi"] .pcard.card-bless .family { font-size: 14.5px; }
+    html[lang="hi"] .pcard.card-bless .pair { font-size: 26px; }
+  }
 
   /* ================= 3. Save the date ================= */
   .savedate { padding: 0 var(--gutter); }
@@ -483,27 +529,14 @@
     .flourish { margin: 8px auto; }
     .act .name { font-size: 44px; }
     .act .name.name-back { font-size: 38px; }
-    .act .blurb, .card-bless .line { font-size: 14px; line-height: 1.4; }
+    .act .blurb { font-size: 14px; line-height: 1.4; }
     .act .details { margin-top: 8px; }
     .card-cover .ganesh { height: 52px; margin-top: 4px; }
     .card-cover .couple { font-size: 44px; }
     .dates .days { font-size: 18px; }
     .card-cover .om { font-size: 19px; }
     .card-cover .shloka { font-size: 13px; }
-    .card-bless .pair { font-size: 34px; }
-    .card-bless .hosts { font-size: 17px; }
-    .card-bless { padding: 18px 20px; }
-    .card-bless .flourish { margin: 4px auto; width: 100px; height: 18px; }
-    .card-bless .line, .card-bless .of, .card-bless .elders { font-size: 13px; line-height: 1.35; }
-    .card-bless .small { line-height: 1.4; }
-    .card-bless .family { font-size: 16px; }
-    .card-bless, .card-cover { padding: 30px 34px 28px; }
-    .card-bless .flourish { margin: 2px auto; height: 14px; }
-    .card-bless .line, .card-bless .of, .card-bless .elders { font-size: 12.5px; line-height: 1.3; }
-    html[lang="hi"] .card-bless .line { font-size: 11.5px; line-height: 1.35; }
-    html[lang="hi"] .card-bless .hosts { font-size: 14px; }
-    .card-bless .hosts { font-size: 15px; }
-    .card-bless .pair { font-size: 28px; }
+    .card-cover { padding: 30px 34px 28px; }
     .card-cover .shloka { font-size: 12px; }
     .card-cover .ganesh { height: 44px; }
   }
