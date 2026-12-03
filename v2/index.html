@@ -281,7 +281,7 @@
   .card-bless .family { margin-top: 4px; font: 400 22px/1.3 "Rozha One", serif; }
   .card-bless .pair + .line, .card-bless .line + .line { margin-top: 8px; }
   .card-bless .flourish { margin: 3px auto; }
-  .card-bless, .card-cover { padding-top: 40px; padding-bottom: 40px; }
+  .card-bless, .card-cover { padding-top: 30px; padding-bottom: 30px; }
   .card-bless .line, .card-bless .of, .card-bless .elders { font-size: 14px; line-height: 1.38; }
   .card-bless .hosts { font-size: 18px; line-height: 1.3; }
   html[lang="hi"] .card-bless .line { font-size: 13px; line-height: 1.4; }
@@ -317,7 +317,7 @@
   .pcard.card-date {
     --cw: min(calc(100vw - 32px), 440px);
     min-height: 0; aspect-ratio: 2000 / 1600; width: var(--cw); container-type: inline-size;
-    padding: calc(var(--cw) * .2) calc(var(--cw) * .11) calc(var(--cw) * .075); justify-content: space-between; gap: 0;
+    padding: calc(var(--cw) * .17) calc(var(--cw) * .11) calc(var(--cw) * .07); justify-content: center; gap: calc(var(--cw) * .06);
     background: #FDF4E4 url("../assets/art/cards/countdown-wide-arch.webp") center / 100% 100% no-repeat;
   }
   .pcard.card-date::after { content: none; }
@@ -470,7 +470,8 @@
     .card-bless .line, .card-bless .of, .card-bless .elders { font-size: 13px; line-height: 1.35; }
     .card-bless .small { line-height: 1.4; }
     .card-bless .family { font-size: 16px; }
-    .card-bless, .card-cover { padding: 32px 34px; }
+    .card-bless, .card-cover { padding: 30px 34px 28px; }
+    .card-bless .flourish { margin: 2px auto; height: 14px; }
     .card-bless .line, .card-bless .of, .card-bless .elders { font-size: 12.5px; line-height: 1.3; }
     html[lang="hi"] .card-bless .line { font-size: 11.5px; line-height: 1.35; }
     html[lang="hi"] .card-bless .hosts { font-size: 14px; }
@@ -521,7 +522,7 @@
   <div class="petals" aria-hidden="true"><i style="--x:6%;--d:-1s;--t:9s;--s:12px;--c:#F47A2A"></i><i style="--x:18%;--d:-5s;--t:11s;--s:10px;--c:#F2CD72"></i><i style="--x:31%;--d:-2.5s;--t:8s;--s:13px;--c:#F47A2A"></i><i style="--x:44%;--d:-7s;--t:12s;--s:9px;--c:#FBF3E4"></i><i style="--x:57%;--d:-3.5s;--t:10s;--s:12px;--c:#F2CD72"></i><i style="--x:69%;--d:-0.5s;--t:9.5s;--s:11px;--c:#F47A2A"></i><i style="--x:81%;--d:-6s;--t:11.5s;--s:10px;--c:#F2CD72"></i><i style="--x:93%;--d:-4s;--t:8.5s;--s:13px;--c:#F47A2A"></i><i style="--x:25%;--d:-8.5s;--t:13s;--s:9px;--c:#EC4F9E"></i><i style="--x:75%;--d:-9.5s;--t:12s;--s:9px;--c:#EC4F9E"></i></div>
   <div class="title">
     <span class="eyebrow intro"><span class="en">We're getting married</span><span class="hi" lang="hi">॥ शुभ विवाह ॥</span></span>
-    <h1 class="intro"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">इक्षु <span class="amp">संग</span> अन्विता</span></h1>
+    <h1 class="intro"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">अन्विता <span class="amp">संग</span> इक्षु</span></h1>
     <p class="month intro"><span class="en">February 2027</span><span class="hi" lang="hi">फ़रवरी 2027</span></p>
   </div>
   <div class="procession">
@@ -545,7 +546,7 @@
     <article class="pcard card-cover" data-reveal>
       <p class="om">卐 ॥ श्री गणेशाय नमः ॥ 卐</p>
       <p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
-      <img class="ganesh" src="../assets/art/stock/ganesh.webp" alt="Lord Ganesh" width="689" height="900">
+      <img class="ganesh" src="../assets/art/cards/ganesh.webp" alt="Lord Ganesh" width="516" height="754">
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
       <div class="lang-block en"><p class="small">The wedding invitation of</p>
       <p class="script couple">Anvita</p>
@@ -561,7 +562,7 @@
     <article class="pcard card-bless" style="--c:var(--cobalt); --suit:var(--tomato)" data-reveal>
       <div class="lang-block en">
       <p class="small">With the blessings of</p>
-      <p class="elders">Late Shri Premnarayan Beohar<br>&amp; Late Smt. Shanti Beohar</p>
+      <p class="elders">Late Shri Premnarayan Beohar<br>&amp; Late Smt. Shanti Beohar<br>and our ancestors</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
       <p class="hosts">Smt. Rachita Beohar &amp; Shri Arvind Beohar</p>
       <p class="line">joyfully invite you to the wedding of their daughter</p>
@@ -574,7 +575,7 @@
       </div>
       <div class="lang-block hi" lang="hi">
       <p class="small">स्नेही स्वजन,</p>
-      <p class="elders">स्व. श्री प्रेमनारायण ब्योहार एवं स्व. शान्ति ब्योहार<br>के शुभाशीर्वाद से</p>
+      <p class="elders">स्व. श्री प्रेमनारायण ब्योहार एवं<br>स्व. श्रीमती शान्ति ब्योहार<br>तथा पूर्वजों के शुभाशीर्वाद से</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
       <p class="hosts">श्रीमती रचिता ब्योहार एवं श्री अरविन्द ब्योहार</p>
       <p class="line">की सुपुत्री</p>
@@ -598,10 +599,6 @@
         <div><dt><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></dt><dd><span class="en">26 February 2027</span><span class="hi" lang="hi">26 फ़रवरी 2027</span></dd></div>
       </dl>
       <div class="count" aria-live="polite"><b id="days">—</b><span id="days-label"><span class="en">days to go</span><span class="hi" lang="hi">दिन शेष</span></span></div>
-      <a class="btn" href="../assets/v2/ekshu-anvita.ics" download="ekshu-anvita-wedding.ics">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        <span class="en">Add the dates to my calendar</span><span class="hi" lang="hi">तिथियाँ कैलेंडर में जोड़ें</span>
-      </a>
     </article>
   </section>
   <div class="spacer" aria-hidden="true"></div>
@@ -656,7 +653,7 @@
             <h3 class="script name name-back"><span class="en">Sangeet</span><span class="hi" lang="hi">संगीत</span></h3>
             <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
             <div class="details en"><p class="date">Friday, 19 February</p><p>From 7 pm</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 19 फ़रवरी</p><p>संध्या 7 बजे से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
-        <p class="blurb"><span class="en">An evening of music and dance, when both families take to the floor together.</span><span class="hi" lang="hi">संगीत और नृत्य की एक शाम, जब दोनों परिवार साथ थिरकेंगे।</span></p>
+        <p class="blurb"><span class="en">An evening of music and dance, when both families and all of you come together.</span><span class="hi" lang="hi">संगीत और नृत्य की एक शाम, जब दोनों परिवार और आप सब होंगे साथ।</span></p>
             <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
           </div>
         </div>
@@ -670,8 +667,8 @@
           <div class="pcard face back">
             <h3 class="script name name-back"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3>
             <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-            <div class="details en"><p class="date">Saturday, 20 February</p><p>Muhurat to be announced</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>शुभ मुहूर्त: शीघ्र सूचित किया जाएगा</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
-        <p class="blurb"><span class="en">Witness the seven vows around the sacred fire as Anvita and Ekshu begin their life together.</span><span class="hi" lang="hi">पवित्र अग्नि के समक्ष सात फेरों के साक्षी बनें, जब अन्विता और इक्षु अपने नए जीवन की शुरुआत करेंगे।</span></p>
+            <div class="details en"><p class="date">Saturday, 20 February</p><p>Shubh muhurat: 11:15 am</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>शुभ मुहूर्त: प्रातः 11:15 बजे</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
+        <p class="blurb"><span class="en">Witness the seven vows around the sacred fire as Anvita and Ekshu begin their life together.</span><span class="hi" lang="hi">पवित्र अग्नि के समक्ष सात फेरों के साक्षी बनें, जब अन्विता और इक्षु अपने नव जीवन की करेंगे शुरुआत।</span></p>
             <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
           </div>
         </div>
@@ -686,7 +683,7 @@
             <h3 class="script name name-back"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
             <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
             <div class="details en"><p class="date">Saturday, 20 February</p><p>From 7:30 pm</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>संध्या 7:30 बजे से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
-        <p class="blurb"><span class="en">Dinner, music and good company as we celebrate the newlyweds.</span><span class="hi" lang="hi">नवदंपति के स्वागत में भोज, संगीत और अपनों का साथ।</span></p>
+        <p class="blurb"><span class="en">A feast, music and the company of loved ones to welcome the newlyweds.</span><span class="hi" lang="hi">नव दम्पति के स्वागत में प्रीतिभोज, संगीत और अपनों का साथ।</span></p>
             <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
           </div>
         </div>
@@ -701,7 +698,7 @@
             <h3 class="script name name-back"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
             <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
             <div class="details en"><p class="date">Friday, 26 February</p><p>From 7 pm</p><p>Orika Club, Jabalpur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 26 फ़रवरी</p><p>संध्या 7 बजे से</p><p>ओरिका क्लब, जबलपुर</p></div>
-        <p class="blurb"><span class="en">A homecoming celebration in Jabalpur with family and friends.</span><span class="hi" lang="hi">जबलपुर में परिवार और मित्रों के साथ गृह-आगमन का उत्सव।</span></p>
+        <p class="blurb"><span class="en">A welcome and blessing ceremony for the newlyweds in Jabalpur, with family and friends.</span><span class="hi" lang="hi">जबलपुर में परिवार और मित्रों के साथ नव युगल का स्वागत और आशीर्वाद समारोह।</span></p>
             <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
           </div>
         </div>
@@ -756,7 +753,6 @@
   <a href="#invite" data-sec="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="en">Invite</span><span class="hi" lang="hi">निमंत्रण</span></a>
   <a href="#programme" data-sec="programme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg><span class="en">Events</span><span class="hi" lang="hi">कार्यक्रम</span></a>
   <a href="#venue" data-sec="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="en">Venue</span><span class="hi" lang="hi">स्थल</span></a>
-  <a href="../assets/v2/ekshu-anvita.ics" download="ekshu-anvita-wedding.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="en">Save</span><span class="hi" lang="hi">सहेजें</span></a>
 </nav>
 
 <script>
