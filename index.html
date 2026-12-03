@@ -87,35 +87,71 @@
   .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
   .btn svg { width: 18px; height: 18px; }
 
-  /* ================= 1. The arrival =================
-     The doli walks in from the left and the baraat from the right, at the same scale and
-     frame by frame; when they arrive, hearts and petals burst and the names appear. */
+  /* ================= 1. The kathputli stage =================
+     The doli and the baraat are marionettes: each hangs from a wooden control bar on cotton
+     strings, is jiggled on from its side of the stage, then sways; tap one and it dances. */
   .deal {
     position: relative; overflow: hidden; min-height: 100svh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-    padding: 58px 0 96px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    padding: 70px 0 96px; text-align: center;
+    /* bandhani: clusters of small ivory dots on the red ground */
+    background:
+      radial-gradient(circle, rgba(251,243,228,.22) 0 1.6px, transparent 2.1px) 0 0 / 18px 18px,
+      radial-gradient(circle, rgba(251,243,228,.14) 0 1.6px, transparent 2.1px) 9px 9px / 18px 18px;
+  }
+  /* mirror-work pennants strung across the top of the stage */
+  .pennants {
+    position: absolute; left: 0; right: 0; top: 0; height: 46px; z-index: 2; pointer-events: none;
+    background: url("assets/art/stock/pennants.svg") 0 0 / 160px 46px repeat-x;
+    filter: drop-shadow(0 3px 0 rgba(0,0,0,.2));
   }
   .deal .om { margin: 0; font: 400 18px/1.3 "Rozha One", serif; color: var(--sunshine); position: relative; z-index: 1; }
-  .procession { position: relative; z-index: 1; width: 100%; display: grid; gap: 6px; --fig: min(29svh, 62vw, 260px); }
+  .procession { position: relative; z-index: 1; width: 100%; display: grid; gap: 4px; --fig: min(24svh, 58vw, 240px); --str: calc(var(--fig) * 0.24); }
   .lane { position: relative; display: flex; padding: 0 var(--gutter) 10px; }
   .lane.doli { justify-content: flex-start; }
   .lane.baraat { justify-content: flex-end; }
-  /* same scale: a front musician spans ~60% of each image, so both get the same height */
-  .lane .walker { position: relative; z-index: 1; height: var(--fig); }
-  .lane img { height: 100%; width: auto; max-width: none; }
-  /* the ground they walk on: a gold line with a row of cream dots */
+  /* the ground: a gold line with a row of ivory dots */
   .lane::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
     border-top: 3px solid var(--sunshine);
     background: radial-gradient(circle, var(--cream) 0 3px, transparent 3.5px) 0 60% / 18px 12px repeat-x;
   }
-  .js .lane .walker { transition: transform 2.6s steps(26); }
-  .js .deal:not(.is-arrived) .lane.doli .walker { transform: translateX(-110vw); }
-  .js .deal:not(.is-arrived) .lane.baraat .walker { transform: translateX(110vw); }
-  .deal.is-walking .lane img { animation: bob .3s linear 9; }
-  @keyframes bob { 0%, 49% { translate: 0 0; rotate: -1deg; } 50%, 100% { translate: 0 -6px; rotate: 1deg; } }
+  .marionette { position: relative; z-index: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+  .marionette:focus-visible .rig { outline: 3px solid var(--sunshine); outline-offset: 4px; border-radius: 8px; }
+  /* the rig (bar, strings and figures) hangs from the bar, so it swings from the top */
+  .rig { position: relative; padding-top: var(--str); transform-origin: 50% 0; }
+  /* same scale: a front musician spans ~60% of each image, so both get the same height */
+  .rig img { display: block; height: var(--fig); width: auto; max-width: none; }
+  .rig .bar {
+    position: absolute; top: 0; left: 10%; right: 10%; height: 9px; z-index: 1;
+    background: linear-gradient(#8A4F2A, #5E3216); border-radius: 5px; box-shadow: 0 2px 0 rgba(0,0,0,.3);
+  }
+  .rig .bar::before, .rig .bar::after {
+    content: ""; position: absolute; top: 50%; width: 15px; height: 15px; translate: 0 -50%; border-radius: 50%;
+    background: var(--sunshine); border: 2px solid var(--ink);
+  }
+  .rig .bar::before { left: -9px; } .rig .bar::after { right: -9px; }
+  .rig .strings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .rig .strings line { stroke: rgba(251,243,228,.85); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+  /* jiggled on from the side, a hop at a time */
+  .js .marionette { transition: transform 2.6s steps(13); }
+  .js .deal:not(.is-arrived) .lane.doli .marionette { transform: translateX(-110vw); }
+  .js .deal:not(.is-arrived) .lane.baraat .marionette { transform: translateX(110vw); }
+  .deal.is-walking .rig { animation: hop .4s steps(2) 6; }
+  .lane.baraat .rig { animation-delay: .1s; }
+  .deal.is-revealed .rig { animation: sway 2.8s ease-in-out infinite; }
+  .deal.is-revealed .lane.baraat .rig { animation-delay: -1.4s; }
+  .rig.dance { animation: dance 1.3s steps(13) !important; }
+  @keyframes hop { 0% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } 100% { transform: translateY(0) rotate(-2deg); } }
+  @keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+  @keyframes dance {
+    0% { transform: none; } 10% { transform: translateY(-16px) rotate(-4deg); } 20% { transform: translateY(0) rotate(3deg); }
+    30% { transform: translateY(-20px) rotate(4deg); } 40% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(-5deg); }
+    60% { transform: translateY(0) rotate(5deg); } 70% { transform: translateY(-18px) rotate(0); } 80% { transform: translateY(0) rotate(-2deg); }
+    90% { transform: translateY(-6px) rotate(2deg); } 100% { transform: none; }
+  }
   @media (min-width: 900px) {
-    .procession { grid-template-columns: 1.05fr 1.22fr; gap: 0; max-width: 1100px; margin: 0 auto; --fig: min(42svh, 340px); align-items: end; }
+    .procession { grid-template-columns: 1.05fr 1.22fr; gap: 0; max-width: 1100px; margin: 0 auto; --fig: min(38svh, 320px); align-items: end; }
     .lane.doli { justify-content: flex-end; }
     .lane.baraat { justify-content: flex-start; }
   }
@@ -361,7 +397,7 @@
     .act.is-flipped .face.back { visibility: visible; }
     .act.is-flipped .face.front { visibility: hidden; }
     .act.is-flipped .flip { transform: none; }
-    .js .deal:not(.is-arrived) .lane .walker { transform: none; }
+    .js .deal:not(.is-arrived) .marionette { transform: none; }
     .petals { display: none; }
   }
 </style>
@@ -379,13 +415,22 @@
   </symbol>
 </svg>
 
-<!-- 1. The arrival: the doli and the baraat walk in from either side -->
+<!-- 1. The kathputli stage: the doli and the baraat as marionettes -->
 <header class="deal" id="top">
+  <div class="pennants" aria-hidden="true"></div>
   <div class="petals" aria-hidden="true"><i style="--x:6%;--d:-1s;--t:9s;--s:12px;--c:#F47A2A"></i><i style="--x:18%;--d:-5s;--t:11s;--s:10px;--c:#F2CD72"></i><i style="--x:31%;--d:-2.5s;--t:8s;--s:13px;--c:#F47A2A"></i><i style="--x:44%;--d:-7s;--t:12s;--s:9px;--c:#FBF3E4"></i><i style="--x:57%;--d:-3.5s;--t:10s;--s:12px;--c:#F2CD72"></i><i style="--x:69%;--d:-0.5s;--t:9.5s;--s:11px;--c:#F47A2A"></i><i style="--x:81%;--d:-6s;--t:11.5s;--s:10px;--c:#F2CD72"></i><i style="--x:93%;--d:-4s;--t:8.5s;--s:13px;--c:#F47A2A"></i><i style="--x:25%;--d:-8.5s;--t:13s;--s:9px;--c:#EC4F9E"></i><i style="--x:75%;--d:-9.5s;--t:12s;--s:9px;--c:#EC4F9E"></i></div>
   <p class="om">॥ शुभ विवाह ॥</p>
   <div class="procession">
-    <div class="lane doli"><div class="walker"><img src="assets/art/doli.webp" alt="The bride's doli, carried by musicians and flower-bearers" width="1600" height="1521"></div></div>
-    <div class="lane baraat"><div class="walker"><img src="assets/art/baraat.webp" alt="The groom's baraat: musicians with horn and drums, and the groom on horseback" width="1600" height="1313"></div></div>
+    <div class="lane doli">
+      <div class="marionette" role="button" tabindex="0" aria-label="The doli puppet. Tap to make it dance.">
+        <div class="rig"><span class="bar" aria-hidden="true"></span><svg class="strings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="22.6" y1="2" x2="12.0" y2="27.4"/><line x1="46.4" y1="2" x2="45.0" y2="26.6"/><line x1="51.1" y1="2" x2="51.5" y2="34.7"/><line x1="70.9" y1="2" x2="79.0" y2="27.4"/></svg><img src="assets/art/doli.webp" alt="The bride's doli, carried by musicians and flower-bearers" width="1600" height="1521"></div>
+      </div>
+    </div>
+    <div class="lane baraat">
+      <div class="marionette" role="button" tabindex="0" aria-label="The baraat puppet. Tap to make it dance.">
+        <div class="rig"><span class="bar" aria-hidden="true"></span><svg class="strings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="28.4" y1="2" x2="20.0" y2="25.8"/><line x1="47.8" y1="2" x2="47.0" y2="30.6"/><line x1="65.8" y1="2" x2="72.0" y2="23.4"/><line x1="75.9" y1="2" x2="86.0" y2="48.4"/></svg><img src="assets/art/baraat.webp" alt="The groom's baraat: musicians with horn and drums, and the groom on horseback" width="1600" height="1313"></div>
+      </div>
+    </div>
   </div>
   <h1 class="after"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">इक्षु <span class="amp">संग</span> अन्विता</span></h1>
   <div class="when after"><span class="chip"><span class="en">Jaipur · 18–20 Feb 2027</span><span class="hi" lang="hi">जयपुर · 18–20 फ़रवरी 2027</span></span><span class="chip b"><span class="en">Jabalpur · 26 Feb 2027</span><span class="hi" lang="hi">जबलपुर · 26 फ़रवरी 2027</span></span></div>
@@ -673,6 +718,18 @@
     setTimeout(() => deal.classList.add('is-arrived', 'is-walking'), 300);
     setTimeout(() => { deal.classList.add('is-revealed'); burst(...centre(deal.querySelector('.procession')), 46); }, 3000);
   }
+  deal.querySelectorAll('.marionette').forEach((m) => {
+    const rig = m.querySelector('.rig');
+    const dance = () => {
+      if (!deal.classList.contains('is-revealed')) return;
+      rig.classList.remove('dance'); void rig.offsetWidth; rig.classList.add('dance');
+      if (navigator.vibrate) navigator.vibrate([10, 60, 10]);
+      burst(...centre(m), 16);
+    };
+    rig.addEventListener('animationend', (e) => { if (e.animationName === 'dance') rig.classList.remove('dance'); });
+    m.addEventListener('click', dance);
+    m.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dance(); } });
+  });
 
   // reveal cards, and walk each procession on as its band comes into view
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
