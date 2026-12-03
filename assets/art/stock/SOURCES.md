@@ -9,4 +9,3 @@ asks for attribution, which is in the site footer (footer credit line). The file
 | elephant.webp | Design elements collection for diwali festival celebration | elephant only, background removed |
 | frame.webp | Flat ram navami invitation template | the border band and corner paisley clusters only, centre made transparent |
 | ../cards/back-red.webp | Hand drawn playing card back design illustration | the red card back cut out of the pair |
-| band-frame.webp | Pack of decorative christmas borders | the first band (pink, trees and dots) built into a card frame with plain corners |
