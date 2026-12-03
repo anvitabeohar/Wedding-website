@@ -102,18 +102,32 @@
   .deal {
     position: relative; overflow: hidden; min-height: 100svh;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-    padding: 60px 0 calc(16px + env(safe-area-inset-bottom)); text-align: center;
+    padding: 78px clamp(12px, 3.6vw, 44px) calc(28px + env(safe-area-inset-bottom)); text-align: center;
     /* bandhani: clusters of small ivory dots on the red ground */
     background:
       radial-gradient(circle, rgba(251,243,228,.22) 0 1.6px, transparent 2.1px) 0 0 / 18px 18px,
       radial-gradient(circle, rgba(251,243,228,.14) 0 1.6px, transparent 2.1px) 9px 9px / 18px 18px;
   }
-  /* mirror-work pennants strung across the top of the stage */
-  .pennants {
-    position: absolute; left: 0; right: 0; top: 0; height: 46px; z-index: 2; pointer-events: none;
-    background: url("assets/art/stock/pennants.svg") 0 0 / 160px 46px repeat-x;
-    filter: drop-shadow(0 3px 0 rgba(0,0,0,.2));
+  /* the stage: a scalloped valance across the top and striped curtains down both sides */
+  .valance {
+    position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 64px; pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 0, var(--tomato) 0 23px, transparent 24px) 0 100% / 48px 24px repeat-x,
+      repeating-linear-gradient(90deg, var(--tomato) 0 24px, var(--hot-pink) 24px 48px) 0 0 / 100% 40px no-repeat;
+    filter: drop-shadow(0 5px 0 rgba(0,0,0,.25));
   }
+  .valance::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px;
+    background: conic-gradient(var(--ink) 25%, var(--cream) 0 50%, var(--ink) 0 75%, var(--cream) 0) 0 0 / 12px 12px;
+  }
+  .curtain {
+    position: absolute; z-index: 2; top: 0; bottom: 0; width: clamp(12px, 3.6vw, 44px); pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.18), transparent 40%, rgba(255,255,255,.1) 60%, rgba(0,0,0,.2)) 0 0 / 100% 100%,
+      repeating-linear-gradient(90deg, var(--tomato) 0 7px, #C9271A 7px 14px);
+  }
+  .curtain.left-side { left: 0; border-right: 3px solid var(--ink); }
+  .curtain.right-side { right: 0; border-left: 3px solid var(--ink); }
   /* the names come first, as on the main site: pill, names, dates */
   .title { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 var(--gutter); }
   .title .eyebrow { border-width: 3px; }
@@ -178,13 +192,6 @@
   .js .deal.is-titled .intro { opacity: 1; transform: none; }
   .js .deal.is-titled h1.intro { transition-delay: .15s; }
   .js .deal.is-titled .dates.intro { transition-delay: .3s; }
-  .cue {
-    position: relative; z-index: 1; margin-top: 6px;
-    color: var(--cream); font-weight: 700; font-size: 14px; text-decoration: none;
-    display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px;
-  }
-  .cue svg { width: 22px; height: 22px; animation: nudge 1s steps(2) infinite; }
-  @keyframes nudge { 50% { translate: 0 5px; } }
 
   /* marigold petals drifting down behind the stage */
   .petals { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -437,7 +444,9 @@
 
 <!-- 1. The kathputli stage: the doli and the baraat as marionettes -->
 <header class="deal" id="top">
-  <div class="pennants" aria-hidden="true"></div>
+  <div class="valance" aria-hidden="true"></div>
+  <div class="curtain left-side" aria-hidden="true"></div>
+  <div class="curtain right-side" aria-hidden="true"></div>
   <div class="petals" aria-hidden="true"><i style="--x:6%;--d:-1s;--t:9s;--s:12px;--c:#F47A2A"></i><i style="--x:18%;--d:-5s;--t:11s;--s:10px;--c:#F2CD72"></i><i style="--x:31%;--d:-2.5s;--t:8s;--s:13px;--c:#F47A2A"></i><i style="--x:44%;--d:-7s;--t:12s;--s:9px;--c:#FBF3E4"></i><i style="--x:57%;--d:-3.5s;--t:10s;--s:12px;--c:#F2CD72"></i><i style="--x:69%;--d:-0.5s;--t:9.5s;--s:11px;--c:#F47A2A"></i><i style="--x:81%;--d:-6s;--t:11.5s;--s:10px;--c:#F2CD72"></i><i style="--x:93%;--d:-4s;--t:8.5s;--s:13px;--c:#F47A2A"></i><i style="--x:25%;--d:-8.5s;--t:13s;--s:9px;--c:#EC4F9E"></i><i style="--x:75%;--d:-9.5s;--t:12s;--s:9px;--c:#EC4F9E"></i></div>
   <div class="title">
     <span class="eyebrow intro"><span class="en">We're getting married</span><span class="hi" lang="hi">॥ शुभ विवाह ॥</span></span>
@@ -456,9 +465,6 @@
       </div>
     </div>
   </div>
-  <a class="cue" href="#invite"><span class="en">Open the invitation</span><span class="hi" lang="hi">निमंत्रण खोलें</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-  </a>
 </header>
 <div class="confetti" aria-hidden="true"></div>
 
