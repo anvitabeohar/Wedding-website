@@ -280,6 +280,9 @@
   .act.is-flipped .flip { transform: rotateY(180deg); }
   .act .face { position: absolute; inset: 0; min-height: 0; margin: 0; max-width: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .act .face.back { transform: rotateY(180deg); }
+  /* event cards: the woven band border (Freepik "Pack of decorative christmas borders", first band) */
+  .act .face::after { border-width: var(--bw, 30px); border-image: url("../assets/art/stock/band-frame.webp") 225 round; }
+  .act .face { border-color: #8E0F3C; }
   /* the illustration sits straight on the card, as large as it fits, no window around it */
   .act .front .arch { width: min(92%, 360px); height: min(60%, 470px); background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
   .act .front .arch img { inset: 0; width: 100%; height: 100%; object-position: center; }
@@ -657,7 +660,7 @@
 <footer>
   <p class="love"><span class="en">With love</span><span class="hi" lang="hi">सप्रेम</span></p>
   <p><span class="en">Ekshu &amp; Anvita · Jaipur 18–20 February · Jabalpur 26 February 2027</span><span class="hi" lang="hi">इक्षु संग अन्विता · जयपुर 18–20 फ़रवरी · जबलपुर 26 फ़रवरी 2027</span></p>
-  <p class="credit"><span class="en">Ganesh, elephant, card border and card back artwork: Freepik</span><span class="hi" lang="hi">गणेश, हाथी, कार्ड बॉर्डर और कार्ड के पीछे के चित्र: Freepik</span></p>
+  <p class="credit"><span class="en">Ganesh, elephant and card border artwork: Freepik</span><span class="hi" lang="hi">गणेश, हाथी और कार्ड बॉर्डर के चित्र: Freepik</span></p>
 </footer>
 
 <div class="langswitch" role="group" aria-label="Language">
