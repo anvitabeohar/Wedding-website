@@ -1,8 +1,8 @@
 # Wedding-website
 Ekshu and Anvita
 
-## Version 2: "A wedding invitation in playing cards" (branch `claude/design-v2`)
-The invitation as a hand of playing cards on a red card table, after a royal-court card stationery reference.
+## Version 2: "A kathputli wedding invitation" (branch `claude/design-v2`)
+The doli and the baraat arrive as kathputli marionettes on a royal-blue stage; the invitation and each event follow as framed cards, in English and Hindi.
 
 1. **Opening**: curtains part on a lit marquee sign with the names.
 2. **The arrival**: the doli and baraat walk on from opposite wings, each on its own stage, at the same scale.

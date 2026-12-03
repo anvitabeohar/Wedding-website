@@ -74,8 +74,7 @@
   .section-head h2 { margin: 12px 0 0; font-size: clamp(36px, 10vw, 58px); line-height: 1; color: var(--cream); text-shadow: var(--x-ink); }
   .section-head p { margin: 8px auto 0; max-width: 32ch; opacity: .9; }
   /* a row of suits between sections */
-  .suits { display: flex; justify-content: center; gap: 18px; padding: 26px 0; font-size: 20px; line-height: 1; color: var(--sunshine); }
-  .suits span:nth-child(odd) { color: var(--cream); }
+  .spacer { height: 52px; }
   /* the two cities and their dates, set as type: city in spaced capitals, dates below, a gold rule between */
   .dates { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 14px; row-gap: 6px; padding: 0 var(--gutter); --d-city: var(--sunshine); --d-text: var(--cream); --d-rule: var(--sunshine); }
   .dates .city { display: flex; flex-direction: column; gap: 3px; }
@@ -498,7 +497,7 @@
       </div>
     </article>
   </section>
-  <div class="suits" aria-hidden="true"><span>♥</span><span>♦</span><span>♣</span><span>♠</span></div>
+  <div class="spacer" aria-hidden="true"></div>
 
   <!-- Save the date -->
   <section class="savedate" id="savedate" aria-label="Save the date">
@@ -515,7 +514,7 @@
       </a>
     </article>
   </section>
-  <div class="suits" aria-hidden="true"><span>♥</span><span>♦</span><span>♣</span><span>♠</span></div>
+  <div class="spacer" aria-hidden="true"></div>
 
   <!-- The celebrations: one playing card each, the date and a suit in the corners -->
   <section class="programme" id="programme" aria-labelledby="programme-title">
@@ -631,7 +630,7 @@
       </article>
     </div>
   </section>
-  <div class="suits" aria-hidden="true"><span>♥</span><span>♦</span><span>♣</span><span>♠</span></div>
+  <div class="spacer" aria-hidden="true"></div>
 
   <!-- The venues -->
   <section class="venue" id="venue" aria-labelledby="venue-title">
@@ -677,7 +676,7 @@
 
 <nav class="dock" aria-label="Sections">
   <a href="#invite" data-sec="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="en">Invite</span><span class="hi" lang="hi">निमंत्रण</span></a>
-  <a href="#programme" data-sec="programme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="12" height="17" rx="2"/><path d="M9 6h1M14 17h1" stroke-linecap="round"/><path d="M19 7v13a1 1 0 0 1-1 1H9"/></svg><span class="en">Events</span><span class="hi" lang="hi">कार्यक्रम</span></a>
+  <a href="#programme" data-sec="programme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg><span class="en">Events</span><span class="hi" lang="hi">कार्यक्रम</span></a>
   <a href="#venue" data-sec="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="en">Venue</span><span class="hi" lang="hi">स्थल</span></a>
   <a href="assets/v2/ekshu-anvita.ics" download="ekshu-anvita-wedding.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="en">Save</span><span class="hi" lang="hi">सहेजें</span></a>
 </nav>
