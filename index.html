@@ -183,7 +183,7 @@
     90% { transform: translateY(-6px) rotate(2deg); } 100% { transform: none; }
   }
   @media (min-width: 900px) {
-    .procession { grid-template-columns: 1.05fr 1.22fr; gap: 0; max-width: 1100px; margin: 0 auto; --fig: min(38svh, 320px); align-items: end; }
+    .procession { grid-template-columns: 1.05fr 1.22fr; gap: 0; margin: 0 auto; --fig: min(calc((100svh - 300px) / 1.24), calc((100vw - 160px) / 2.4), 560px); max-width: calc(var(--fig) * 2.45 + 80px); align-items: end; }
     .lane.doli { justify-content: flex-end; }
     .lane.baraat { justify-content: flex-start; }
   }
@@ -317,18 +317,18 @@
   .pcard.card-date {
     --cw: min(calc(100vw - 32px), 440px);
     min-height: 0; aspect-ratio: 2000 / 1600; width: var(--cw); container-type: inline-size;
-    padding: calc(var(--cw) * .17) calc(var(--cw) * .11) calc(var(--cw) * .07); justify-content: center; gap: calc(var(--cw) * .06);
+    padding: calc(var(--cw) * .17) calc(var(--cw) * .11) calc(var(--cw) * .07); justify-content: center; gap: calc(var(--cw) * .055);
     background: #FDF4E4 url("assets/art/cards/countdown-wide-arch.webp") center / 100% 100% no-repeat;
   }
   .pcard.card-date::after { content: none; }
   @media (min-width: 900px) { .pcard.card-date { height: auto; } .pcard.card-cover { --cw: 380px; height: auto; } }
-  .pcard.card-date .names { margin: 0; font-size: 7cqw; line-height: 1.1; }
-  .pcard.card-date dl { margin: 0; gap: 1cqw 4cqw; max-width: none; }
-  .pcard.card-date dt { font-size: 2.8cqw; }
-  .pcard.card-date dd { font-size: 4cqw; margin-top: .4cqw; }
+  .pcard.card-date .names { margin: 0; font-size: 9.5cqw; line-height: 1.1; }
+  .pcard.card-date dl { margin: 0; gap: 1cqw 6cqw; max-width: none; }
+  .pcard.card-date dt { font-size: 3.5cqw; }
+  .pcard.card-date dd { font-size: 4.9cqw; margin-top: .6cqw; white-space: nowrap; }
   .pcard.card-date .count { margin: 0; padding: 0; border: 0; gap: 2cqw; }
-  .pcard.card-date .count b { font-size: 9cqw; }
-  .pcard.card-date .count span { font-size: 4cqw; }
+  .pcard.card-date .count b { font-size: 15cqw; line-height: 1; }
+  .pcard.card-date .count span { font-size: 5.6cqw; }
   .pcard.card-date .btn { margin: 0; min-height: 40px; padding: 1.6cqw 4.5cqw; font-size: 3.8cqw; white-space: nowrap; }
   .pcard.card-date .btn svg { width: 4.4cqw; height: 4.4cqw; }
   .card-date .script { font-size: clamp(46px, 14vw, 60px); }
@@ -606,7 +606,6 @@
   <!-- The celebrations: one playing card each, the date and a suit in the corners -->
   <section class="programme" id="programme" aria-labelledby="programme-title">
     <header class="section-head">
-      <span class="eyebrow"><span class="en">The programme</span><span class="hi" lang="hi">कार्यक्रम</span></span>
       <h2 class="display" id="programme-title"><span class="en">The celebrations</span><span class="hi" lang="hi">मांगलिक कार्यक्रम</span></h2>
       <p><span class="en">Three days in Jaipur, and one in Jabalpur.</span><span class="hi" lang="hi">तीन दिन जयपुर में, और एक दिन जबलपुर में।</span></p>
     </header>
@@ -690,8 +689,8 @@
       </article>
       <article class="act" style="--c:var(--tangerine); --suit:var(--tomato)" aria-label="Reception in Jabalpur" role="button" tabindex="0" aria-pressed="false" data-reveal>
         <div class="flip">
-          <div class="pcard face front framed">
-            <div class="arch window"><div class="burst" aria-hidden="true"></div><img class="elephant" src="assets/art/stock/elephant.webp" alt="A decorated elephant" width="830" height="549" loading="lazy"><span class="city"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></div>
+          <div class="pcard face front designed">
+            <img class="card-art" src="assets/art/cards/jabalpur-card.webp" alt="The bride and groom side by side, she in a rani-pink lehenga, he in an orange angrakha, in an arch" width="900" height="1600" loading="lazy">
             <div class="front-text"><h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3><p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p></div>
           </div>
           <div class="pcard face back">
