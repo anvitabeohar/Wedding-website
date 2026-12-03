@@ -87,82 +87,46 @@
   .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
   .btn svg { width: 18px; height: 18px; }
 
-  /* ================= 1. The deal =================
-     A face-down deck shuffles, the King and the Queen are dealt to either side and flip
-     face up, and hearts and marigold petals burst. Tap a card to flip it; "Deal again" replays. */
+  /* ================= 1. The arrival =================
+     The doli walks in from the left and the baraat from the right, at the same scale and
+     frame by frame; when they arrive, hearts and petals burst and the names appear. */
   .deal {
     position: relative; overflow: hidden; min-height: 100svh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-    padding: 60px var(--gutter) 96px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    padding: 58px 0 96px; text-align: center;
   }
   .deal .om { margin: 0; font: 400 18px/1.3 "Rozha One", serif; color: var(--sunshine); position: relative; z-index: 1; }
-  .hand { --W: min(92vw, 460px); --w: min(44vw, 220px); position: relative; z-index: 1; width: var(--W); height: calc(var(--w) * 1.4 + 26px); }
-  .court, .spare { position: absolute; top: 10px; width: var(--w); aspect-ratio: 5 / 7; perspective: 900px; }
-  .court { cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; transition: transform .85s var(--ease-out); }
-  .court:focus-visible .side { outline: 3px solid var(--sunshine); outline-offset: 3px; }
-  .court.king { left: 4%; --rot: -9deg; --dx: calc((var(--W) - var(--w)) / 2 - var(--W) * .04); }
-  .court.queen { right: 4%; --rot: 9deg; --dx: calc(-1 * ((var(--W) - var(--w)) / 2 - var(--W) * .04)); z-index: 1; }
-  .court { transform: rotate(var(--rot)); }
-  .js .deal:not(.is-dealt) .court { transform: translateX(var(--dx)) rotate(calc(var(--rot) / 4)); }
-  .spare { left: calc((var(--W) - var(--w)) / 2); transition: transform .9s cubic-bezier(.5,0,.75,0), opacity .9s; }
-  .spare.a { rotate: -4deg; } .spare.b { rotate: 5deg; z-index: 2; }
-  .deal.is-dealt .spare.a { transform: translate(-30vw, -110vh) rotate(-80deg); opacity: 0; }
-  .deal.is-dealt .spare.b { transform: translate(30vw, -110vh) rotate(90deg); opacity: 0; }
-  /* the shuffle: the halves of the deck fan out to the sides and riffle back, twice */
-  .deal.is-shuffling .court.king { animation: riffleK .9s ease-in-out 2; }
-  .deal.is-shuffling .court.queen { animation: riffleQ .9s ease-in-out 2; }
-  .deal.is-shuffling .spare.a { animation: riffleA .9s ease-in-out 2; }
-  .deal.is-shuffling .spare.b { animation: riffleB .9s ease-in-out 2; }
-  @keyframes riffleK { 50% { transform: translateX(calc(var(--dx) - 24vw)) translateY(8px) rotate(-14deg); } }
-  @keyframes riffleQ { 50% { transform: translateX(calc(var(--dx) + 24vw)) translateY(8px) rotate(14deg); } }
-  @keyframes riffleA { 50% { transform: translateX(-14vw) translateY(-6px) rotate(-8deg); } }
-  @keyframes riffleB { 50% { transform: translateX(14vw) translateY(-6px) rotate(8deg); } }
+  .procession { position: relative; z-index: 1; width: 100%; display: grid; gap: 6px; --fig: min(29svh, 62vw, 260px); }
+  .lane { position: relative; display: flex; padding: 0 var(--gutter) 10px; }
+  .lane.doli { justify-content: flex-start; }
+  .lane.baraat { justify-content: flex-end; }
+  /* same scale: a front musician spans ~60% of each image, so both get the same height */
+  .lane .walker { position: relative; z-index: 1; height: var(--fig); }
+  .lane img { height: 100%; width: auto; max-width: none; }
+  /* the ground they walk on: a gold line with a row of cream dots */
+  .lane::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
+    border-top: 3px solid var(--sunshine);
+    background: radial-gradient(circle, var(--cream) 0 3px, transparent 3.5px) 0 60% / 18px 12px repeat-x;
+  }
+  .js .lane .walker { transition: transform 2.6s steps(26); }
+  .js .deal:not(.is-arrived) .lane.doli .walker { transform: translateX(-110vw); }
+  .js .deal:not(.is-arrived) .lane.baraat .walker { transform: translateX(110vw); }
+  .deal.is-walking .lane img { animation: bob .3s linear 9; }
+  @keyframes bob { 0%, 49% { translate: 0 0; rotate: -1deg; } 50%, 100% { translate: 0 -6px; rotate: 1deg; } }
+  @media (min-width: 900px) {
+    .procession { grid-template-columns: 1.05fr 1.22fr; gap: 0; max-width: 1100px; margin: 0 auto; --fig: min(42svh, 340px); align-items: end; }
+    .lane.doli { justify-content: flex-end; }
+    .lane.baraat { justify-content: flex-start; }
+  }
 
-  /* the two faces of a card */
-  .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--ease-out); transform: rotateY(180deg); }
-  .court.is-up .flip { transform: none; }
-  .side {
-    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    background: var(--cream); border: 3px solid var(--ink); border-radius: 14px;
-    box-shadow: 6px 8px 0 rgba(0,0,0,.35); padding: 9%;
-  }
-  .side.back {
-    transform: rotateY(180deg); padding: 0; overflow: hidden;
-    background: #EE5A45 url("assets/art/cards/back-red.webp") center / cover no-repeat;
-  }
-  .spare .side.back { transform: none; }
-  .court .idx {
-    position: absolute; display: flex; flex-direction: column; align-items: center;
-    font: 400 calc(var(--w) * .11)/1 "Rozha One", serif; color: var(--tomato);
-  }
-  .court .idx b { font-weight: 400; }
-  .court .idx i { font-style: normal; font-size: .8em; }
-  .court .idx.tl { top: 6px; left: 8px; }
-  .court .idx.br { bottom: 6px; right: 8px; rotate: 180deg; }
-  .court .face {
-    position: relative; height: 100%; border-radius: 8px; overflow: hidden;
-    border: 2px solid var(--ink); box-shadow: inset 0 0 0 4px var(--sunshine);
-    display: grid; grid-template-rows: 1fr 1fr;
-  }
-  .court .half { position: relative; overflow: hidden; background: var(--mint); }
-  .court.queen .half { background: var(--sky); }
-  .court .half img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; scale: -1 1; }
-  .court .half.bottom { rotate: 180deg; }
-  .court .name {
-    position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 1; white-space: nowrap;
-    font: 400 calc(var(--w) * .1)/1 "Rozha One", serif; color: var(--ink);
-    background: var(--sunshine); border: 2px solid var(--ink); border-radius: 999px; padding: 5px 12px 3px;
-  }
-  .court.wiggle { animation: wiggle .5s ease-in-out; }
-  @keyframes wiggle { 30% { transform: rotate(calc(var(--rot) * -1)) scale(1.05); } 60% { transform: rotate(calc(var(--rot) * 1.6)); } }
-
-  .deal h1 { margin: 0; position: relative; z-index: 1; font: 400 clamp(46px, 14vw, 72px)/1 "Pinyon Script", cursive; color: var(--cream); text-shadow: 2px 2px 0 var(--table-dark); }
+  .deal h1 { margin: 6px 0 0; position: relative; z-index: 1; font: 400 clamp(46px, 14vw, 72px)/1 "Pinyon Script", cursive; color: var(--cream); text-shadow: 2px 2px 0 var(--table-dark); }
   .deal h1 .hi { font-family: "Rozha One", serif; font-size: .7em; }
   .deal h1 .amp { color: var(--sunshine); display: inline-block; }
+  .deal h1 .hi .amp { margin: 0 .22em; }
   .deal.is-revealed h1 .amp { animation: beat 1.2s ease-in-out 1.2s infinite; }
   @keyframes beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1.05); } 45% { transform: scale(1.2); } }
-  .deal .when { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; position: relative; z-index: 1; }
-  .btn.small { min-height: 40px; padding: 8px 14px; font-size: 13px; }
+  .deal .when { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; position: relative; z-index: 1; padding: 0 var(--gutter); }
   .js .deal .after { opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .6s var(--ease-out), transform .6s cubic-bezier(.3,1.6,.5,1); }
   .js .deal.is-revealed .after { opacity: 1; transform: none; }
   .js .deal.is-revealed .after:nth-of-type(2) { transition-delay: .12s; }
@@ -256,31 +220,6 @@
   .card-bless .pair + .line, .card-bless .line + .line { margin-top: 8px; }
   .card-bless .flourish { margin: 5px auto; }
   .card-bless .line { font-size: 14.5px; line-height: 1.45; }
-
-  /* ================= 2. The arrival ================= */
-  .arrival { background: var(--stage); color: var(--cream); padding: 22px 0 40px; border-block: 4px solid var(--ink); }
-  .bands { display: grid; gap: 8px; margin-top: 18px; --fig: min(76vw, 300px); }
-  .band { position: relative; overflow: hidden; padding: 10px var(--gutter) 0; display: flex; justify-content: center; }
-  /* same scale: a front musician spans ~60% of each image, so both get the same height */
-  .band .walker { position: relative; z-index: 1; height: var(--fig); margin-bottom: 18px; }
-  .band img { height: 100%; width: auto; max-width: none; }
-  .floor {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 52px;
-    background:
-      radial-gradient(circle, var(--cream) 0 4px, transparent 4.5px) 0 22px / 26px 26px repeat-x,
-      linear-gradient(var(--tomato) 0 0) 0 14px / 100% 100% no-repeat,
-      radial-gradient(circle at 50% 100%, var(--tomato) 0 13px, transparent 13.5px) 0 0 / 26px 14px repeat-x;
-    border-bottom: 8px solid var(--sunshine);
-  }
-  .js .band .walker { transition: transform 2.4s steps(24); }
-  .js .band.doli .walker { transform: translateX(-120vw); }
-  .js .band.baraat .walker { transform: translateX(120vw); }
-  .js .band.is-in .walker { transform: none; }
-  .band.is-in img { animation: bob .3s linear 8; }
-  @keyframes bob { 0%, 49% { translate: 0 0; rotate: -1deg; } 50%, 100% { translate: 0 -6px; rotate: 1deg; } }
-  @media (min-width: 900px) {
-    .bands { grid-template-columns: 1.05fr 1.22fr; gap: 0; --fig: 340px; max-width: 1100px; margin-inline: auto; }
-  }
 
   /* ================= 3. Save the date ================= */
   .savedate { padding: 0 var(--gutter); }
@@ -416,14 +355,14 @@
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .js [data-reveal], .js .band .walker, .js .deal .after { opacity: 1; transform: none; }
+    .js [data-reveal], .js .deal .after { opacity: 1; transform: none; }
     .act .flip { transform-style: flat; }
     .act .face.back { transform: none; visibility: hidden; }
     .act.is-flipped .face.back { visibility: visible; }
     .act.is-flipped .face.front { visibility: hidden; }
     .act.is-flipped .flip { transform: none; }
-    .js .deal:not(.is-dealt) .court { transform: rotate(var(--rot)); }
-    .spare, .petals { display: none; }
+    .js .deal:not(.is-arrived) .lane .walker { transform: none; }
+    .petals { display: none; }
   }
 </style>
 </head>
@@ -440,41 +379,13 @@
   </symbol>
 </svg>
 
-<!-- 1. The deal: a deck shuffles, the King and the Queen are dealt and flip face up -->
+<!-- 1. The arrival: the doli and the baraat walk in from either side -->
 <header class="deal" id="top">
   <div class="petals" aria-hidden="true"><i style="--x:6%;--d:-1s;--t:9s;--s:12px;--c:#F47A2A"></i><i style="--x:18%;--d:-5s;--t:11s;--s:10px;--c:#F2CD72"></i><i style="--x:31%;--d:-2.5s;--t:8s;--s:13px;--c:#F47A2A"></i><i style="--x:44%;--d:-7s;--t:12s;--s:9px;--c:#FBF3E4"></i><i style="--x:57%;--d:-3.5s;--t:10s;--s:12px;--c:#F2CD72"></i><i style="--x:69%;--d:-0.5s;--t:9.5s;--s:11px;--c:#F47A2A"></i><i style="--x:81%;--d:-6s;--t:11.5s;--s:10px;--c:#F2CD72"></i><i style="--x:93%;--d:-4s;--t:8.5s;--s:13px;--c:#F47A2A"></i><i style="--x:25%;--d:-8.5s;--t:13s;--s:9px;--c:#EC4F9E"></i><i style="--x:75%;--d:-9.5s;--t:12s;--s:9px;--c:#EC4F9E"></i></div>
   <p class="om">॥ शुभ विवाह ॥</p>
-  <div class="hand">
-    <div class="court king" role="button" tabindex="0" aria-label="The King of hearts: Ekshu. Tap to flip.">
-      <div class="flip">
-        <div class="side front">
-          <span class="idx tl" aria-hidden="true"><b>K</b><i>♥</i></span>
-          <div class="face" aria-hidden="true">
-            <div class="half"><img src="assets/art/cards/king.webp" alt="" width="520" height="540"></div>
-            <div class="half bottom"><img src="assets/art/cards/king.webp" alt="" width="520" height="540"></div>
-          </div>
-          <span class="name" aria-hidden="true"><span class="en">Ekshu</span><span class="hi" lang="hi">इक्षु</span></span>
-          <span class="idx br" aria-hidden="true"><b>K</b><i>♥</i></span>
-        </div>
-        <div class="side back" aria-hidden="true"></div>
-      </div>
-    </div>
-    <div class="court queen" role="button" tabindex="0" aria-label="The Queen of hearts: Anvita. Tap to flip.">
-      <div class="flip">
-        <div class="side front">
-          <span class="idx tl" aria-hidden="true"><b>Q</b><i>♥</i></span>
-          <div class="face" aria-hidden="true">
-            <div class="half"><img src="assets/art/cards/queen.webp" alt="" width="340" height="530"></div>
-            <div class="half bottom"><img src="assets/art/cards/queen.webp" alt="" width="340" height="530"></div>
-          </div>
-          <span class="name" aria-hidden="true"><span class="en">Anvita</span><span class="hi" lang="hi">अन्विता</span></span>
-          <span class="idx br" aria-hidden="true"><b>Q</b><i>♥</i></span>
-        </div>
-        <div class="side back" aria-hidden="true"></div>
-      </div>
-    </div>
-    <div class="spare a" aria-hidden="true"><div class="side back"></div></div>
-    <div class="spare b" aria-hidden="true"><div class="side back"></div></div>
+  <div class="procession">
+    <div class="lane doli"><div class="walker"><img src="assets/art/doli.webp" alt="The bride's doli, carried by musicians and flower-bearers" width="1600" height="1521"></div></div>
+    <div class="lane baraat"><div class="walker"><img src="assets/art/baraat.webp" alt="The groom's baraat: musicians with horn and drums, and the groom on horseback" width="1600" height="1313"></div></div>
   </div>
   <h1 class="after"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">इक्षु <span class="amp">संग</span> अन्विता</span></h1>
   <div class="when after"><span class="chip"><span class="en">Jaipur · 18–20 Feb 2027</span><span class="hi" lang="hi">जयपुर · 18–20 फ़रवरी 2027</span></span><span class="chip b"><span class="en">Jabalpur · 26 Feb 2027</span><span class="hi" lang="hi">जबलपुर · 26 फ़रवरी 2027</span></span></div>
@@ -531,15 +442,6 @@
       <p class="family">रुमित श्रीवास्तव<br>अर्पिता ब्योहार श्रीवास्तव</p>
       </div>
     </article>
-  </section>
-  <div class="suits" aria-hidden="true"><span>♥</span><span>♦</span><span>♣</span><span>♠</span></div>
-
-  <!-- The arrival: the doli and the baraat -->
-  <section class="arrival" id="arrival" aria-label="The doli and the baraat">
-    <div class="bands">
-      <div class="band doli"><div class="walker"><img src="assets/art/doli.webp" alt="The bride's doli, carried by musicians and flower-bearers" width="1600" height="1521"></div><div class="floor" aria-hidden="true"></div></div>
-      <div class="band baraat"><div class="walker"><img src="assets/art/baraat.webp" alt="The groom's baraat: musicians with horn and drums, and the groom on horseback" width="1600" height="1313"></div><div class="floor" aria-hidden="true"></div></div>
-    </div>
   </section>
   <div class="suits" aria-hidden="true"><span>♥</span><span>♦</span><span>♣</span><span>♠</span></div>
 
@@ -744,9 +646,8 @@
   setLang(fromLink === 'hi' || fromLink === 'en' ? fromLink : savedLang === 'hi' ? 'hi' : 'en', false);
   langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
 
-  // 1. the deal: shuffle, deal, flip, burst; tap a card to flip it; "Deal again" replays
+  // 1. the arrival: the doli and the baraat walk in, then hearts and petals burst
   const deal = document.querySelector('.deal');
-  const courts = [...deal.querySelectorAll('.court')];
   const confetti = document.querySelector('.confetti');
   const COLORS = ['#E8341C', '#EC4F9E', '#F47A2A', '#F2CD72', '#FBF3E4'];
   const burst = (x, y, n) => {
@@ -767,37 +668,17 @@
     }
   };
   const centre = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  let timers = [];
-  const play = () => {
-    timers.forEach(clearTimeout); timers = [];
-    deal.classList.remove('is-dealt', 'is-shuffling', 'is-revealed');
-    courts.forEach((c) => c.classList.remove('is-up'));
-    if (reduced) { deal.classList.add('is-dealt', 'is-revealed'); courts.forEach((c) => c.classList.add('is-up')); return; }
-    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-    at(350, () => deal.classList.add('is-shuffling'));
-    at(2200, () => { deal.classList.remove('is-shuffling'); deal.classList.add('is-dealt'); });
-    at(2900, () => courts[0].classList.add('is-up'));
-    at(3150, () => courts[1].classList.add('is-up'));
-    at(3500, () => { deal.classList.add('is-revealed'); burst(...centre(deal.querySelector('.hand')), 46); });
-  };
-  play();
-  courts.forEach((c) => {
-    const tap = () => {
-      if (!deal.classList.contains('is-dealt')) return;
-      c.classList.toggle('is-up');
-      c.classList.remove('wiggle'); void c.offsetWidth; c.classList.add('wiggle');
-      if (navigator.vibrate) navigator.vibrate(12);
-      if (c.classList.contains('is-up')) burst(...centre(c), 18);
-    };
-    c.addEventListener('click', tap);
-    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
-  });
+  if (reduced) deal.classList.add('is-arrived', 'is-revealed');
+  else {
+    setTimeout(() => deal.classList.add('is-arrived', 'is-walking'), 300);
+    setTimeout(() => { deal.classList.add('is-revealed'); burst(...centre(deal.querySelector('.procession')), 46); }, 3000);
+  }
 
   // reveal cards, and walk each procession on as its band comes into view
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
   }), { threshold: 0.25 });
-  document.querySelectorAll('[data-reveal], .band').forEach((el) => io.observe(el));
+  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
   // event cards flip between the illustration and the details
   document.querySelectorAll('.act').forEach((card) => {
