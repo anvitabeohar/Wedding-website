@@ -14,4 +14,5 @@ git show "$SRC:index.html" | sed \
   -e 's#src="assets/#src="../assets/#g' \
   -e 's#href="assets/#href="../assets/#g' \
   -e 's#url("assets/#url("../assets/#g' > groom/index.html
+mkdir -p assets/v2 && git show "$SRC:assets/v2/og-groom.jpg" > assets/v2/og-groom.jpg   # its link preview
 echo "groom copied from $(git rev-parse --short "$SRC"). Commit and push main to publish."
