@@ -92,7 +92,7 @@
   .dates .sep::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; background: var(--d-rule); transform: translate(-50%, -50%) rotate(45deg); }
   .dates .year { grid-column: 1 / -1; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .5em; padding-left: .5em; color: var(--d-city); }
   html[lang="hi"] .dates .where { letter-spacing: .04em; font-size: 14px; }
-  .dates.on-card { --d-city: var(--stage); --d-text: var(--stage); --d-rule: var(--tomato); padding: 0; column-gap: 10px; width: 100%; }
+  .dates.on-card { --d-city: var(--ink); --d-text: var(--ink); --d-rule: var(--tomato); padding: 0; column-gap: 10px; width: 100%; }
   .dates.on-card .days { font-size: clamp(14px, 4.4vw, 20px); }
   .dates.on-card .where { letter-spacing: .16em; }
   .btn {
@@ -228,7 +228,7 @@
     min-height: calc(100svh - 112px);
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
     padding: 46px 44px 46px;
-    background: var(--cream); color: var(--stage);
+    background: var(--cream); color: var(--ink);
     border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 8px 0 rgba(0,0,0,.35);
   }
   /* the family's geometric frame (pink, green triangles, gold diamonds, blue corners), 9-slice so it fits any card height */
@@ -243,7 +243,7 @@
   .flourish { width: 132px; height: 24px; margin: 12px auto; color: var(--c); flex: none; }
   .pcard .flourish { color: var(--tomato); }
   .script { font-family: "Wedding Names", "Wedding Deva", "Rozha One", serif; font-weight: 400; color: var(--tomato); line-height: 1.05; }
-  .pcard .small { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--stage); line-height: 1.6; }
+  .pcard .small { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); line-height: 1.6; }
   .pcard .day { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--suit); }
   .pcard .arch {
     position: relative; width: min(78%, 270px); height: clamp(150px, 30svh, 260px); margin-top: 0; flex: none;
@@ -266,8 +266,8 @@
 
   /* the invitation: cover and blessings */
   .invite { padding: 10px var(--gutter) 0; display: grid; gap: 26px; }
-  .card-cover .om { font: 400 22px/1.3 "Wedding Deva", "Rozha One", serif; color: var(--stage); }
-  .card-cover .shloka { margin-top: 4px; max-width: 30ch; font: 400 14px/1.5 "Wedding Deva", "Rozha One", serif; color: var(--stage); }
+  .card-cover .om { font: 400 22px/1.3 "Wedding Deva", "Rozha One", serif; color: var(--ink); }
+  .card-cover .shloka { margin-top: 4px; max-width: 30ch; font: 400 14px/1.5 "Wedding Deva", "Rozha One", serif; color: var(--ink); }
   .card-cover .ganesh { width: auto; height: 66px; margin: 6px auto 0; display: block; }
   .card-cover .flourish { margin: 6px auto; }
   .card-cover .couple { font-size: clamp(52px, 15.5vw, 72px); margin-top: 2px; }
@@ -335,7 +335,7 @@
   .card-date .script { font-size: clamp(46px, 14vw, 60px); }
   .card-date .names { margin-top: 0; font: 400 26px/1.2 "Wedding Deva", "Rozha One", serif; }
   .card-date dl { margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 320px; }
-  .card-date dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--stage); }
+  .card-date dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
   .card-date dd { margin: 2px 0 0; font-weight: 700; font-size: 15px; line-height: 1.3; }
   .count { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--ink); width: 100%; max-width: 320px; }
   .count b { font: 400 44px/1 "Wedding Deva", "Rozha One", serif; color: var(--tomato); text-shadow: none; font-variant-numeric: tabular-nums; }
@@ -381,18 +381,18 @@
   .act .arch.window .city { top: 22%; }
   /* the back: details between the bands */
   .act .face.back { justify-content: center; padding: 15% 9% 15%; }
-  .act .hint { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--stage); opacity: .85; }
+  .act .hint { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--ink); opacity: .85; }
   .act .front .hint { animation: nudgeHint 2.4s ease-in-out infinite; }
   @keyframes nudgeHint { 0%, 70%, 100% { transform: none; } 80% { transform: rotate(-3deg); } 90% { transform: rotate(3deg); } }
   .act .name { font-size: clamp(50px, 15vw, 62px); margin-top: 2px; line-height: 1; }
   .act .name.name-back { font-size: clamp(40px, 12vw, 50px); }
-  .act .blurb { max-width: 30ch; margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--stage); font-style: italic; }
+  .act .blurb { max-width: 30ch; margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--ink); font-style: italic; }
   .act .blurb .hi { font-style: normal; }
   .act .details { margin-top: 10px; display: grid; gap: 2px; line-height: 1.4; font-size: 16px; }
-  .act .details .date { font-weight: 700; font-size: 18px; color: var(--stage); }
-  .act .details p:last-child { color: var(--stage); font-weight: 600; }
+  .act .details .date { font-weight: 700; font-size: 18px; color: var(--ink); }
+  .act .details p:last-child { color: var(--ink); font-weight: 600; }
   .act .also { margin-top: 10px; padding-top: 8px; border-top: 2px dotted var(--c); font-size: 14px; line-height: 1.4; max-width: 26ch; text-wrap: balance; }
-  .act .also b { color: var(--stage); }
+  .act .also b { color: var(--ink); }
   .act .dress { margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; padding: 5px 12px; border-radius: 999px; background: var(--tangerine); color: var(--ink); border: 2px solid var(--ink); }
   .act .dress b { font-weight: 700; }
   html[lang="hi"] .act .name { font-size: clamp(44px, 13vw, 54px); }
@@ -402,7 +402,7 @@
   .venue .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 640px; margin: 18px auto 0; align-items: stretch; }
   .venue .card {
     display: flex; flex-direction: column; text-align: center;
-    background: var(--cream); color: var(--stage); border: 3px solid var(--ink); border-radius: 16px; overflow: hidden;
+    background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 16px; overflow: hidden;
     box-shadow: 4px 6px 0 rgba(0,0,0,.35);
   }
   /* a blue arch window with the city in it */
@@ -413,7 +413,7 @@
   }
   .venue .arch span { font: 400 clamp(20px, 6.2vw, 30px)/1 "Wedding Deva", "Rozha One", serif; color: var(--sunshine); text-shadow: 2px 2px 0 var(--ink); padding-bottom: 12%; }
   .venue .info { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 12px 10px 14px; border-top: 3px solid var(--sunshine); margin: 0 12px; }
-  .venue h3 { margin: 0; font-size: clamp(19px, 5.4vw, 26px); line-height: 1.1; color: var(--stage); }
+  .venue h3 { margin: 0; font-size: clamp(19px, 5.4vw, 26px); line-height: 1.1; color: var(--ink); }
   .venue .when { margin: 8px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tomato); }
   html[lang="hi"] .venue .when { letter-spacing: .02em; font-size: 14px; }
   .venue .what { margin: 4px 0 12px; font-size: 13.5px; line-height: 1.4; text-wrap: balance; }
