@@ -102,7 +102,7 @@
   .deal {
     position: relative; overflow: hidden; min-height: 100svh;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-    padding: 70px 0 96px; text-align: center;
+    padding: 60px 0 calc(16px + env(safe-area-inset-bottom)); text-align: center;
     /* bandhani: clusters of small ivory dots on the red ground */
     background:
       radial-gradient(circle, rgba(251,243,228,.22) 0 1.6px, transparent 2.1px) 0 0 / 18px 18px,
@@ -114,8 +114,10 @@
     background: url("../assets/art/stock/pennants.svg") 0 0 / 160px 46px repeat-x;
     filter: drop-shadow(0 3px 0 rgba(0,0,0,.2));
   }
-  .deal .om { margin: 0; font: 400 18px/1.3 "Rozha One", serif; color: var(--sunshine); position: relative; z-index: 1; }
-  .procession { position: relative; z-index: 1; width: 100%; display: grid; gap: 4px; --fig: min(24svh, 58vw, 240px); --str: calc(var(--fig) * 0.24); }
+  /* the names come first, as on the main site: pill, names, dates */
+  .title { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 var(--gutter); }
+  .title .eyebrow { border-width: 3px; }
+  .procession { position: relative; z-index: 1; width: 100%; display: grid; gap: 4px; --fig: min(19.5svh, 56vw, 240px); --str: calc(var(--fig) * 0.24); }
   .lane { position: relative; display: flex; padding: 0 var(--gutter) 10px; }
   .lane.doli { justify-content: flex-start; }
   .lane.baraat { justify-content: flex-end; }
@@ -165,17 +167,19 @@
     .lane.baraat { justify-content: flex-start; }
   }
 
-  .deal h1 { margin: 6px 0 0; position: relative; z-index: 1; font: 400 clamp(46px, 14vw, 72px)/1 "Pinyon Script", cursive; color: var(--cream); text-shadow: 2px 2px 0 var(--table-dark); }
-  .deal h1 .hi { font-family: "Rozha One", serif; font-size: .7em; }
+  .deal h1 { margin: 0; position: relative; z-index: 1; font: 400 clamp(40px, 12.5vw, 76px)/1 "Rozha One", serif; color: var(--cream); white-space: nowrap;
+    text-shadow: 1px 1px 0 var(--tomato), 2px 2px 0 var(--tomato), 3px 3px 0 var(--tomato), 4px 4px 0 var(--ink), 5px 5px 0 var(--ink); }
+  .deal h1 .hi { font-size: .9em; }
   .deal h1 .amp { color: var(--sunshine); display: inline-block; }
   .deal h1 .hi .amp { margin: 0 .22em; }
-  .deal.is-revealed h1 .amp { animation: beat 1.2s ease-in-out 1.2s infinite; }
+  .deal.is-titled h1 .amp { animation: beat 1.2s ease-in-out 1.2s infinite; }
   @keyframes beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1.05); } 45% { transform: scale(1.2); } }
-  .js .deal .after { opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .6s var(--ease-out), transform .6s cubic-bezier(.3,1.6,.5,1); }
-  .js .deal.is-revealed .after { opacity: 1; transform: none; }
-  .js .deal.is-revealed .after:nth-of-type(2) { transition-delay: .12s; }
+  .js .deal .intro { opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .6s var(--ease-out), transform .6s cubic-bezier(.3,1.6,.5,1); }
+  .js .deal.is-titled .intro { opacity: 1; transform: none; }
+  .js .deal.is-titled h1.intro { transition-delay: .15s; }
+  .js .deal.is-titled .dates.intro { transition-delay: .3s; }
   .cue {
-    position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 1;
+    position: relative; z-index: 1; margin-top: 6px;
     color: var(--cream); font-weight: 700; font-size: 14px; text-decoration: none;
     display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px;
   }
@@ -407,7 +411,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .js [data-reveal], .js .deal .after { opacity: 1; transform: none; }
+    .js [data-reveal], .js .deal .intro { opacity: 1; transform: none; }
     .act .flip { transform-style: flat; }
     .act .face.back { transform: none; visibility: hidden; }
     .act.is-flipped .face.back { visibility: visible; }
@@ -435,7 +439,11 @@
 <header class="deal" id="top">
   <div class="pennants" aria-hidden="true"></div>
   <div class="petals" aria-hidden="true"><i style="--x:6%;--d:-1s;--t:9s;--s:12px;--c:#F47A2A"></i><i style="--x:18%;--d:-5s;--t:11s;--s:10px;--c:#F2CD72"></i><i style="--x:31%;--d:-2.5s;--t:8s;--s:13px;--c:#F47A2A"></i><i style="--x:44%;--d:-7s;--t:12s;--s:9px;--c:#FBF3E4"></i><i style="--x:57%;--d:-3.5s;--t:10s;--s:12px;--c:#F2CD72"></i><i style="--x:69%;--d:-0.5s;--t:9.5s;--s:11px;--c:#F47A2A"></i><i style="--x:81%;--d:-6s;--t:11.5s;--s:10px;--c:#F2CD72"></i><i style="--x:93%;--d:-4s;--t:8.5s;--s:13px;--c:#F47A2A"></i><i style="--x:25%;--d:-8.5s;--t:13s;--s:9px;--c:#EC4F9E"></i><i style="--x:75%;--d:-9.5s;--t:12s;--s:9px;--c:#EC4F9E"></i></div>
-  <p class="om">॥ शुभ विवाह ॥</p>
+  <div class="title">
+    <span class="eyebrow intro"><span class="en">We're getting married</span><span class="hi" lang="hi">॥ शुभ विवाह ॥</span></span>
+    <h1 class="intro"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">इक्षु <span class="amp">संग</span> अन्विता</span></h1>
+    <div class="dates intro"><div class="city"><span class="where"><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span><span class="days"><span class="en">18–20 February</span><span class="hi" lang="hi">18–20 फ़रवरी</span></span></div><span class="sep" aria-hidden="true"></span><div class="city"><span class="where"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span><span class="days"><span class="en">26 February</span><span class="hi" lang="hi">26 फ़रवरी</span></span></div><span class="year">2027</span></div>
+  </div>
   <div class="procession">
     <div class="lane doli">
       <div class="marionette" role="button" tabindex="0" aria-label="The doli puppet. Tap to make it dance.">
@@ -448,8 +456,6 @@
       </div>
     </div>
   </div>
-  <h1 class="after"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">इक्षु <span class="amp">संग</span> अन्विता</span></h1>
-  <div class="dates when after"><div class="city"><span class="where"><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span><span class="days"><span class="en">18–20 February</span><span class="hi" lang="hi">18–20 फ़रवरी</span></span></div><span class="sep" aria-hidden="true"></span><div class="city"><span class="where"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span><span class="days"><span class="en">26 February</span><span class="hi" lang="hi">26 फ़रवरी</span></span></div><span class="year">2027</span></div>
   <a class="cue" href="#invite"><span class="en">Open the invitation</span><span class="hi" lang="hi">निमंत्रण खोलें</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
   </a>
@@ -729,10 +735,11 @@
     }
   };
   const centre = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  if (reduced) deal.classList.add('is-arrived', 'is-revealed');
+  if (reduced) deal.classList.add('is-titled', 'is-arrived', 'is-revealed');
   else {
-    setTimeout(() => deal.classList.add('is-arrived', 'is-walking'), 300);
-    setTimeout(() => { deal.classList.add('is-revealed'); burst(...centre(deal.querySelector('.procession')), 46); }, 3000);
+    setTimeout(() => deal.classList.add('is-titled'), 200);
+    setTimeout(() => deal.classList.add('is-arrived', 'is-walking'), 1100);
+    setTimeout(() => { deal.classList.add('is-revealed'); burst(...centre(deal.querySelector('.procession')), 46); }, 3800);
   }
   deal.querySelectorAll('.marionette').forEach((m) => {
     const rig = m.querySelector('.rig');
