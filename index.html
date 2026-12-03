@@ -294,6 +294,11 @@
   .act .front .arch { width: min(92%, 360px); height: min(60%, 470px); background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
   .act .front .arch img { inset: 0; width: 100%; height: 100%; object-position: center; }
   /* Jabalpur has no illustration: a round sunburst medallion with the elephant */
+  /* full-bleed art (Mehendi, Haldi, Panigrahan): the drawing fills the top of the card up to the border */
+  .act .front:has(.bleed) { justify-content: flex-end; padding-bottom: 34px; }
+  .act .front .arch.bleed { position: absolute; top: var(--bw, 30px); left: var(--bw, 30px); right: var(--bw, 30px); width: auto; height: 62%; z-index: 0; overflow: hidden; margin: 0; }
+  .act .front .arch.bleed img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center); transform: scale(var(--zoom, 1)); transform-origin: var(--pos, center); }
+  .act .front:has(.bleed) .flourish { margin-top: 0; }
   .act .front .arch:has(.burst) { width: min(70%, 280px); height: auto; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid var(--ink); box-shadow: inset 0 0 0 5px var(--c); }
   .act .front .arch:has(.burst) .elephant { inset: auto auto 10% 50%; width: 66%; height: auto; filter: none; }
   .act .front .arch:has(.burst) .city { top: 20%; }
@@ -373,6 +378,8 @@
     .flourish { margin: 8px auto; }
     .act .name { font-size: 44px; }
     .act .name.name-back { font-size: 38px; }
+    .act .front .arch.bleed { height: 52%; }
+    .act .front:has(.bleed) { padding-bottom: 40px; }
     .act .front .arch { height: 56%; }
     .act .blurb, .card-bless .line { font-size: 14px; line-height: 1.4; }
     .act .details { margin-top: 8px; }
@@ -527,7 +534,7 @@
       <article class="act" style="--c:var(--mint); --suit:var(--tomato)" aria-label="Mehendi" role="button" tabindex="0" aria-pressed="false" data-reveal>
         <div class="flip">
           <div class="pcard face front">
-            <div class="arch"><img src="assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a green patterned sari" width="1314" height="1600" loading="lazy"></div>
+            <div class="arch bleed" style="--pos:center;--zoom:1.07"><img src="assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a green patterned sari" width="1314" height="1600" loading="lazy"></div>
             <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
             <h3 class="script name"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3>
             <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
@@ -544,7 +551,7 @@
       <article class="act" style="--c:var(--turmeric); --suit:var(--tomato)" aria-label="Haldi" role="button" tabindex="0" aria-pressed="false" data-reveal>
         <div class="flip">
           <div class="pcard face front">
-            <div class="arch"><img src="assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
+            <div class="arch bleed" style="--pos:left top;--zoom:1"><img src="assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
             <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
             <h3 class="script name"><span class="en">Haldi</span><span class="hi" lang="hi">हल्दी</span></h3>
             <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
@@ -580,7 +587,7 @@
       <article class="act" style="--c:var(--tomato); --suit:var(--tomato)" aria-label="Panigrahan" role="button" tabindex="0" aria-pressed="false" data-reveal>
         <div class="flip">
           <div class="pcard face front">
-            <div class="arch"><img src="assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
+            <div class="arch bleed" style="--pos:center top;--zoom:1.02"><img src="assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
             <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
             <h3 class="script name"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3>
             <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
