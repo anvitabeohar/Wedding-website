@@ -76,8 +76,18 @@
   /* a row of suits between sections */
   .suits { display: flex; justify-content: center; gap: 18px; padding: 26px 0; font-size: 20px; line-height: 1; color: var(--sunshine); }
   .suits span:nth-child(odd) { color: var(--cream); }
-  .chip { font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--bubblegum); color: var(--ink); }
-  .chip.b { background: var(--sky); color: var(--cream); }
+  /* the two cities and their dates, set as type: city in spaced capitals, dates below, a gold rule between */
+  .dates { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 14px; row-gap: 6px; padding: 0 var(--gutter); --d-city: var(--sunshine); --d-text: var(--cream); --d-rule: var(--sunshine); }
+  .dates .city { display: flex; flex-direction: column; gap: 3px; }
+  .dates .city:first-child { text-align: right; }
+  .dates .city:nth-child(3) { text-align: left; }
+  .dates .where { font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--d-city); }
+  .dates .days { font: 400 clamp(17px, 5.2vw, 22px)/1.1 "Rozha One", serif; color: var(--d-text); white-space: nowrap; }
+  .dates .sep { position: relative; width: 2px; height: 46px; background: var(--d-rule); }
+  .dates .sep::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; background: var(--d-rule); transform: translate(-50%, -50%) rotate(45deg); }
+  .dates .year { grid-column: 1 / -1; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .5em; padding-left: .5em; color: var(--d-city); }
+  html[lang="hi"] .dates .where { letter-spacing: .04em; font-size: 14px; }
+  .dates.on-card { --d-city: var(--tomato); --d-text: var(--ink); --d-rule: var(--tangerine); padding: 0; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 20px;
     border-radius: 999px; border: 3px solid var(--ink); background: var(--sunshine); color: var(--ink);
@@ -124,7 +134,7 @@
   .rig img { display: block; height: var(--fig); width: auto; max-width: none; }
   .rig .bar {
     position: absolute; top: 0; left: 10%; right: 10%; height: 9px; z-index: 1;
-    background: linear-gradient(#8A4F2A, #5E3216); border-radius: 5px; box-shadow: 0 2px 0 rgba(0,0,0,.3);
+    background: var(--sunshine); border: 2px solid var(--ink); border-radius: 5px; box-shadow: 0 2px 0 rgba(0,0,0,.3);
   }
   .rig .bar::before, .rig .bar::after {
     content: ""; position: absolute; top: 50%; width: 15px; height: 15px; translate: 0 -50%; border-radius: 50%;
@@ -162,7 +172,6 @@
   .deal h1 .hi .amp { margin: 0 .22em; }
   .deal.is-revealed h1 .amp { animation: beat 1.2s ease-in-out 1.2s infinite; }
   @keyframes beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1.05); } 45% { transform: scale(1.2); } }
-  .deal .when { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; position: relative; z-index: 1; padding: 0 var(--gutter); }
   .js .deal .after { opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .6s var(--ease-out), transform .6s cubic-bezier(.3,1.6,.5,1); }
   .js .deal.is-revealed .after { opacity: 1; transform: none; }
   .js .deal.is-revealed .after:nth-of-type(2) { transition-delay: .12s; }
@@ -244,7 +253,6 @@
   .card-cover .flourish { margin: 6px auto; }
   .card-cover .couple { font-size: clamp(52px, 15.5vw, 72px); margin-top: 2px; }
   .card-cover .amp { font: 400 30px/1 "Rozha One", serif; color: var(--hot-pink); margin: 2px 0 4px; }
-  .card-cover .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .card-bless .elders { margin-top: 6px; font-weight: 600; line-height: 1.5; }
   .card-bless .hosts { font: 400 20px/1.35 "Rozha One", serif; }
   .card-bless .line { margin-top: 6px; max-width: 30ch; line-height: 1.5; }
@@ -371,8 +379,7 @@
     .act .details { margin-top: 8px; }
     .card-cover .ganesh { height: 52px; margin-top: 4px; }
     .card-cover .couple { font-size: 44px; }
-    .card-cover .chips { gap: 6px; }
-    .card-cover .chip { font-size: 11px; padding: 5px 9px; }
+    .dates .days { font-size: 18px; }
     .card-cover .om { font-size: 19px; }
     .card-cover .shloka { font-size: 13px; }
     .card-bless .pair { font-size: 34px; }
@@ -436,7 +443,7 @@
     </div>
   </div>
   <h1 class="after"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">इक्षु <span class="amp">संग</span> अन्विता</span></h1>
-  <div class="when after"><span class="chip"><span class="en">Jaipur · 18–20 Feb 2027</span><span class="hi" lang="hi">जयपुर · 18–20 फ़रवरी 2027</span></span><span class="chip b"><span class="en">Jabalpur · 26 Feb 2027</span><span class="hi" lang="hi">जबलपुर · 26 फ़रवरी 2027</span></span></div>
+  <div class="dates when after"><div class="city"><span class="where"><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span><span class="days"><span class="en">18–20 February</span><span class="hi" lang="hi">18–20 फ़रवरी</span></span></div><span class="sep" aria-hidden="true"></span><div class="city"><span class="where"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span><span class="days"><span class="en">26 February</span><span class="hi" lang="hi">26 फ़रवरी</span></span></div><span class="year">2027</span></div>
   <a class="cue" href="#invite"><span class="en">Open the invitation</span><span class="hi" lang="hi">निमंत्रण खोलें</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
   </a>
@@ -460,7 +467,7 @@
       <p class="script amp">संग</p>
       <p class="script couple">इक्षु</p></div>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-      <div class="chips"><span class="chip"><span class="en">Jaipur · 18–20 Feb 2027</span><span class="hi" lang="hi">जयपुर · 18–20 फ़रवरी 2027</span></span><span class="chip b"><span class="en">Jabalpur · 26 Feb 2027</span><span class="hi" lang="hi">जबलपुर · 26 फ़रवरी 2027</span></span></div>
+      <div class="dates on-card"><div class="city"><span class="where"><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span><span class="days"><span class="en">18–20 February</span><span class="hi" lang="hi">18–20 फ़रवरी</span></span></div><span class="sep" aria-hidden="true"></span><div class="city"><span class="where"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span><span class="days"><span class="en">26 February</span><span class="hi" lang="hi">26 फ़रवरी</span></span></div><span class="year">2027</span></div>
     </article>
     <article class="pcard card-bless" style="--c:var(--cobalt); --suit:var(--tomato)" data-reveal>
       <div class="lang-block en">
