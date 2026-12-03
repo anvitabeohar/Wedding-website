@@ -291,19 +291,46 @@
 
   /* ================= 3. Save the date ================= */
   .savedate { padding: 0 var(--gutter); }
-  /* the countdown card: the family's jharokha arch (lotus vines, blue ground, cream arched window) */
-  .pcard.card-date {
+  /* the invitation cover: the family's tall jharokha arch; Ganesh sits in the dome, text in the window.
+     Text is sized from the card's own width (cqw) so it always stays inside the arch. */
+  .pcard.card-cover {
     --cw: min(calc(100vw - 32px), calc((100svh - 112px) * .5625), 420px);
-    min-height: 0; aspect-ratio: 1125 / 2000; width: var(--cw);
-    padding: calc(var(--cw) * .5) calc(var(--cw) * .09) calc(var(--cw) * .15); justify-content: flex-start; gap: 0;
-    background: #FDF4E4 url("../assets/art/cards/countdown-arch.webp") center / 100% 100% no-repeat;
+    min-height: 0; aspect-ratio: 1125 / 2000; width: var(--cw); container-type: inline-size;
+    padding: calc(var(--cw) * .44) calc(var(--cw) * .08) calc(var(--cw) * .17); justify-content: center; gap: 0;
+    background: #FDF4E4 url("../assets/art/cards/invite-arch.webp") center / 100% 100% no-repeat;
+  }
+  .pcard.card-cover::after { content: none; }
+  .pcard.card-cover .ganesh { position: absolute; left: 50%; top: 13.5%; height: 9%; width: auto; margin: 0; translate: -50% 0; }
+  .pcard.card-cover .om { font-size: 6.6cqw; }
+  .pcard.card-cover .shloka { font-size: 4.3cqw; max-width: none; margin-top: 1cqw; }
+  .pcard.card-cover .flourish { width: 38cqw; height: 7cqw; margin: 3cqw auto; }
+  .pcard.card-cover .small { font-size: 3.9cqw; }
+  .pcard.card-cover .couple { font-size: 18cqw; }
+  .pcard.card-cover .amp { font-size: 9cqw; margin: 0; }
+  .pcard.card-cover .lang-block.hi .couple { font-size: 14cqw; }
+  .pcard.card-cover .lang-block.hi .small { font-size: 5cqw; }
+  .pcard.card-cover .dates .days { font-size: 5.6cqw; }
+  .pcard.card-cover .dates .where, .pcard.card-cover .dates .year { font-size: 3.5cqw; }
+  .pcard.card-cover .dates .sep { height: 11cqw; }
+
+  /* the countdown card: the family's wide arch (5 : 4) */
+  .pcard.card-date {
+    --cw: min(calc(100vw - 32px), 440px);
+    min-height: 0; aspect-ratio: 2000 / 1600; width: var(--cw); container-type: inline-size;
+    padding: calc(var(--cw) * .2) calc(var(--cw) * .11) calc(var(--cw) * .075); justify-content: space-between; gap: 0;
+    background: #FDF4E4 url("../assets/art/cards/countdown-wide-arch.webp") center / 100% 100% no-repeat;
   }
   .pcard.card-date::after { content: none; }
-  @media (min-width: 900px) { .pcard.card-date { --cw: 380px; height: auto; } }
-  .pcard.card-date .names { margin-top: 0; font-size: clamp(22px, 7.4vw, 30px); }
-  .pcard.card-date dl { margin-top: auto; }
-  .pcard.card-date .count { margin-top: 14px; }
-  .pcard.card-date .btn { margin-top: auto; padding: 10px 16px; font-size: 14px; }
+  @media (min-width: 900px) { .pcard.card-date { height: auto; } .pcard.card-cover { --cw: 380px; height: auto; } }
+  .pcard.card-date .names { margin: 0; font-size: 7cqw; line-height: 1.1; }
+  .pcard.card-date dl { margin: 0; gap: 1cqw 4cqw; max-width: none; }
+  .pcard.card-date dt { font-size: 2.8cqw; }
+  .pcard.card-date dd { font-size: 4cqw; margin-top: .4cqw; }
+  .pcard.card-date .count { margin: 0; padding: 0; border: 0; gap: 2cqw; }
+  .pcard.card-date .count b { font-size: 9cqw; }
+  .pcard.card-date .count span { font-size: 4cqw; }
+  .pcard.card-date .btn { margin: 0; min-height: 40px; padding: 1.6cqw 4.5cqw; font-size: 3.8cqw; white-space: nowrap; }
+  .pcard.card-date .btn svg { width: 4.4cqw; height: 4.4cqw; }
   .card-date .script { font-size: clamp(46px, 14vw, 60px); }
   .card-date .names { margin-top: 0; font: 400 26px/1.2 "Rozha One", serif; }
   .card-date dl { margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 320px; }
