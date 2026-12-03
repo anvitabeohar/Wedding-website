@@ -18,9 +18,15 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Pinyon+Script&family=DM+Sans:wght@400;600;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=DM+Sans:wght@400;600;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/palette.css">
 <style>
+  /* Names: Playfair Display italic. Hindi display: Tiro Devanagari Hindi (Devanagari only; Latin falls through to Rozha One).
+     Both SIL Open Font License, self-hosted from Google Fonts. size-adjust keeps the old layouts' widths. */
+  @font-face { font-family: "Wedding Names"; src: url("assets/fonts/playfair-display-italic-500-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; size-adjust: 80%;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Wedding Deva"; src: url("assets/fonts/tiro-devanagari-hindi-devanagari.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap;
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
   /* The invitation is laid on royal blue, the ground the illustrations were drawn on. */
   :root {
     --table: #1B47B0;              /* royal blue, the illustrations' own ground */
@@ -42,14 +48,14 @@
   img { display: block; max-width: 100%; }
   a, button { touch-action: manipulation; }
   a:focus-visible, button:focus-visible { outline: 3px solid var(--sunshine); outline-offset: 3px; }
-  .display { font-family: "Rozha One", serif; font-weight: 400; }
+  .display { font-family: "Wedding Deva", "Rozha One", serif; font-weight: 400; }
   section { scroll-margin-top: 8px; }
 
   /* ---------- Two languages: every text has an English (.en) and a Hindi (.hi) form ---------- */
   html[lang="hi"] .en, html:not([lang="hi"]) .hi { display: none !important; }
   .lang-block { display: contents; }
-  /* Pinyon Script has no Devanagari: Hindi names use Rozha One, a little smaller */
-  .script .hi, .lang-block.hi .script { font-family: "Rozha One", serif; }
+  /* Hindi names use the Devanagari display face, a little smaller */
+  .script .hi, .lang-block.hi .script { font-family: "Wedding Deva", "Rozha One", serif; }
   .script .hi { font-size: .72em; line-height: 1.2; }
   .lang-block.hi .couple { font-size: clamp(44px, 13vw, 58px); line-height: 1.15; }
   .lang-block.hi .pair { font-size: clamp(30px, 9vw, 38px); line-height: 1.25; }
@@ -81,12 +87,12 @@
   .dates .city:first-child { text-align: right; }
   .dates .city:nth-child(3) { text-align: left; }
   .dates .where { font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--d-city); }
-  .dates .days { font: 400 clamp(17px, 5.2vw, 22px)/1.1 "Rozha One", serif; color: var(--d-text); white-space: nowrap; }
+  .dates .days { font: 400 clamp(17px, 5.2vw, 22px)/1.1 "Wedding Deva", "Rozha One", serif; color: var(--d-text); white-space: nowrap; }
   .dates .sep { position: relative; width: 2px; height: 46px; background: var(--d-rule); }
   .dates .sep::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; background: var(--d-rule); transform: translate(-50%, -50%) rotate(45deg); }
   .dates .year { grid-column: 1 / -1; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .5em; padding-left: .5em; color: var(--d-city); }
   html[lang="hi"] .dates .where { letter-spacing: .04em; font-size: 14px; }
-  .dates.on-card { --d-city: var(--tomato); --d-text: var(--ink); --d-rule: var(--tangerine); padding: 0; column-gap: 10px; width: 100%; }
+  .dates.on-card { --d-city: var(--stage); --d-text: var(--stage); --d-rule: var(--tomato); padding: 0; column-gap: 10px; width: 100%; }
   .dates.on-card .days { font-size: clamp(14px, 4.4vw, 20px); }
   .dates.on-card .where { letter-spacing: .16em; }
   .btn {
@@ -182,7 +188,7 @@
     .lane.baraat { justify-content: flex-start; }
   }
 
-  .deal h1 { margin: 0; position: relative; z-index: 1; font: 400 clamp(40px, 12.5vw, 76px)/1 "Rozha One", serif; color: var(--cream); white-space: nowrap;
+  .deal h1 { margin: 0; position: relative; z-index: 1; font: 400 clamp(40px, 12.5vw, 76px)/1 "Wedding Deva", "Rozha One", serif; color: var(--cream); white-space: nowrap;
     text-shadow: 1px 1px 0 var(--tomato), 2px 2px 0 var(--tomato), 3px 3px 0 var(--tomato), 4px 4px 0 var(--ink), 5px 5px 0 var(--ink); }
   .deal h1 .hi { font-size: .9em; }
   .deal h1 .amp { color: var(--sunshine); display: inline-block; }
@@ -193,7 +199,7 @@
   .js .deal.is-titled .intro { opacity: 1; transform: none; }
   .js .deal.is-titled h1.intro { transition-delay: .15s; }
   .js .deal.is-titled .month.intro { transition-delay: .3s; }
-  .deal .month { margin: 2px 0 0; font: 400 clamp(20px, 6vw, 28px)/1 "Rozha One", serif; color: var(--sunshine); letter-spacing: .06em; }
+  .deal .month { margin: 2px 0 0; font: 400 clamp(20px, 6vw, 28px)/1 "Wedding Deva", "Rozha One", serif; color: var(--sunshine); letter-spacing: .06em; }
 
   /* marigold petals drifting down behind the stage */
   .petals { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -222,7 +228,7 @@
     min-height: calc(100svh - 112px);
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
     padding: 46px 44px 46px;
-    background: var(--cream); color: var(--ink);
+    background: var(--cream); color: var(--stage);
     border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 8px 0 rgba(0,0,0,.35);
   }
   /* the family's geometric frame (pink, green triangles, gold diamonds, blue corners), 9-slice so it fits any card height */
@@ -235,8 +241,9 @@
   .pcard > * { position: relative; z-index: 1; }
   .pcard p, .pcard h3 { margin: 0; }
   .flourish { width: 132px; height: 24px; margin: 12px auto; color: var(--c); flex: none; }
-  .script { font-family: "Pinyon Script", cursive; font-weight: 400; color: var(--tomato); line-height: 1.05; }
-  .pcard .small { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--cobalt); line-height: 1.6; }
+  .pcard .flourish { color: var(--tomato); }
+  .script { font-family: "Wedding Names", "Wedding Deva", "Rozha One", serif; font-weight: 400; color: var(--tomato); line-height: 1.05; }
+  .pcard .small { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--stage); line-height: 1.6; }
   .pcard .day { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--suit); }
   .pcard .arch {
     position: relative; width: min(78%, 270px); height: clamp(150px, 30svh, 260px); margin-top: 0; flex: none;
@@ -254,25 +261,25 @@
   .pcard .arch .city.mid { top: 58%; }
   .pcard .arch .city {
     position: absolute; left: 50%; top: 17%; translate: -50% -50%; white-space: nowrap;
-    font: 400 22px/1 "Rozha One", serif; background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; padding: 7px 14px 5px;
+    font: 400 22px/1 "Wedding Deva", "Rozha One", serif; background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; padding: 7px 14px 5px;
   }
 
   /* the invitation: cover and blessings */
   .invite { padding: 10px var(--gutter) 0; display: grid; gap: 26px; }
-  .card-cover .om { font: 400 22px/1.3 "Rozha One", serif; color: var(--tomato); }
-  .card-cover .shloka { margin-top: 4px; max-width: 30ch; font: 400 14px/1.5 "Rozha One", serif; color: var(--cobalt); }
+  .card-cover .om { font: 400 22px/1.3 "Wedding Deva", "Rozha One", serif; color: var(--stage); }
+  .card-cover .shloka { margin-top: 4px; max-width: 30ch; font: 400 14px/1.5 "Wedding Deva", "Rozha One", serif; color: var(--stage); }
   .card-cover .ganesh { width: auto; height: 66px; margin: 6px auto 0; display: block; }
   .card-cover .flourish { margin: 6px auto; }
   .card-cover .couple { font-size: clamp(52px, 15.5vw, 72px); margin-top: 2px; }
-  .card-cover .amp { font: 400 30px/1 "Rozha One", serif; color: var(--hot-pink); margin: 2px 0 4px; }
+  .card-cover .amp { font: 400 30px/1 "Wedding Deva", "Rozha One", serif; color: var(--tomato); margin: 2px 0 4px; }
   .card-bless .elders { margin-top: 6px; font-weight: 600; line-height: 1.5; }
-  .card-bless .hosts { font: 400 20px/1.35 "Rozha One", serif; }
+  .card-bless .hosts { font: 400 20px/1.35 "Wedding Deva", "Rozha One", serif; text-wrap: balance; }
   .card-bless .line { margin-top: 6px; max-width: 30ch; line-height: 1.5; }
   .card-bless .pair { font-size: clamp(30px, 9.5vw, 42px); margin-top: 8px; }
   .card-bless .of { margin-top: 4px; line-height: 1.5; }
   .card-bless .of .hosts { display: block; }
   .card-bless .of-lead { display: block; font-size: 14px; }
-  .card-bless .family { margin-top: 4px; font: 400 22px/1.3 "Rozha One", serif; }
+  .card-bless .family { margin-top: 4px; font: 400 22px/1.3 "Wedding Deva", "Rozha One", serif; }
   .card-bless .pair + .line, .card-bless .line + .line { margin-top: 8px; }
   .card-bless .flourish { margin: 3px auto; }
   .card-bless, .card-cover { padding-top: 30px; padding-bottom: 30px; }
@@ -326,12 +333,12 @@
   .pcard.card-date .btn { margin: 0; min-height: 40px; padding: 1.6cqw 4.5cqw; font-size: 3.8cqw; white-space: nowrap; }
   .pcard.card-date .btn svg { width: 4.4cqw; height: 4.4cqw; }
   .card-date .script { font-size: clamp(46px, 14vw, 60px); }
-  .card-date .names { margin-top: 0; font: 400 26px/1.2 "Rozha One", serif; }
+  .card-date .names { margin-top: 0; font: 400 26px/1.2 "Wedding Deva", "Rozha One", serif; }
   .card-date dl { margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 320px; }
-  .card-date dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tomato); }
+  .card-date dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--stage); }
   .card-date dd { margin: 2px 0 0; font-weight: 700; font-size: 15px; line-height: 1.3; }
   .count { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--ink); width: 100%; max-width: 320px; }
-  .count b { font: 400 44px/1 "Rozha One", serif; color: var(--hot-pink); text-shadow: var(--x-ink); font-variant-numeric: tabular-nums; }
+  .count b { font: 400 44px/1 "Wedding Deva", "Rozha One", serif; color: var(--tomato); text-shadow: none; font-variant-numeric: tabular-nums; }
   .count span { font-weight: 700; }
   .card-date .btn { margin-top: 18px; }
 
@@ -374,50 +381,58 @@
   .act .arch.window .city { top: 22%; }
   /* the back: details between the bands */
   .act .face.back { justify-content: center; padding: 15% 9% 15%; }
-  .act .hint { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--tomato); opacity: .85; }
+  .act .hint { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--stage); opacity: .85; }
   .act .front .hint { animation: nudgeHint 2.4s ease-in-out infinite; }
   @keyframes nudgeHint { 0%, 70%, 100% { transform: none; } 80% { transform: rotate(-3deg); } 90% { transform: rotate(3deg); } }
   .act .name { font-size: clamp(50px, 15vw, 62px); margin-top: 2px; line-height: 1; }
   .act .name.name-back { font-size: clamp(40px, 12vw, 50px); }
-  .act .blurb { max-width: 30ch; margin-top: 10px; font-size: 14px; line-height: 1.45; color: #5A4A44; font-style: italic; }
+  .act .blurb { max-width: 30ch; margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--stage); font-style: italic; }
   .act .blurb .hi { font-style: normal; }
   .act .details { margin-top: 10px; display: grid; gap: 2px; line-height: 1.4; font-size: 16px; }
-  .act .details .date { font-weight: 700; font-size: 18px; color: var(--ink); }
-  .act .details p:last-child { color: var(--tomato); font-weight: 600; }
+  .act .details .date { font-weight: 700; font-size: 18px; color: var(--stage); }
+  .act .details p:last-child { color: var(--stage); font-weight: 600; }
   .act .also { margin-top: 10px; padding-top: 8px; border-top: 2px dotted var(--c); font-size: 14px; line-height: 1.4; max-width: 26ch; text-wrap: balance; }
-  .act .also b { color: var(--tomato); }
+  .act .also b { color: var(--stage); }
   .act .dress { margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; padding: 5px 12px; border-radius: 999px; background: var(--tangerine); color: var(--ink); border: 2px solid var(--ink); }
   .act .dress b { font-weight: 700; }
   html[lang="hi"] .act .name { font-size: clamp(44px, 13vw, 54px); }
 
   /* ================= 5. The venues ================= */
   .venue { padding: 0 var(--gutter) 30px; }
+  .venue .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 640px; margin: 18px auto 0; align-items: stretch; }
   .venue .card {
-    max-width: 560px; margin: 18px auto 0; text-align: left;
-    background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 18px; overflow: hidden;
-    box-shadow: 6px 8px 0 rgba(0,0,0,.35);
+    display: flex; flex-direction: column; text-align: center;
+    background: var(--cream); color: var(--stage); border: 3px solid var(--ink); border-radius: 16px; overflow: hidden;
+    box-shadow: 4px 6px 0 rgba(0,0,0,.35);
   }
+  /* a blue arch window with the city in it */
   .venue .arch {
-    height: 150px; position: relative;
-    background:
-      radial-gradient(circle at 50% 100%, transparent 0 78px, var(--cream) 78px 84px, transparent 84px),
-      radial-gradient(circle, rgba(251,243,228,.6) 0 2px, transparent 2.5px) 0 0 / 18px 18px,
-      var(--stage);
-    border-bottom: 3px solid var(--ink);
+    position: relative; margin: 12px 12px 0; aspect-ratio: 5 / 3; border-radius: 999px 999px 0 0;
+    background: radial-gradient(circle, rgba(251,243,228,.5) 0 1.6px, transparent 2px) 0 0 / 12px 12px, var(--stage);
+    border: 3px solid var(--sunshine); border-bottom: 0; display: grid; place-items: end center;
   }
-  .venue .arch span {
-    position: absolute; left: 50%; bottom: 0; translate: -50% 0;
-    font: 400 30px/1 "Rozha One", serif; color: var(--sunshine); text-shadow: var(--x-ink); padding-bottom: 22px;
+  .venue .arch span { font: 400 clamp(20px, 6.2vw, 30px)/1 "Wedding Deva", "Rozha One", serif; color: var(--sunshine); text-shadow: 2px 2px 0 var(--ink); padding-bottom: 12%; }
+  .venue .info { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 12px 10px 14px; border-top: 3px solid var(--sunshine); margin: 0 12px; }
+  .venue h3 { margin: 0; font-size: clamp(19px, 5.4vw, 26px); line-height: 1.1; color: var(--stage); }
+  .venue .when { margin: 8px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tomato); }
+  html[lang="hi"] .venue .when { letter-spacing: .02em; font-size: 14px; }
+  .venue .what { margin: 4px 0 12px; font-size: 13.5px; line-height: 1.4; text-wrap: balance; }
+  .venue .btn { margin-top: auto; min-height: 40px; padding: 8px 14px; font-size: 14px; gap: 6px; }
+  .venue .info > .btn { align-self: stretch; justify-content: center; }
+  .venue .btn svg { width: 16px; height: 16px; flex: none; }
+  @media (max-width: 400px) {
+    .venue .grid { gap: 10px; }
+    .venue .arch { margin: 8px 8px 0; }
+    .venue .info { margin: 0 8px; padding: 10px 4px 12px; }
+    .venue h3 { font-size: 18px; }
+    .venue .when { font-size: 11px; letter-spacing: .08em; white-space: nowrap; }
+    .venue .what { font-size: 13px; }
   }
-  .venue .info { padding: 18px 20px 22px; }
-  .venue h3 { margin: 0; font-size: 34px; line-height: 1.05; }
-  .venue .info p { margin: 8px 0 0; line-height: 1.5; }
-  .venue .note { font-size: 14px; opacity: .8; }
-  .venue .btn { margin-top: 16px; }
+  @media (min-width: 900px) { .venue .grid { gap: 20px; } .venue .info { padding: 16px 16px 18px; } .venue .what { font-size: 15px; } }
 
   footer { text-align: center; padding: 8px var(--gutter) calc(120px + env(safe-area-inset-bottom)); }
-  footer .love { margin: 0; font: 400 52px/1.1 "Pinyon Script", cursive; color: var(--sunshine); }
-  footer .love .hi { font-family: "Rozha One", serif; font-size: .7em; }
+  footer .love { margin: 0; font: 400 52px/1.1 "Wedding Names", "Wedding Deva", "Rozha One", serif; color: var(--sunshine); }
+  footer .love .hi { font-family: "Wedding Deva", "Rozha One", serif; font-size: .7em; }
   footer p { margin: 6px 0 0; font-weight: 600; }
   footer .credit { margin-top: 14px; font-size: 11px; font-weight: 400; opacity: .6; }
 
@@ -703,29 +718,26 @@
   <!-- The venues -->
   <section class="venue" id="venue" aria-labelledby="venue-title">
     <header class="section-head">
-      <span class="eyebrow"><span class="en">Where</span><span class="hi" lang="hi">कहाँ</span></span>
       <h2 class="display" id="venue-title"><span class="en">The venues</span><span class="hi" lang="hi">आयोजन स्थल</span></h2>
     </header>
-    <div class="card" data-reveal>
-      <div class="arch" aria-hidden="true"><span><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span></div>
-      <div class="info">
-        <h3 class="display"><span class="en">Gopal Bagh Resort</span><span class="hi" lang="hi">गोपाल बाग रिसॉर्ट</span></h3>
-        <p><span class="en">Haldi with Mandap &amp; Matrika Pujan, Sangeet, Panigrahan and Reception.</span><span class="hi" lang="hi">मंडपाच्छादन, मातृका पूजन, हल्दी, संगीत, पाणिग्रहण, आशीर्वाद समारोह एवं प्रीतिभोज।</span></p>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gopal+Bagh+Resort+Jaipur" target="_blank" rel="noopener">
-          <span class="en">Open in Maps</span><span class="hi" lang="hi">मानचित्र में खोलें</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
+    <div class="grid">
+      <div class="card" data-reveal>
+        <div class="arch" aria-hidden="true"><span><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span></div>
+        <div class="info">
+          <h3 class="display"><span class="en">Gopal Bagh Resort</span><span class="hi" lang="hi">गोपाल बाग रिसॉर्ट</span></h3>
+          <p class="when"><span class="en">18–20 February</span><span class="hi" lang="hi">18–20 फ़रवरी</span></p>
+          <p class="what"><span class="en">Haldi, Sangeet, Panigrahan &amp; Reception</span><span class="hi" lang="hi">हल्दी, संगीत, पाणिग्रहण एवं प्रीतिभोज</span></p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gopal+Bagh+Resort+Jaipur" target="_blank" rel="noopener"><span class="en">Maps</span><span class="hi" lang="hi">मानचित्र</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
       </div>
-    </div>
-    <div class="card" data-reveal>
-      <div class="arch" aria-hidden="true"><span><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></div>
-      <div class="info">
-        <h3 class="display"><span class="en">Orika Club</span><span class="hi" lang="hi">ओरिका क्लब</span></h3>
-        <p><span class="en">The Reception, on Friday 26 February, from 7 pm.</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज, शुक्रवार 26 फ़रवरी, संध्या 7 बजे से।</span></p>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Orika+Club+Jabalpur" target="_blank" rel="noopener">
-          <span class="en">Open in Maps</span><span class="hi" lang="hi">मानचित्र में खोलें</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
+      <div class="card" data-reveal>
+        <div class="arch" aria-hidden="true"><span><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></div>
+        <div class="info">
+          <h3 class="display"><span class="en">Orika Club</span><span class="hi" lang="hi">ओरिका क्लब</span></h3>
+          <p class="when"><span class="en">26 February</span><span class="hi" lang="hi">26 फ़रवरी</span></p>
+          <p class="what"><span class="en">Reception, from 7 pm</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज, संध्या 7 बजे से</span></p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Orika+Club+Jabalpur" target="_blank" rel="noopener"><span class="en">Maps</span><span class="hi" lang="hi">मानचित्र</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
