@@ -304,21 +304,35 @@
   .act.is-flipped .flip { transform: rotateY(180deg); }
   .act .face { position: absolute; inset: 0; min-height: 0; margin: 0; max-width: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .act .face.back { transform: rotateY(180deg); }
-  /* event cards: the woven band border (Freepik "Pack of decorative christmas borders", first band) */
-  .act .face::after { border-width: var(--bw, 30px); border-image: url("assets/art/stock/band-frame.webp") 225 round; }
-  .act .face { border-color: #6E1410; }
-  /* the illustration sits straight on the card, as large as it fits, no window around it */
-  .act .front .arch { width: min(92%, 360px); height: min(60%, 470px); background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
-  .act .front .arch img { inset: 0; width: 100%; height: 100%; object-position: center; }
-  /* Jabalpur has no illustration: a round sunburst medallion with the elephant */
-  /* full-bleed art (Mehendi, Haldi, Panigrahan): the drawing fills the top of the card up to the border */
-  .act .front:has(.bleed) { justify-content: flex-end; padding-bottom: 34px; }
-  .act .front .arch.bleed { position: absolute; top: var(--bw, 30px); left: var(--bw, 30px); right: var(--bw, 30px); width: auto; height: 62%; z-index: 0; overflow: hidden; margin: 0; }
-  .act .front .arch.bleed img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center); transform: scale(var(--zoom, 1)); transform-origin: var(--pos, center); }
-  .act .front:has(.bleed) .flourish { margin-top: 0; }
-  .act .front .arch:has(.burst) { width: min(70%, 280px); height: auto; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid var(--ink); box-shadow: inset 0 0 0 5px var(--c); }
-  .act .front .arch:has(.burst) .elephant { inset: auto auto 10% 50%; width: 66%; height: auto; filter: none; }
-  .act .front .arch:has(.burst) .city { top: 20%; }
+  /* event cards in the family's design: lotus-and-marigold bands top and bottom, a gold-rimmed blue
+     arch, the name below. Four fronts are the designed cards themselves; the rest are built to match. */
+  .act { aspect-ratio: 1125 / 2000; height: auto; width: min(100%, calc((100svh - 112px) * .5625), 420px); max-height: none; }
+  .act .face { padding: 0; border-color: var(--ink); background: #FDF4E4; overflow: hidden; }
+  .act .face::after { content: none; }
+  .act .face.framed, .act .face.back {
+    background:
+      url("assets/art/cards/band.webp") top / 100% auto no-repeat,
+      url("assets/art/cards/band.webp") bottom / 100% auto no-repeat,
+      #FDF4E4;
+  }
+  .act .card-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .act .front-text { position: absolute; left: 6%; right: 6%; top: 70.5%; bottom: 11%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .act .front .name { font-size: clamp(40px, 13vw, 58px); }
+  html[lang="hi"] .act .front .name { font-size: clamp(30px, 9.5vw, 46px); line-height: 1.2; }
+  .act .front .hint { margin-top: 4px; }
+  html[lang="hi"] .act[aria-label^="Reception"] .front .name { font-size: clamp(22px, 7vw, 34px); line-height: 1.25; }
+  .act .arch.window {
+    position: absolute; top: 14%; left: 9.3%; right: 9.3%; height: 56.5%; width: auto; margin: 0;
+    border-radius: 999px 999px 0 0; overflow: hidden; background: var(--stage);
+    border: max(4px, .9vw) solid #F2B90D; box-shadow: none;
+  }
+  .act .arch.window img { position: absolute; left: 6%; right: 6%; bottom: 4%; width: 88%; height: 80%; top: auto; object-fit: contain; object-position: center bottom; }
+  .act .arch.window .burst { position: absolute; inset: 0; }
+  .act .arch.window .elephant { left: 14%; right: auto; width: 72%; height: auto; bottom: 8%; translate: none; }
+  .act .arch.window .burst { background: repeating-conic-gradient(from 0deg at 50% 62%, var(--hot-pink) 0 10deg, var(--sunshine) 10deg 20deg); }
+  .act .arch.window .city { top: 22%; }
+  /* the back: details between the bands */
+  .act .face.back { justify-content: center; padding: 15% 9% 15%; }
   .act .hint { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--tomato); opacity: .85; }
   .act .front .hint { animation: nudgeHint 2.4s ease-in-out infinite; }
   @keyframes nudgeHint { 0%, 70%, 100% { transform: none; } 80% { transform: rotate(-3deg); } 90% { transform: rotate(3deg); } }
@@ -395,9 +409,6 @@
     .flourish { margin: 8px auto; }
     .act .name { font-size: 44px; }
     .act .name.name-back { font-size: 38px; }
-    .act .front .arch.bleed { height: 52%; }
-    .act .front:has(.bleed) { padding-bottom: 40px; }
-    .act .front .arch { height: 56%; }
     .act .blurb, .card-bless .line { font-size: 14px; line-height: 1.4; }
     .act .details { margin-top: 8px; }
     .card-cover .ganesh { height: 52px; margin-top: 4px; }
@@ -416,8 +427,7 @@
   @media (min-width: 900px) {
     .invite { grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; }
     .acts { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1220px; margin: 0 auto; }
-    .act { height: 600px; }
-    .act .face { height: auto; }
+    .act { width: min(100%, 338px); }
     .pcard { min-height: 0; height: 100%; }
     .invite .pcard:nth-child(1) { --tilt: -2deg; }
     .invite .pcard:nth-child(2) { --tilt: 2deg; }
@@ -551,11 +561,9 @@
     <div class="acts" id="acts">
       <article class="act" style="--c:var(--mint); --suit:var(--tomato)" aria-label="Mehendi" role="button" tabindex="0" aria-pressed="false" data-reveal>
         <div class="flip">
-          <div class="pcard face front">
-            <div class="arch bleed" style="--pos:center;--zoom:1.07"><img src="assets/art/mehendi.webp" alt="Hands covered in intricate mehendi, over a green patterned sari" width="1314" height="1600" loading="lazy"></div>
-            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-            <h3 class="script name"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3>
-            <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
+          <div class="pcard face front designed">
+            <img class="card-art" src="assets/art/cards/mehendi-card.webp" alt="Hands covered in intricate mehendi, over a green patterned sari, in an arch" width="900" height="1600">
+            <div class="front-text"><h3 class="script name"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3><p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p></div>
           </div>
           <div class="pcard face back">
             <h3 class="script name name-back"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3>
@@ -568,11 +576,9 @@
       </article>
       <article class="act" style="--c:var(--turmeric); --suit:var(--tomato)" aria-label="Haldi" role="button" tabindex="0" aria-pressed="false" data-reveal>
         <div class="flip">
-          <div class="pcard face front">
-            <div class="arch bleed" style="--pos:left top;--zoom:1"><img src="assets/art/haldi.webp" alt="Feet with anklets and turmeric, among pink flowers" width="1521" height="1600" loading="lazy"></div>
-            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-            <h3 class="script name"><span class="en">Haldi</span><span class="hi" lang="hi">हल्दी</span></h3>
-            <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
+          <div class="pcard face front designed">
+            <img class="card-art" src="assets/art/cards/haldi-card.webp" alt="Feet with anklets and turmeric among pink flowers, in an arch" width="900" height="1600">
+            <div class="front-text"><h3 class="script name"><span class="en">Haldi</span><span class="hi" lang="hi">हल्दी</span></h3><p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p></div>
           </div>
           <div class="pcard face back">
             <h3 class="script name name-back"><span class="en">Haldi</span><span class="hi" lang="hi">हल्दी</span></h3>
@@ -587,11 +593,9 @@
       </article>
       <article class="act" style="--c:var(--bubblegum); --suit:var(--tomato)" aria-label="Sangeet" role="button" tabindex="0" aria-pressed="false" data-reveal>
         <div class="flip">
-          <div class="pcard face front">
-            <div class="arch"><img src="assets/art/sangeet.webp" alt="A couple dancing in traditional dress" width="1247" height="1600" loading="lazy"></div>
-            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-            <h3 class="script name"><span class="en">Sangeet</span><span class="hi" lang="hi">संगीत</span></h3>
-            <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
+          <div class="pcard face front designed">
+            <img class="card-art" src="assets/art/cards/sangeet-card.webp" alt="A couple dancing in traditional dress, in an arch" width="900" height="1600">
+            <div class="front-text"><h3 class="script name"><span class="en">Sangeet</span><span class="hi" lang="hi">संगीत</span></h3><p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p></div>
           </div>
           <div class="pcard face back">
             <h3 class="script name name-back"><span class="en">Sangeet</span><span class="hi" lang="hi">संगीत</span></h3>
@@ -604,11 +608,9 @@
       </article>
       <article class="act" style="--c:var(--tomato); --suit:var(--tomato)" aria-label="Panigrahan" role="button" tabindex="0" aria-pressed="false" data-reveal>
         <div class="flip">
-          <div class="pcard face front">
-            <div class="arch bleed" style="--pos:center top;--zoom:1.02"><img src="assets/art/phere.webp" alt="The couple holding hands, their garments tied in a knot" width="1598" height="1600" loading="lazy"></div>
-            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-            <h3 class="script name"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3>
-            <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
+          <div class="pcard face front designed">
+            <img class="card-art" src="assets/art/cards/phere-card.webp" alt="The couple holding hands, their garments tied in a knot, in an arch" width="900" height="1600">
+            <div class="front-text"><h3 class="script name"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3><p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p></div>
           </div>
           <div class="pcard face back">
             <h3 class="script name name-back"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3>
@@ -621,11 +623,9 @@
       </article>
       <article class="act" style="--c:var(--hot-pink); --suit:var(--tomato)" aria-label="Reception" role="button" tabindex="0" aria-pressed="false" data-reveal>
         <div class="flip">
-          <div class="pcard face front">
-            <div class="arch"><img src="assets/art/reception.webp" alt="The couple seated together at the reception, the groom raising a sweet, the bride beside him with her hand raised" width="1600" height="1509" loading="lazy"></div>
-            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-            <h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
-            <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
+          <div class="pcard face front framed">
+            <div class="arch window"><img src="assets/art/reception.webp" alt="The couple seated together at the reception, the groom raising a sweet, the bride beside him with her hand raised" width="1600" height="1509" loading="lazy"></div>
+            <div class="front-text"><h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3><p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p></div>
           </div>
           <div class="pcard face back">
             <h3 class="script name name-back"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
@@ -638,11 +638,9 @@
       </article>
       <article class="act" style="--c:var(--tangerine); --suit:var(--tomato)" aria-label="Reception in Jabalpur" role="button" tabindex="0" aria-pressed="false" data-reveal>
         <div class="flip">
-          <div class="pcard face front">
-            <div class="arch"><div class="burst" aria-hidden="true"></div><img class="elephant" src="assets/art/stock/elephant.webp" alt="A decorated elephant" width="830" height="549" loading="lazy"><span class="city"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></div>
-            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-            <h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
-            <p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p>
+          <div class="pcard face front framed">
+            <div class="arch window"><div class="burst" aria-hidden="true"></div><img class="elephant" src="assets/art/stock/elephant.webp" alt="A decorated elephant" width="830" height="549" loading="lazy"><span class="city"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></div>
+            <div class="front-text"><h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3><p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p></div>
           </div>
           <div class="pcard face back">
             <h3 class="script name name-back"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
