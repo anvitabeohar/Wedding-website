@@ -291,9 +291,21 @@
 
   /* ================= 3. Save the date ================= */
   .savedate { padding: 0 var(--gutter); }
-  .card-date { min-height: 0; padding-block: 40px 38px; }
+  /* the countdown card: the family's jharokha arch (lotus vines, blue ground, cream arched window) */
+  .pcard.card-date {
+    --cw: min(calc(100vw - 32px), calc((100svh - 112px) * .5625), 420px);
+    min-height: 0; aspect-ratio: 1125 / 2000; width: var(--cw);
+    padding: calc(var(--cw) * .5) calc(var(--cw) * .09) calc(var(--cw) * .15); justify-content: flex-start; gap: 0;
+    background: #FDF4E4 url("../assets/art/cards/countdown-arch.webp") center / 100% 100% no-repeat;
+  }
+  .pcard.card-date::after { content: none; }
+  @media (min-width: 900px) { .pcard.card-date { --cw: 380px; height: auto; } }
+  .pcard.card-date .names { margin-top: 0; font-size: clamp(22px, 7.4vw, 30px); }
+  .pcard.card-date dl { margin-top: auto; }
+  .pcard.card-date .count { margin-top: 14px; }
+  .pcard.card-date .btn { margin-top: auto; padding: 10px 16px; font-size: 14px; }
   .card-date .script { font-size: clamp(46px, 14vw, 60px); }
-  .card-date .names { margin-top: 6px; font: 400 26px/1.2 "Rozha One", serif; }
+  .card-date .names { margin-top: 0; font: 400 26px/1.2 "Rozha One", serif; }
   .card-date dl { margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 320px; }
   .card-date dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tomato); }
   .card-date dd { margin: 2px 0 0; font-weight: 700; font-size: 15px; line-height: 1.3; }
