@@ -62,8 +62,25 @@
   .lang-block.hi .amp { font-size: 26px; }
   html[lang="hi"] .small, html[lang="hi"] .eyebrow, html[lang="hi"] .dock a, html[lang="hi"] dt { letter-spacing: .02em; }
   html[lang="hi"] .pcard .small, html[lang="hi"] .pcard .day { font-size: 14px; }
+  .topbar { position: fixed; z-index: 30; top: calc(10px + env(safe-area-inset-top)); right: 10px; display: flex; gap: 8px; align-items: center; }
+  .music {
+    position: relative; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+    background: var(--ink); color: var(--cream); box-shadow: 0 4px 14px rgba(0,0,0,.3); -webkit-tap-highlight-color: transparent;
+  }
+  .music svg { width: 20px; height: 20px; }
+  .music .bars { display: none; gap: 2px; align-items: end; height: 16px; }
+  .music .bars i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: 50% 100%; animation: eq .9s ease-in-out infinite; }
+  .music .bars i:nth-child(2) { animation-delay: -.3s; } .music .bars i:nth-child(3) { animation-delay: -.6s; }
+  @keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+  .music[aria-pressed="true"] { background: var(--sunshine); color: var(--ink); }
+  .music[aria-pressed="true"] svg { display: none; }
+  .music[aria-pressed="true"] .bars { display: flex; }
+  /* a gentle nudge once the curtains are open, until the button is first used */
+  .music.nudge { animation: nudge 1.6s ease-in-out 4.5s 3; }
+  @keyframes nudge { 0%, 100% { box-shadow: 0 4px 14px rgba(0,0,0,.3), 0 0 0 0 rgba(242,205,114,.7); } 50% { box-shadow: 0 4px 14px rgba(0,0,0,.3), 0 0 0 9px rgba(242,205,114,0); } }
+  @media (prefers-reduced-motion: reduce) { .music.nudge { animation: none; } .music .bars i { animation: none; transform: scaleY(.7); } }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .langswitch {
-    position: fixed; z-index: 30; top: calc(10px + env(safe-area-inset-top)); right: 10px;
     display: flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,.3);
   }
   .langswitch button {
@@ -434,7 +451,6 @@
   footer .love { margin: 0; font: 400 52px/1.1 "Wedding Names", "Wedding Deva", "Rozha One", serif; color: var(--sunshine); }
   footer .love .hi { font-family: "Wedding Deva", "Rozha One", serif; font-size: .7em; }
   footer p { margin: 6px 0 0; font-weight: 600; }
-  footer .credit { margin-top: 14px; font-size: 11px; font-weight: 400; opacity: .6; }
 
   /* ================= Reveal on scroll ================= */
   .js [data-reveal] { opacity: 0; transform: translateY(26px) rotate(var(--tilt, 0deg)); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
@@ -746,12 +762,19 @@
 <footer>
   <p class="love"><span class="en">With love</span><span class="hi" lang="hi">सप्रेम</span></p>
   <p><span class="en">Ekshu &amp; Anvita · Jaipur 18–20 February · Jabalpur 26 February 2027</span><span class="hi" lang="hi">इक्षु संग अन्विता · जयपुर 18–20 फ़रवरी · जबलपुर 26 फ़रवरी 2027</span></p>
-  <p class="credit"><span class="en">Ganesh and elephant artwork: Freepik</span><span class="hi" lang="hi">गणेश और हाथी के चित्र: Freepik</span></p>
 </footer>
 
-<div class="langswitch" role="group" aria-label="Language">
-  <button type="button" data-lang="en" aria-pressed="true">EN</button>
-  <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिं</button>
+<div class="topbar">
+  <button type="button" class="music nudge" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.2l12-2.4v12.7a3 3 0 1 1-2-2.83V6.25l-8 1.6z"/></svg>
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="sr-only"><span class="en">Music</span><span class="hi" lang="hi">संगीत</span></span>
+  </button>
+  <audio id="bgm" src="../assets/audio/sitar.mp3" preload="none" loop></audio>
+  <div class="langswitch" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिं</button>
+  </div>
 </div>
 
 <nav class="dock" aria-label="Sections">
@@ -778,6 +801,29 @@
   const fromLink = new URLSearchParams(location.search).get('lang');
   setLang(fromLink === 'hi' || fromLink === 'en' ? fromLink : savedLang === 'hi' ? 'hi' : 'en', false);
   langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+
+  // music: never autoplays; the button starts it with a fade and stops it with one
+  const bgm = document.getElementById('bgm'), musicBtn = document.querySelector('.music');
+  const VOL = .55; let fadeTimer, wanted = false;
+  // steps a fixed number of times, so it also ends where volume is read-only (iPhone)
+  const fadeTo = (target, done) => {
+    clearInterval(fadeTimer);
+    const from = bgm.volume, steps = 20; let i = 0;
+    fadeTimer = setInterval(() => {
+      i++; try { bgm.volume = from + (target - from) * (i / steps); } catch (e) {}
+      if (i >= steps) { clearInterval(fadeTimer); if (done) done(); }
+    }, 60);
+  };
+  const play = () => { try { bgm.volume = 0; } catch (e) {} const p = bgm.play(); if (p) p.catch(() => setMusic(false)); fadeTo(VOL); };
+  const setMusic = (on) => {
+    wanted = on; musicBtn.setAttribute('aria-pressed', on); musicBtn.classList.remove('nudge');
+    if (on) play(); else fadeTo(0, () => bgm.pause());
+  };
+  musicBtn.addEventListener('click', () => setMusic(!wanted));
+  document.addEventListener('visibilitychange', () => {
+    if (!wanted) return;
+    if (document.hidden) { clearInterval(fadeTimer); bgm.pause(); } else play();
+  });
 
   // 1. the arrival: the doli and the baraat walk in, then hearts and petals burst
   const deal = document.querySelector('.deal');
