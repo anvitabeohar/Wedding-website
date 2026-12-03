@@ -7,5 +7,5 @@ asks for attribution, which is in the site footer (footer credit line). The file
 |---|---|---|
 | ganesh.webp | elegant ganesh chaturthi wishes background in line art | Ganesh only, lines recoloured to tomato (#E8341C) |
 | elephant.webp | Design elements collection for diwali festival celebration | elephant only, background removed |
-| frame.webp | Flat ram navami invitation template | the border band and corner paisley clusters only, centre made transparent |
 | ../cards/back-red.webp | Hand drawn playing card back design illustration | the red card back cut out of the pair |
+| ../cards/frame.webp | the family's own geometric frame design | used as a 9-slice border on the invitation, blessings and countdown cards |

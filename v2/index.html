@@ -86,7 +86,9 @@
   .dates .sep::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; background: var(--d-rule); transform: translate(-50%, -50%) rotate(45deg); }
   .dates .year { grid-column: 1 / -1; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .5em; padding-left: .5em; color: var(--d-city); }
   html[lang="hi"] .dates .where { letter-spacing: .04em; font-size: 14px; }
-  .dates.on-card { --d-city: var(--tomato); --d-text: var(--ink); --d-rule: var(--tangerine); padding: 0; }
+  .dates.on-card { --d-city: var(--tomato); --d-text: var(--ink); --d-rule: var(--tangerine); padding: 0; column-gap: 10px; width: 100%; }
+  .dates.on-card .days { font-size: clamp(14px, 4.4vw, 20px); }
+  .dates.on-card .where { letter-spacing: .16em; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 20px;
     border-radius: 999px; border: 3px solid var(--ink); background: var(--sunshine); color: var(--ink);
@@ -225,16 +227,16 @@
     position: relative; isolation: isolate; width: 100%; max-width: 420px; margin: 0 auto;
     min-height: calc(100svh - 112px);
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    padding: 40px 32px 40px;
+    padding: 46px 44px 46px;
     background: var(--cream); color: var(--ink);
     border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 8px 0 rgba(0,0,0,.35);
   }
-  /* the paisley frame (Freepik "Flat ram navami invitation template"): band and corner clusters, 9-slice */
+  /* the family's geometric frame (pink, green triangles, gold diamonds, blue corners), 9-slice so it fits any card height */
   .pcard { overflow: hidden; }
   .pcard::after {
     content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    border-style: solid; border-width: var(--fw, 62px);
-    border-image: url("../assets/art/stock/frame.webp") 390 round;
+    border-style: solid; border-width: var(--fw, 32px);
+    border-image: url("../assets/art/cards/frame.webp") 86 80 94 80 round;
   }
   .pcard > * { position: relative; z-index: 1; }
   .pcard p, .pcard h3 { margin: 0; }
@@ -272,13 +274,19 @@
   .card-bless .elders { margin-top: 6px; font-weight: 600; line-height: 1.5; }
   .card-bless .hosts { font: 400 20px/1.35 "Rozha One", serif; }
   .card-bless .line { margin-top: 6px; max-width: 30ch; line-height: 1.5; }
-  .card-bless .pair { font-size: clamp(36px, 11vw, 46px); margin-top: 8px; }
+  .card-bless .pair { font-size: clamp(30px, 9.5vw, 42px); margin-top: 8px; }
   .card-bless .of { margin-top: 4px; line-height: 1.5; }
   .card-bless .of .hosts { display: block; }
   .card-bless .of-lead { display: block; font-size: 14px; }
   .card-bless .family { margin-top: 4px; font: 400 22px/1.3 "Rozha One", serif; }
   .card-bless .pair + .line, .card-bless .line + .line { margin-top: 8px; }
-  .card-bless .flourish { margin: 5px auto; }
+  .card-bless .flourish { margin: 3px auto; }
+  .card-bless, .card-cover { padding-top: 40px; padding-bottom: 40px; }
+  .card-bless .line, .card-bless .of, .card-bless .elders { font-size: 14px; line-height: 1.38; }
+  .card-bless .hosts { font-size: 18px; line-height: 1.3; }
+  html[lang="hi"] .card-bless .line { font-size: 13px; line-height: 1.4; }
+  html[lang="hi"] .card-bless .hosts { font-size: 16.5px; }
+  .card-date .btn { white-space: normal; text-align: left; }
   .card-bless .line { font-size: 14.5px; line-height: 1.45; }
 
   /* ================= 3. Save the date ================= */
@@ -404,7 +412,7 @@
 
   /* short phones (iPhone SE and similar): tighten so each card still fits one screen */
   @media (max-height: 620px) {
-    .pcard { padding: 34px 26px 34px; --fw: 54px; }
+    .pcard { padding: 38px 36px 38px; --fw: 28px; }
     .pcard .arch { height: clamp(120px, 22svh, 160px); margin-top: 8px; }
     .flourish { margin: 8px auto; }
     .act .name { font-size: 44px; }
@@ -422,7 +430,15 @@
     .card-bless .flourish { margin: 4px auto; width: 100px; height: 18px; }
     .card-bless .line, .card-bless .of, .card-bless .elders { font-size: 13px; line-height: 1.35; }
     .card-bless .small { line-height: 1.4; }
-    .card-bless .family { font-size: 18px; }
+    .card-bless .family { font-size: 16px; }
+    .card-bless, .card-cover { padding: 32px 34px; }
+    .card-bless .line, .card-bless .of, .card-bless .elders { font-size: 12.5px; line-height: 1.3; }
+    html[lang="hi"] .card-bless .line { font-size: 11.5px; line-height: 1.35; }
+    html[lang="hi"] .card-bless .hosts { font-size: 14px; }
+    .card-bless .hosts { font-size: 15px; }
+    .card-bless .pair { font-size: 28px; }
+    .card-cover .shloka { font-size: 12px; }
+    .card-cover .ganesh { height: 44px; }
   }
   @media (min-width: 900px) {
     .invite { grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; }
@@ -689,7 +705,7 @@
 <footer>
   <p class="love"><span class="en">With love</span><span class="hi" lang="hi">सप्रेम</span></p>
   <p><span class="en">Ekshu &amp; Anvita · Jaipur 18–20 February · Jabalpur 26 February 2027</span><span class="hi" lang="hi">इक्षु संग अन्विता · जयपुर 18–20 फ़रवरी · जबलपुर 26 फ़रवरी 2027</span></p>
-  <p class="credit"><span class="en">Ganesh, elephant and card border artwork: Freepik</span><span class="hi" lang="hi">गणेश, हाथी और कार्ड बॉर्डर के चित्र: Freepik</span></p>
+  <p class="credit"><span class="en">Ganesh and elephant artwork: Freepik</span><span class="hi" lang="hi">गणेश और हाथी के चित्र: Freepik</span></p>
 </footer>
 
 <div class="langswitch" role="group" aria-label="Language">
