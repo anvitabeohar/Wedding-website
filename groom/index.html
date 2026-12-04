@@ -915,12 +915,21 @@
 
   // countdown to the first celebration (19 Feb 2027, India time)
   const start = new Date('2027-02-19T00:00:00+05:30');
-  const days = Math.ceil((start - Date.now()) / 864e5);
   const d = document.getElementById('days'), lbl = document.getElementById('days-label');
   const label = (en, hi) => { lbl.innerHTML = `<span class="en">${en}</span><span class="hi" lang="hi">${hi}</span>`; };
-  if (days > 1) d.textContent = days;
-  else if (days === 1) { d.textContent = '1'; label('day to go', 'दिन शेष'); }
-  else { d.textContent = '♥'; label('Let the celebrations begin', 'उत्सव आरंभ'); }
+  let shown;
+  const showDays = () => {
+    const days = Math.ceil((start - Date.now()) / 864e5);
+    if (days === shown) return; shown = days;
+    if (days > 1) { d.textContent = days; label('days to go', 'दिन शेष'); }
+    else if (days === 1) { d.textContent = '1'; label('day to go', 'दिन शेष'); }
+    else { d.textContent = '♥'; label('Let the celebrations begin', 'उत्सव आरंभ'); }
+  };
+  showDays();
+  // a phone can keep the page open for days: count again when it comes back into view, and each minute while it is open
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) showDays(); });
+  addEventListener('pageshow', showDays);
+  setInterval(showDays, 60000);
 
   // dock: shown after the opening, highlights the section on screen
   const dock = document.querySelector('.dock'), links = [...dock.querySelectorAll('a[data-sec]')];
