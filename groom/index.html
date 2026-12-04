@@ -469,6 +469,8 @@
   .venue .when { margin: 8px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tomato); }
   html[lang="hi"] .venue .when { letter-spacing: .02em; font-size: 14px; }
   .venue .what { margin: 4px 0 12px; font-size: 13.5px; line-height: 1.4; text-wrap: balance; }
+  .venue .addr { margin: 6px 0 12px; font-style: normal; font-size: 13px; line-height: 1.45; text-wrap: balance; }
+  html[lang="hi"] .venue .addr { font-size: 13.5px; line-height: 1.55; }
   .venue .btn { margin-top: auto; min-height: 40px; padding: 8px 14px; font-size: 14px; gap: 6px; }
   .venue .info > .btn { align-self: stretch; justify-content: center; }
   .venue .btn svg { width: 16px; height: 16px; flex: none; }
@@ -479,8 +481,10 @@
     .venue h3 { font-size: 18px; }
     .venue .when { font-size: 11px; letter-spacing: .08em; white-space: nowrap; }
     .venue .what { font-size: 13px; }
+    .venue .addr { font-size: 12px; }
+    html[lang="hi"] .venue .addr { font-size: 12.5px; }
   }
-  @media (min-width: 900px) { .venue .grid { gap: 20px; } .venue .info { padding: 16px 16px 18px; } .venue .what { font-size: 15px; } }
+  @media (min-width: 900px) { .venue .grid { gap: 20px; } .venue .info { padding: 16px 16px 18px; } .venue .what { font-size: 15px; } .venue .addr { font-size: 14px; } }
 
   footer { text-align: center; padding: 8px var(--gutter) calc(120px + env(safe-area-inset-bottom)); }
   footer .love { margin: 0; font: 400 52px/1.1 "Wedding Names", "Wedding Deva", "Rozha One", serif; color: var(--sunshine); }
@@ -752,8 +756,8 @@
         <div class="info">
           <h3 class="display"><span class="en">Gopal Bagh Resort</span><span class="hi" lang="hi">गोपाल बाग रिसॉर्ट</span></h3>
           <p class="when"><span class="en">19–20 February</span><span class="hi" lang="hi">19–20 फ़रवरी</span></p>
-          <p class="what"><span class="en">Haldi, Sangeet, Panigrahan &amp; Reception</span><span class="hi" lang="hi">हल्दी, संगीत, पाणिग्रहण एवं प्रीतिभोज</span></p>
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gopal+Bagh+Resort+Jaipur" target="_blank" rel="noopener"><span class="en">Maps</span><span class="hi" lang="hi">मानचित्र</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <address class="addr"><span class="en">Patrakar Colony Main Rd, opp. Raheja Homes, Mansarovar, Jaipur, Rajasthan 302020</span><span class="hi" lang="hi">पत्रकार कॉलोनी मेन रोड, रहेजा होम्स के सामने, मानसरोवर, जयपुर, राजस्थान 302020</span></address>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gopal+Bagh+Resort%2C+Patrakar+Colony+Main+Rd%2C+Mansarovar%2C+Jaipur+302020" target="_blank" rel="noopener"><span class="en">Maps</span><span class="hi" lang="hi">मानचित्र</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </div>
       <div class="card" data-reveal>
