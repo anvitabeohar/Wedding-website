@@ -294,68 +294,49 @@
 
   /* the blessings card: one clear order — the couple, then the parents, then everyone else.
      Names in the couple's red script are the largest; parents in the display serif; the rest small and quiet. */
-  .pcard.card-bless { padding: 34px 42px; justify-content: center; }
-  .pcard.card-bless .small { font-size: 10.5px; letter-spacing: .2em; line-height: 1.5; opacity: .72; }
-  .pcard.card-bless .elders { margin-top: 4px; font-size: 13px; font-weight: 500; line-height: 1.4; }
-  .pcard.card-bless .flourish { width: 108px; height: 18px; margin: 10px auto; }
-  .pcard.card-bless .hosts { font: 400 17px/1.25 "Wedding Deva", "Rozha One", serif; text-wrap: balance; }
-  .pcard.card-bless .line { margin-top: 6px; max-width: 32ch; font-size: 13px; line-height: 1.45; text-wrap: balance; }
-  /* the couple on their own lines; every size goes through --pair so the Hindi names can be scaled at once */
-  .pcard.card-bless .pair { margin: 10px 0 6px; --pair: clamp(32px, 10vw, 40px); font-size: calc(var(--pair) * var(--pair-k, 1)); line-height: 1; }
-  .pcard.card-bless .lang-block.hi .pair { --pair-k: .8; line-height: 1.08; margin-top: 2px; padding-bottom: .18em; }
-  .pcard.card-bless .lang-block.hi .pair .with { line-height: 1.35; }
-  .pcard.card-bless .pair .with { display: block; font-size: .42em; line-height: 1.3; }
+  .pcard.card-bless { padding: 48px 44px; justify-content: center; }
+  .pcard.card-bless .small { font-size: 11px; letter-spacing: .2em; line-height: 1.5; opacity: .72; }
+  .pcard.card-bless .elders { margin-top: 6px; font-size: 14.5px; font-weight: 500; line-height: 1.5; }
+  .pcard.card-bless .flourish { width: 120px; height: 20px; margin: 20px auto; }
+  .pcard.card-bless .hosts { font: 400 19px/1.3 "Wedding Deva", "Rozha One", serif; text-wrap: balance; }
+  .pcard.card-bless .line { margin-top: 10px; max-width: 32ch; font-size: 14.5px; line-height: 1.5; text-wrap: balance; }
+  /* the couple, each name on its own line with a small with/संग between; --pair lets the Hindi names scale as one */
+  .pcard.card-bless .pair { margin: 22px 0 16px; --pair: clamp(40px, 12.5vw, 50px); font-size: calc(var(--pair) * var(--pair-k, 1)); line-height: 1.05; }
+  .pcard.card-bless .pair .with { display: block; font-size: .4em; line-height: 1.55; }
+  .pcard.card-bless .lang-block.hi .pair { --pair-k: .86; line-height: 1.15; padding-bottom: .1em; }
+  .pcard.card-bless .lang-block.hi .pair .with { line-height: 1.5; }
   .pcard.card-bless .of { margin: 0; line-height: 1.3; }
-  .pcard.card-bless .of-lead { display: block; font-size: 12px; opacity: .72; margin-bottom: 2px; }
+  .pcard.card-bless .of-lead { display: block; font-size: 13px; opacity: .72; margin-bottom: 4px; }
   .pcard.card-bless .of .hosts { display: block; }
-  .pcard.card-bless .of + .line { margin-top: 10px; }
-  .pcard.card-bless .family { margin-top: 4px; font: 400 15px/1.35 "Wedding Deva", "Rozha One", serif; }
-  html[lang="hi"] .pcard.card-bless .small { font-size: 13px; letter-spacing: .02em; }
-  html[lang="hi"] .pcard.card-bless .elders { font-size: 14px; }
-  html[lang="hi"] .pcard.card-bless .hosts { font-size: 18px; }
-  html[lang="hi"] .pcard.card-bless .line { font-size: 13px; line-height: 1.55; max-width: 34ch; }
-  html[lang="hi"] .pcard.card-bless .family { font-size: 17px; }
-  /* tall phones: the same order, one step larger */
-  @media (min-height: 720px) and (max-width: 899px) {
-    .pcard.card-bless .small { font-size: 11.5px; }
-    .pcard.card-bless .elders { font-size: 14.5px; }
-    .pcard.card-bless { padding-top: 30px; padding-bottom: 30px; }
-    .pcard.card-bless .flourish { width: 120px; height: 20px; margin: 7px auto; }
-    .pcard.card-bless .hosts { font-size: 19px; }
-    .pcard.card-bless .line { font-size: 14.5px; }
-    .pcard.card-bless .pair { --pair: clamp(32px, 10vw, 40px); margin: 8px 0 4px; }
-    .pcard.card-bless .of-lead { font-size: 13px; }
-    .pcard.card-bless .family { font-size: 17px; }
-    html[lang="hi"] .pcard.card-bless .small { font-size: 14px; }
-    html[lang="hi"] .pcard.card-bless .elders { font-size: 15px; }
-    html[lang="hi"] .pcard.card-bless .hosts { font-size: 19.5px; }
-    html[lang="hi"] .pcard.card-bless .line { font-size: 14px; line-height: 1.45; }
-    html[lang="hi"] .pcard.card-bless .family { font-size: 19px; }
+  .pcard.card-bless .who { display: inline-block; }
+  .pcard.card-bless .of + .line { margin-top: 16px; }
+  .pcard.card-bless .family { margin-top: 6px; font: 400 17px/1.45 "Wedding Deva", "Rozha One", serif; }
+  html[lang="hi"] .pcard.card-bless .small { font-size: 14px; letter-spacing: .02em; }
+  html[lang="hi"] .pcard.card-bless .elders { font-size: 15.5px; line-height: 1.6; }
+  html[lang="hi"] .pcard.card-bless .hosts { font-size: 20px; line-height: 1.4; }
+  html[lang="hi"] .pcard.card-bless .line { font-size: 14.5px; line-height: 1.7; max-width: 34ch; }
+  html[lang="hi"] .pcard.card-bless .family { font-size: 19px; line-height: 1.5; }
+  /* the narrowest phones: a little less side padding and smaller parents' names so each name keeps to one line */
+  @media (max-width: 359px) {
+    .pcard.card-bless { padding: 42px 36px; }
+    .pcard.card-bless .line, html[lang="hi"] .pcard.card-bless .line { font-size: 13.5px; }
+    .pcard.card-bless .hosts { font-size: 17px; }
+    html[lang="hi"] .pcard.card-bless .hosts { font-size: 18px; }
   }
-  /* phones with less height (browser bars showing) */
-  @media (max-height: 719px) {
-    .pcard.card-bless { padding: 30px 40px; }
-    .pcard.card-bless .flourish { margin: 5px auto; height: 16px; }
-    .pcard.card-bless .pair { margin: 4px 0 0; --pair: clamp(26px, 8vw, 32px); }
-    .pcard.card-bless .line { font-size: 12.5px; line-height: 1.4; }
-    html[lang="hi"] .pcard.card-bless .line { font-size: 12.5px; line-height: 1.5; }
-  }
-  @media (max-height: 620px) {
-    .pcard.card-bless { padding: 26px 34px; }
-    .pcard.card-bless .small { font-size: 9.5px; }
-    .pcard.card-bless .elders { font-size: 12px; }
-    .pcard.card-bless .flourish { margin: 3px auto; width: 90px; height: 14px; }
-    .pcard.card-bless .hosts { font-size: 15px; }
-    .pcard.card-bless .line { font-size: 11.5px; line-height: 1.35; margin-top: 4px; }
-    .pcard.card-bless .pair { margin: 2px 0 0; --pair: 25px; }
-    .pcard.card-bless .pair .with { line-height: 1.1; }
-    .pcard.card-bless .of-lead { font-size: 11px; }
-    .pcard.card-bless .family { font-size: 14px; }
-    html[lang="hi"] .pcard.card-bless .small { font-size: 12px; }
-    html[lang="hi"] .pcard.card-bless .elders { font-size: 12.5px; }
-    html[lang="hi"] .pcard.card-bless .hosts { font-size: 15.5px; }
-    html[lang="hi"] .pcard.card-bless .line { font-size: 11px; line-height: 1.3; }
-    html[lang="hi"] .pcard.card-bless .family { font-size: 14.5px; }
+  /* desktop: the card sits beside the invite cover, so the same order a step smaller keeps the two the same height */
+  @media (min-width: 900px) {
+    .pcard.card-bless { padding: 36px 44px; }
+    .pcard.card-bless .elders { font-size: 13.5px; line-height: 1.45; }
+    .pcard.card-bless .flourish { width: 108px; height: 18px; margin: 12px auto; }
+    .pcard.card-bless .hosts { font-size: 17px; }
+    .pcard.card-bless .line { margin-top: 6px; font-size: 13.5px; line-height: 1.45; }
+    .pcard.card-bless .pair { margin: 12px 0 10px; --pair: 38px; }
+    .pcard.card-bless .of + .line { margin-top: 12px; }
+    .pcard.card-bless .family { font-size: 15px; }
+    html[lang="hi"] .pcard.card-bless .elders { font-size: 14.5px; line-height: 1.5; }
+    html[lang="hi"] .pcard.card-bless .hosts { font-size: 18px; line-height: 1.35; }
+    html[lang="hi"] .pcard.card-bless .line { font-size: 13.5px; line-height: 1.6; }
+    html[lang="hi"] .pcard.card-bless .family { font-size: 17px; }
   }
 
   /* ================= 3. Save the date ================= */
@@ -630,12 +611,12 @@
     <article class="pcard card-bless" style="--c:var(--cobalt); --suit:var(--tomato)" data-reveal>
       <div class="lang-block en">
       <p class="small">With the blessings of</p>
-      <p class="elders">Late Smt. Supyar Devi<br>&amp; Late Shri Shrinarayan Master ji</p>
+      <p class="elders">Late Smt. Supyar Devi<br>&amp; Late Shri Shrinarayan Master&nbsp;ji</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-      <p class="hosts">Dr. Urmila Chauhan &amp; Dr. Harishchandra Singh</p>
+      <p class="hosts"><span class="who">Dr. Urmila Chauhan &amp;</span> <span class="who">Dr. Harishchandra Singh</span></p>
       <p class="line">joyfully invite you to the wedding of their son</p>
       <p class="script pair">Ekshu <span class="with">with</span> Anvita</p>
-      <p class="of"><span class="of-lead">daughter of</span><span class="hosts">Smt. Rachita Beohar &amp; Shri Arvind Beohar</span></p>
+      <p class="of"><span class="of-lead">daughter of</span><span class="hosts"><span class="who">Smt. Rachita Beohar &amp;</span> <span class="who">Shri Arvind Beohar</span></span></p>
       <p class="line">Your loving presence and blessings will make the occasion complete.</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
       <p class="small">Sharing in the joy</p>
@@ -645,10 +626,10 @@
       <p class="small">स्नेही स्वजन,</p>
       <p class="elders">स्व. श्रीमती सुप्यार देवी एवं<br>स्व. श्री श्रीनारायण मास्टर जी<br>के शुभाशीर्वाद से</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-      <p class="hosts">श्रीमती डॉ. उर्मिला चौहान एवं डॉ. हरिशचन्द्र सिंह</p>
+      <p class="hosts"><span class="who">श्रीमती डॉ. उर्मिला चौहान एवं</span> <span class="who">डॉ. हरिशचन्द्र सिंह</span></p>
       <p class="line">के सुपुत्र</p>
       <p class="script pair">इक्षु <span class="with">संग</span> अन्विता</p>
-      <p class="of hosts">सुपुत्री श्रीमती रचिता ब्यौहार एवं श्री अरविन्द ब्यौहार</p>
+      <p class="of"><span class="of-lead">सुपुत्री</span><span class="hosts"><span class="who">श्रीमती रचिता ब्यौहार एवं</span> <span class="who">श्री अरविन्द ब्यौहार</span></span></p>
       <p class="line">के शुभ विवाह का अवसर आया है। पावन परिणय की इस मांगलिक बेला पर आपकी स्नेहिल उपस्थिति प्रार्थनीय है। हमारी हार्दिक अभिलाषा है कि आपके स्नेह एवं शुभाशीष से नव दम्पति का जीवन मंगलमय और आलोकित हो।</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
       <p class="small">दर्शनाभिलाषी</p>
