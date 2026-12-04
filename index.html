@@ -437,6 +437,9 @@
   @keyframes nudgeHint { 0%, 70%, 100% { transform: none; } 80% { transform: rotate(-3deg); } 90% { transform: rotate(3deg); } }
   .act .name { font-size: clamp(50px, 15vw, 62px); margin-top: 2px; line-height: 1; }
   .act .name.name-back { font-size: clamp(40px, 12vw, 50px); }
+  .act .name .place { display: block; margin-top: .12em; font-size: .5em; line-height: 1.1; }
+  .act .front .name .place { display: inline; margin: 0 0 0 .2em; font-size: .42em; }
+  html[lang="hi"] .act .front .name .place { display: block; margin: 0; font-size: .72em; }
   .act .blurb { max-width: 30ch; margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--ink); font-style: italic; }
   .act .blurb .hi { font-style: normal; }
   .act .details { margin-top: 10px; display: grid; gap: 2px; line-height: 1.4; font-size: 16px; }
@@ -730,10 +733,10 @@
         <div class="flip">
           <div class="pcard face front designed">
             <img class="card-art" src="assets/art/cards/jabalpur-card.webp" alt="The bride and groom side by side, she in a rani-pink lehenga, he in an orange angrakha, in an arch" width="900" height="1600" loading="lazy">
-            <div class="front-text"><h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3><p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p></div>
+            <div class="front-text"><h3 class="script name"><span class="en">Reception<span class="place">(Jabalpur)</span></span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज<span class="place">(जबलपुर)</span></span></h3><p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p></div>
           </div>
           <div class="pcard face back">
-            <h3 class="script name name-back"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span></h3>
+            <h3 class="script name name-back"><span class="en">Reception<span class="place">(Jabalpur)</span></span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज<span class="place">(जबलपुर)</span></span></h3>
             <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
             <div class="details en"><p class="date">Friday, 26 February</p><p>From 7 pm</p><p>Orika Club, Jabalpur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 26 फ़रवरी</p><p>संध्या 7 बजे से</p><p>ओरिका क्लब, जबलपुर</p></div>
         <p class="blurb"><span class="en">A welcome and blessing ceremony for the newlyweds in Jabalpur, with family and friends.</span><span class="hi" lang="hi">जबलपुर में परिवार और मित्रों के साथ नव युगल का स्वागत और आशीर्वाद समारोह।</span></p>
@@ -816,9 +819,11 @@
   setLang(fromLink === 'hi' || fromLink === 'en' ? fromLink : savedLang === 'hi' ? 'hi' : 'en', false);
   langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
 
-  // music: never autoplays; the button starts it with a fade and stops it with one
+  // music: on by default. Browsers allow sound only once the guest has touched the page, so it tries at once
+  // and otherwise starts on the first tap anywhere. The button turns it off (with a fade); a guest's "off" is remembered.
   const bgm = document.getElementById('bgm'), musicBtn = document.querySelector('.music');
-  const VOL = .55; let fadeTimer, wanted = false;
+  const VOL = .55; let fadeTimer, wanted = true;
+  try { if (localStorage.getItem('music') === 'off') wanted = false; } catch (e) {}
   // steps a fixed number of times, so it also ends where volume is read-only (iPhone)
   const fadeTo = (target, done) => {
     clearInterval(fadeTimer);
@@ -828,17 +833,23 @@
       if (i >= steps) { clearInterval(fadeTimer); if (done) done(); }
     }, 60);
   };
-  // starts at full volume, on the first tabla stroke (the track is trimmed to begin there)
-  const play = () => { clearInterval(fadeTimer); try { bgm.volume = VOL; } catch (e) {} const p = bgm.play(); if (p) p.catch(() => setMusic(false)); };
-  // fetch the track quietly once the page has loaded, so a tap plays at once
-  let warmed = false;
-  const warm = () => { if (warmed) return; warmed = true; bgm.preload = 'auto'; try { bgm.load(); } catch (e) {} };
-  addEventListener('load', () => setTimeout(warm, 1500), { once: true });
-  addEventListener('touchstart', warm, { once: true, passive: true });
+  // starts at full volume, on the first tabla stroke (the track is trimmed to begin there); if the browser
+  // blocks it, the first tap anywhere starts it
+  const play = () => { clearInterval(fadeTimer); try { bgm.volume = VOL; } catch (e) {} const p = bgm.play(); if (p) p.catch(() => {}); };
+  const onFirstTap = (e) => {
+    if (e.target.closest && e.target.closest('.music')) return; // the button itself decides
+    if (wanted && bgm.paused) play();
+  };
+  ['pointerup', 'touchend', 'keydown'].forEach((t) => document.addEventListener(t, onFirstTap, { capture: true, passive: true }));
+  bgm.addEventListener('playing', () => ['pointerup', 'touchend', 'keydown'].forEach((t) => document.removeEventListener(t, onFirstTap, { capture: true })), { once: true });
   const setMusic = (on) => {
     wanted = on; musicBtn.setAttribute('aria-pressed', on); musicBtn.classList.remove('nudge');
+    try { localStorage.setItem('music', on ? 'on' : 'off'); } catch (e) {}
     if (on) play(); else fadeTo(0, () => bgm.pause());
   };
+  musicBtn.setAttribute('aria-pressed', wanted);
+  if (wanted) { bgm.preload = 'auto'; play(); }
+  else addEventListener('load', () => setTimeout(() => { bgm.preload = 'auto'; try { bgm.load(); } catch (e) {} }, 1500), { once: true });
   musicBtn.addEventListener('click', () => setMusic(!wanted));
   document.addEventListener('visibilitychange', () => {
     if (!wanted) return;
