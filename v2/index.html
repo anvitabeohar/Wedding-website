@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B47B0">
-<title>Ekshu &amp; Anvita</title>
-<meta name="description" content="The wedding of Ekshu and Anvita: 18–20 February 2027 at Gopal Bagh Resort, Jaipur, and a reception on 26 February in Jabalpur.">
+<title>Anvita &amp; Ekshu</title>
+<meta name="description" content="The wedding of Anvita and Ekshu: 18–20 February 2027 at Gopal Bagh Resort, Jaipur, and a reception on 26 February in Jabalpur.">
 <!-- link preview when the site is shared (WhatsApp, iMessage); previews need absolute URLs -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anvitabeohar.github.io/Wedding-website/v2/">
@@ -300,7 +300,11 @@
   .pcard.card-bless .flourish { width: 108px; height: 18px; margin: 10px auto; }
   .pcard.card-bless .hosts { font: 400 17px/1.25 "Wedding Deva", "Rozha One", serif; text-wrap: balance; }
   .pcard.card-bless .line { margin-top: 6px; max-width: 32ch; font-size: 13px; line-height: 1.45; text-wrap: balance; }
-  .pcard.card-bless .pair { margin: 10px 0 6px; font-size: clamp(32px, 10vw, 40px); line-height: 1.1; }
+  /* the couple on their own lines; every size goes through --pair so the Hindi names can be scaled at once */
+  .pcard.card-bless .pair { margin: 10px 0 6px; --pair: clamp(32px, 10vw, 40px); font-size: calc(var(--pair) * var(--pair-k, 1)); line-height: 1; }
+  .pcard.card-bless .lang-block.hi .pair { --pair-k: .8; line-height: 1.08; margin-top: 2px; padding-bottom: .18em; }
+  .pcard.card-bless .lang-block.hi .pair .with { line-height: 1.35; }
+  .pcard.card-bless .pair .with { display: block; font-size: .42em; line-height: 1.3; }
   .pcard.card-bless .of { margin: 0; line-height: 1.3; }
   .pcard.card-bless .of-lead { display: block; font-size: 12px; opacity: .72; margin-bottom: 2px; }
   .pcard.card-bless .of .hosts { display: block; }
@@ -315,23 +319,24 @@
   @media (min-height: 720px) and (max-width: 899px) {
     .pcard.card-bless .small { font-size: 11.5px; }
     .pcard.card-bless .elders { font-size: 14.5px; }
-    .pcard.card-bless .flourish { width: 120px; height: 20px; margin: 12px auto; }
+    .pcard.card-bless { padding-top: 30px; padding-bottom: 30px; }
+    .pcard.card-bless .flourish { width: 120px; height: 20px; margin: 7px auto; }
     .pcard.card-bless .hosts { font-size: 19px; }
     .pcard.card-bless .line { font-size: 14.5px; }
-    .pcard.card-bless .pair { font-size: clamp(36px, 11vw, 44px); margin: 14px 0 8px; }
+    .pcard.card-bless .pair { --pair: clamp(32px, 10vw, 40px); margin: 8px 0 4px; }
     .pcard.card-bless .of-lead { font-size: 13px; }
     .pcard.card-bless .family { font-size: 17px; }
     html[lang="hi"] .pcard.card-bless .small { font-size: 14px; }
     html[lang="hi"] .pcard.card-bless .elders { font-size: 15px; }
     html[lang="hi"] .pcard.card-bless .hosts { font-size: 19.5px; }
-    html[lang="hi"] .pcard.card-bless .line { font-size: 14px; line-height: 1.5; }
+    html[lang="hi"] .pcard.card-bless .line { font-size: 14px; line-height: 1.45; }
     html[lang="hi"] .pcard.card-bless .family { font-size: 19px; }
   }
   /* phones with less height (browser bars showing) */
   @media (max-height: 719px) {
     .pcard.card-bless { padding: 30px 40px; }
-    .pcard.card-bless .flourish { margin: 7px auto; height: 16px; }
-    .pcard.card-bless .pair { margin: 8px 0 4px; font-size: clamp(30px, 9vw, 36px); }
+    .pcard.card-bless .flourish { margin: 5px auto; height: 16px; }
+    .pcard.card-bless .pair { margin: 4px 0 0; --pair: clamp(26px, 8vw, 32px); }
     .pcard.card-bless .line { font-size: 12.5px; line-height: 1.4; }
     html[lang="hi"] .pcard.card-bless .line { font-size: 12.5px; line-height: 1.5; }
   }
@@ -339,18 +344,18 @@
     .pcard.card-bless { padding: 26px 34px; }
     .pcard.card-bless .small { font-size: 9.5px; }
     .pcard.card-bless .elders { font-size: 12px; }
-    .pcard.card-bless .flourish { margin: 4px auto; width: 90px; height: 14px; }
+    .pcard.card-bless .flourish { margin: 3px auto; width: 90px; height: 14px; }
     .pcard.card-bless .hosts { font-size: 15px; }
     .pcard.card-bless .line { font-size: 11.5px; line-height: 1.35; margin-top: 4px; }
-    .pcard.card-bless .pair { margin: 6px 0 2px; font-size: 28px; }
+    .pcard.card-bless .pair { margin: 2px 0 0; --pair: 25px; }
+    .pcard.card-bless .pair .with { line-height: 1.1; }
     .pcard.card-bless .of-lead { font-size: 11px; }
     .pcard.card-bless .family { font-size: 14px; }
     html[lang="hi"] .pcard.card-bless .small { font-size: 12px; }
     html[lang="hi"] .pcard.card-bless .elders { font-size: 12.5px; }
     html[lang="hi"] .pcard.card-bless .hosts { font-size: 15.5px; }
-    html[lang="hi"] .pcard.card-bless .line { font-size: 11px; line-height: 1.4; }
+    html[lang="hi"] .pcard.card-bless .line { font-size: 11px; line-height: 1.3; }
     html[lang="hi"] .pcard.card-bless .family { font-size: 14.5px; }
-    html[lang="hi"] .pcard.card-bless .pair { font-size: 26px; }
   }
 
   /* ================= 3. Save the date ================= */
@@ -582,7 +587,7 @@
   <div class="petals" aria-hidden="true"><i style="--x:6%;--d:-1s;--t:9s;--s:12px;--c:#F47A2A"></i><i style="--x:18%;--d:-5s;--t:11s;--s:10px;--c:#F2CD72"></i><i style="--x:31%;--d:-2.5s;--t:8s;--s:13px;--c:#F47A2A"></i><i style="--x:44%;--d:-7s;--t:12s;--s:9px;--c:#FBF3E4"></i><i style="--x:57%;--d:-3.5s;--t:10s;--s:12px;--c:#F2CD72"></i><i style="--x:69%;--d:-0.5s;--t:9.5s;--s:11px;--c:#F47A2A"></i><i style="--x:81%;--d:-6s;--t:11.5s;--s:10px;--c:#F2CD72"></i><i style="--x:93%;--d:-4s;--t:8.5s;--s:13px;--c:#F47A2A"></i><i style="--x:25%;--d:-8.5s;--t:13s;--s:9px;--c:#EC4F9E"></i><i style="--x:75%;--d:-9.5s;--t:12s;--s:9px;--c:#EC4F9E"></i></div>
   <div class="title">
     <span class="eyebrow intro"><span class="en">We're getting married</span><span class="hi" lang="hi">॥ शुभ विवाह ॥</span></span>
-    <h1 class="intro"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">अन्विता <span class="amp">संग</span> इक्षु</span></h1>
+    <h1 class="intro"><span class="en">Anvita <span class="amp">&amp;</span> Ekshu</span><span class="hi" lang="hi">अन्विता <span class="amp">संग</span> इक्षु</span></h1>
     <p class="month intro"><span class="en">February 2027</span><span class="hi" lang="hi">फ़रवरी 2027</span></p>
   </div>
   <div class="procession">
@@ -626,7 +631,7 @@
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
       <p class="hosts">Smt. Rachita Beohar &amp; Shri Arvind Beohar</p>
       <p class="line">joyfully invite you to the wedding of their daughter</p>
-      <p class="script pair">Anvita with Ekshu</p>
+      <p class="script pair">Anvita <span class="with">with</span> Ekshu</p>
       <p class="of"><span class="of-lead">son of</span><span class="hosts">Dr. Urmila Chauhan &amp; Dr. Harishchandra Singh</span></p>
       <p class="line">Your loving presence and blessings will make the occasion complete.</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
@@ -635,16 +640,16 @@
       </div>
       <div class="lang-block hi" lang="hi">
       <p class="small">स्नेही स्वजन,</p>
-      <p class="elders">स्व. श्री प्रेमनारायण ब्योहार एवं<br>स्व. श्रीमती शान्ति ब्योहार<br>तथा पूर्वजों के शुभाशीर्वाद से</p>
+      <p class="elders">स्व. श्री प्रेमनारायण ब्यौहार एवं<br>स्व. श्रीमती शान्ति ब्यौहार<br>तथा पूर्वजों के शुभाशीर्वाद से</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-      <p class="hosts">श्रीमती रचिता ब्योहार एवं श्री अरविन्द ब्योहार</p>
+      <p class="hosts">श्रीमती रचिता ब्यौहार एवं श्री अरविन्द ब्यौहार</p>
       <p class="line">की सुपुत्री</p>
-      <p class="script pair">अन्विता संग इक्षु</p>
+      <p class="script pair">अन्विता <span class="with">संग</span> इक्षु</p>
       <p class="of hosts">सुपुत्र श्रीमती डॉ. उर्मिला चौहान एवं डॉ. हरिशचन्द्र सिंह</p>
       <p class="line">के शुभ विवाह का अवसर आया है। पावन परिणय की इस मांगलिक बेला पर आपकी स्नेहिल उपस्थिति प्रार्थनीय है। हमारी हार्दिक अभिलाषा है कि आपके स्नेह एवं शुभाशीष से नव दम्पति का जीवन मंगलमय और आलोकित हो।</p>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
       <p class="small">दर्शनाभिलाषी</p>
-      <p class="family">रुमित श्रीवास्तव<br>अर्पिता ब्योहार श्रीवास्तव</p>
+      <p class="family">रुमित श्रीवास्तव<br>अर्पिता ब्यौहार श्रीवास्तव</p>
       </div>
     </article>
   </section>
@@ -796,7 +801,7 @@
 
 <footer>
   <p class="love"><span class="en">With love</span><span class="hi" lang="hi">सप्रेम</span></p>
-  <p><span class="en">Ekshu &amp; Anvita · Jaipur 18–20 February · Jabalpur 26 February 2027</span><span class="hi" lang="hi">इक्षु संग अन्विता · जयपुर 18–20 फ़रवरी · जबलपुर 26 फ़रवरी 2027</span></p>
+  <p><span class="en">Anvita &amp; Ekshu · Jaipur 18–20 February · Jabalpur 26 February 2027</span><span class="hi" lang="hi">अन्विता संग इक्षु · जयपुर 18–20 फ़रवरी · जबलपुर 26 फ़रवरी 2027</span></p>
 </footer>
 
 <div class="topbar">
