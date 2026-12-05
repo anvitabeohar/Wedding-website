@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B47B0">
+<title>Ekshu &amp; Anvita</title>
+<meta name="description" content="The wedding reception of Ekshu and Anvita: Saturday, 20 February 2027, from 7:30 pm at Gopal Bagh Resort, Jaipur.">
+<!-- link preview when the site is shared (WhatsApp, iMessage); previews need absolute URLs -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anvitabeohar.github.io/Wedding-website/reception/">
+<meta property="og:title" content="Ekshu & Anvita: wedding reception">
+<meta property="og:description" content="Jaipur · 20 February 2027, from 7:30 pm">
+<meta property="og:image" content="https://anvitabeohar.github.io/Wedding-website/assets/v2/og-reception.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="../assets/v2/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=DM+Sans:wght@400;600;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/palette.css">
+<style>
+  /* Names: Playfair Display italic. Hindi display: Tiro Devanagari Hindi (Devanagari only; Latin falls through to Rozha One).
+     Both SIL Open Font License, self-hosted from Google Fonts. size-adjust keeps the old layouts' widths. */
+  @font-face { font-family: "Wedding Names"; src: url("../assets/fonts/playfair-display-italic-500-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; size-adjust: 80%;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Wedding Deva"; src: url("../assets/fonts/tiro-devanagari-hindi-devanagari.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap;
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+  /* The invitation is laid on royal blue, the ground the illustrations were drawn on. */
+  :root {
+    --table: #1B47B0;              /* royal blue, the illustrations' own ground */
+    --table-dark: #12307A;
+    --ease-out: cubic-bezier(.16,1,.3,1);
+    --gutter: 16px;
+    --x-ink: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink);
+  }
+  @media (min-width: 700px) { :root { --x-ink: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink), 3px 3px 0 var(--ink); } }
+  html, body { margin: 0; background: var(--table); }
+  * { box-sizing: border-box; }
+  body {
+    color: var(--cream); font-family: "DM Sans", "Mukta", system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.08), transparent 60%),
+      radial-gradient(circle, rgba(0,0,0,.08) 1px, transparent 1.5px) 0 0 / 6px 6px,
+      var(--table);
+  }
+  img { display: block; max-width: 100%; }
+  a, button { touch-action: manipulation; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--sunshine); outline-offset: 3px; }
+  .display { font-family: "Wedding Deva", "Rozha One", serif; font-weight: 400; }
+  section { scroll-margin-top: 8px; }
+
+  /* ---------- Two languages: every text has an English (.en) and a Hindi (.hi) form ---------- */
+  html[lang="hi"] .en, html:not([lang="hi"]) .hi { display: none !important; }
+  .lang-block { display: contents; }
+  /* Hindi names use the Devanagari display face, a little smaller */
+  .script .hi, .lang-block.hi .script { font-family: "Wedding Deva", "Rozha One", serif; }
+  .script .hi { font-size: .72em; line-height: 1.2; }
+  .lang-block.hi .couple { font-size: clamp(44px, 13vw, 58px); line-height: 1.15; }
+  .lang-block.hi .pair { font-size: clamp(30px, 9vw, 38px); line-height: 1.25; }
+  .lang-block.hi .amp { font-size: 26px; }
+  html[lang="hi"] .small, html[lang="hi"] .eyebrow, html[lang="hi"] .dock a, html[lang="hi"] dt { letter-spacing: .02em; }
+  html[lang="hi"] .pcard .small, html[lang="hi"] .pcard .day { font-size: 14px; }
+  .topbar { position: fixed; z-index: 30; top: calc(10px + env(safe-area-inset-top)); right: 10px; display: flex; gap: 8px; align-items: center; }
+  .music {
+    position: relative; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+    background: var(--ink); color: var(--cream); box-shadow: 0 4px 14px rgba(0,0,0,.3); -webkit-tap-highlight-color: transparent;
+  }
+  .music svg { width: 20px; height: 20px; }
+  .music .bars { display: none; gap: 2px; align-items: end; height: 16px; }
+  .music .bars i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: 50% 100%; animation: eq .9s ease-in-out infinite; }
+  .music .bars i:nth-child(2) { animation-delay: -.3s; } .music .bars i:nth-child(3) { animation-delay: -.6s; }
+  @keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+  .music[aria-pressed="true"] { background: var(--sunshine); color: var(--ink); }
+  .music[aria-pressed="true"] svg { display: none; }
+  .music[aria-pressed="true"] .bars { display: flex; }
+  /* a gentle nudge once the curtains are open, until the button is first used */
+  .music.nudge { animation: nudge 1.6s ease-in-out 4.5s 3; }
+  @keyframes nudge { 0%, 100% { box-shadow: 0 4px 14px rgba(0,0,0,.3), 0 0 0 0 rgba(242,205,114,.7); } 50% { box-shadow: 0 4px 14px rgba(0,0,0,.3), 0 0 0 9px rgba(242,205,114,0); } }
+  @media (prefers-reduced-motion: reduce) { .music.nudge { animation: none; } .music .bars i { animation: none; transform: scaleY(.7); } }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .langswitch {
+    display: flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,.3);
+  }
+  .langswitch button {
+    min-width: 44px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--cream); font: 700 14px/1 "DM Sans", "Mukta", sans-serif;
+  }
+  .langswitch button[aria-pressed="true"] { background: var(--sunshine); color: var(--ink); }
+
+  .eyebrow {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    padding: 6px 12px; border-radius: 999px; background: var(--sunshine); color: var(--ink); border: 2px solid var(--ink);
+  }
+  .section-head { text-align: center; padding: 0 var(--gutter); }
+  .section-head h2 { margin: 12px 0 0; font-size: clamp(36px, 10vw, 58px); line-height: 1; color: var(--cream); text-shadow: var(--x-ink); }
+  .section-head p { margin: 8px auto 0; max-width: 32ch; opacity: .9; }
+  /* a row of suits between sections */
+  .spacer { height: 52px; }
+  /* the two cities and their dates, set as type: city in spaced capitals, dates below, a gold rule between */
+  .dates { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 14px; row-gap: 6px; padding: 0 var(--gutter); --d-city: var(--sunshine); --d-text: var(--cream); --d-rule: var(--sunshine); }
+  .dates .city { display: flex; flex-direction: column; gap: 3px; }
+  .dates .city:first-child { text-align: right; }
+  .dates .city:nth-child(3) { text-align: left; }
+  .dates .where { font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--d-city); }
+  .dates .days { font: 400 clamp(17px, 5.2vw, 22px)/1.1 "Wedding Deva", "Rozha One", serif; color: var(--d-text); white-space: nowrap; }
+  .dates .sep { position: relative; width: 2px; height: 46px; background: var(--d-rule); }
+  .dates .sep::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; background: var(--d-rule); transform: translate(-50%, -50%) rotate(45deg); }
+  .dates .year { grid-column: 1 / -1; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .5em; padding-left: .5em; color: var(--d-city); }
+  html[lang="hi"] .dates .where { letter-spacing: .04em; font-size: 14px; }
+  .dates.on-card { --d-city: var(--ink); --d-text: var(--ink); --d-rule: var(--tomato); padding: 0; column-gap: 10px; width: 100%; }
+  .dates.on-card .days { font-size: clamp(14px, 4.4vw, 20px); }
+  .dates.on-card .where { letter-spacing: .16em; }
+  .dates.single { grid-template-columns: 1fr; }
+  .dates.single .city:first-child { text-align: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 20px;
+    border-radius: 999px; border: 3px solid var(--ink); background: var(--sunshine); color: var(--ink);
+    font: 700 15px/1 "DM Sans", "Mukta", sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap;
+    box-shadow: 3px 3px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+  }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* ================= 1. The kathputli stage =================
+     The doli and the baraat are marionettes: each hangs from a wooden control bar on cotton
+     strings, is jiggled on from its side of the stage, then sways; tap one and it dances. */
+  .deal {
+    position: relative; overflow: hidden; min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    padding: calc(clamp(46px, 13vw, 64px) + 14px) clamp(12px, 3.6vw, 44px) calc(22px + env(safe-area-inset-bottom)); text-align: center;
+    /* bandhani: clusters of small ivory dots on the red ground */
+    background:
+      radial-gradient(circle, rgba(251,243,228,.22) 0 1.6px, transparent 2.1px) 0 0 / 18px 18px,
+      radial-gradient(circle, rgba(251,243,228,.14) 0 1.6px, transparent 2.1px) 9px 9px / 18px 18px;
+  }
+  /* the stage: a painted border across the top and striped curtains down both sides */
+  .valance {
+    --val: clamp(46px, 13vw, 64px);
+    position: absolute; z-index: 4; left: 0; right: 0; top: 0; height: var(--val); pointer-events: none;
+    background: var(--cream) url("../assets/art/cards/valance.webp") 50% 0 / auto 100% repeat-x;
+  }
+  .curtain {
+    --strip: clamp(12px, 3.6vw, 44px);
+    position: absolute; z-index: 3; top: 0; bottom: 0; width: 50.5%; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.16), transparent 30%, rgba(255,255,255,.08) 55%, transparent 70%, rgba(0,0,0,.18)) 0 0 / 28px 100%,
+      repeating-linear-gradient(90deg, var(--tomato) 0 14px, #C9271A 14px 28px);
+    transition: transform 1.7s cubic-bezier(.7,0,.2,1);
+  }
+  .curtain.left-side { left: 0; border-right: 3px solid var(--ink); }
+  .curtain.right-side { right: 0; border-left: 3px solid var(--ink); }
+  /* drawn open: only a narrow strip of each stays in view at the sides */
+  .deal.is-open .curtain.left-side, html:not(.js) .curtain.left-side { transform: translateX(calc(-100% + var(--strip))); }
+  .deal.is-open .curtain.right-side, html:not(.js) .curtain.right-side { transform: translateX(calc(100% - var(--strip))); }
+  /* the names come first, as on the main site: pill, names, dates */
+  .title { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 var(--gutter); }
+  .title .eyebrow { border-width: 3px; }
+  .procession { position: relative; z-index: 1; width: 100%; display: grid; gap: 4px; --fig: min(calc((100svh - 232px) / 2.6), 64vw, 300px); --str: calc(var(--fig) * 0.24); }
+  .lane { position: relative; display: flex; padding: 0 var(--gutter) 10px; }
+  .lane.doli { justify-content: flex-start; }
+  .lane.baraat { justify-content: flex-end; }
+  /* the ground: a gold line with a row of ivory dots */
+  .lane::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
+    border-top: 3px solid var(--sunshine);
+    background: radial-gradient(circle, var(--cream) 0 3px, transparent 3.5px) 0 60% / 18px 12px repeat-x;
+  }
+  .marionette { position: relative; z-index: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+  .marionette:focus-visible .rig { outline: 3px solid var(--sunshine); outline-offset: 4px; border-radius: 8px; }
+  /* the rig (bar, strings and figures) hangs from the bar, so it swings from the top */
+  .rig { position: relative; padding-top: var(--str); transform-origin: 50% 0; }
+  /* same scale: a front musician spans ~60% of each image, so both get the same height */
+  .rig img { display: block; height: var(--fig); width: auto; max-width: none; }
+  .rig .bar {
+    position: absolute; top: 0; left: 10%; right: 10%; height: 9px; z-index: 1;
+    background: var(--sunshine); border: 2px solid var(--ink); border-radius: 5px; box-shadow: 0 2px 0 rgba(0,0,0,.3);
+  }
+  .rig .bar::before, .rig .bar::after {
+    content: ""; position: absolute; top: 50%; width: 15px; height: 15px; translate: 0 -50%; border-radius: 50%;
+    background: var(--sunshine); border: 2px solid var(--ink);
+  }
+  .rig .bar::before { left: -9px; } .rig .bar::after { right: -9px; }
+  .rig .strings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .rig .strings line { stroke: rgba(251,243,228,.85); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+  /* jiggled on from the side, a hop at a time */
+  .js .marionette { transition: transform 2.6s steps(13); }
+  .js .deal:not(.is-arrived) .lane.doli .marionette { transform: translateX(-110vw); }
+  .js .deal:not(.is-arrived) .lane.baraat .marionette { transform: translateX(110vw); }
+  .deal.is-walking .rig { animation: hop .4s steps(2) 6; }
+  .lane.baraat .rig { animation-delay: .1s; }
+  .deal.is-revealed .rig { animation: sway 2.8s ease-in-out infinite; }
+  .deal.is-revealed .lane.baraat .rig { animation-delay: -1.4s; }
+  .rig.dance { animation: dance 1.3s steps(13) !important; }
+  @keyframes hop { 0% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } 100% { transform: translateY(0) rotate(-2deg); } }
+  @keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+  @keyframes dance {
+    0% { transform: none; } 10% { transform: translateY(-16px) rotate(-4deg); } 20% { transform: translateY(0) rotate(3deg); }
+    30% { transform: translateY(-20px) rotate(4deg); } 40% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(-5deg); }
+    60% { transform: translateY(0) rotate(5deg); } 70% { transform: translateY(-18px) rotate(0); } 80% { transform: translateY(0) rotate(-2deg); }
+    90% { transform: translateY(-6px) rotate(2deg); } 100% { transform: none; }
+  }
+  @media (min-width: 900px) {
+    .procession { grid-template-columns: 1.05fr 1.22fr; gap: 0; margin: 0 auto; --fig: min(calc((100svh - 300px) / 1.24), calc((100vw - 160px) / 2.4), 560px); max-width: calc(var(--fig) * 2.45 + 80px); align-items: end; }
+    .lane.doli { justify-content: flex-end; }
+    .lane.baraat { justify-content: flex-start; }
+  }
+
+  .deal h1 { margin: 0; position: relative; z-index: 1; font: 400 clamp(40px, 12.5vw, 76px)/1 "Wedding Deva", "Rozha One", serif; color: var(--cream); white-space: nowrap;
+    text-shadow: 1px 1px 0 var(--tomato), 2px 2px 0 var(--tomato), 3px 3px 0 var(--tomato), 4px 4px 0 var(--ink), 5px 5px 0 var(--ink); }
+  .deal h1 .hi { font-size: .9em; }
+  .deal h1 .amp { color: var(--sunshine); display: inline-block; }
+  .deal h1 .hi .amp { margin: 0 .22em; }
+  .deal.is-titled h1 .amp { animation: beat 1.2s ease-in-out 1.2s infinite; }
+  @keyframes beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1.05); } 45% { transform: scale(1.2); } }
+  .js .deal .intro { opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .6s var(--ease-out), transform .6s cubic-bezier(.3,1.6,.5,1); }
+  .js .deal.is-titled .intro { opacity: 1; transform: none; }
+  .js .deal.is-titled h1.intro { transition-delay: .15s; }
+  .js .deal.is-titled .month.intro { transition-delay: .3s; }
+  .deal .month { margin: 2px 0 0; font: 400 clamp(20px, 6vw, 28px)/1 "Wedding Deva", "Rozha One", serif; color: var(--sunshine); letter-spacing: .06em; }
+
+  /* marigold petals drifting down behind the stage */
+  .petals { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .petals i {
+    position: absolute; top: -20px; left: var(--x); width: var(--s, 12px); height: calc(var(--s, 12px) * .7);
+    border-radius: 60% 40% 60% 40%; background: var(--c, #F47A2A); opacity: .85;
+    animation: drift var(--t, 9s) linear var(--d, 0s) infinite;
+  }
+  @keyframes drift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(24px, 55vh) rotate(200deg); }
+    100% { transform: translate(-10px, 110vh) rotate(420deg); }
+  }
+  /* the burst of hearts and petals */
+  .confetti { position: fixed; inset: 0; z-index: 25; pointer-events: none; overflow: hidden; }
+  .confetti span { position: absolute; left: 0; top: 0; font-size: 18px; line-height: 1; will-change: transform, opacity; }
+  .confetti .petal { width: 11px; height: 8px; border-radius: 60% 40% 60% 40%; }
+
+  /* ================= Playing-card invitation cards =================
+     The invitation and every event is a playing card: a printed frame in the card's
+     own colour and corner indices. On phones each fits one screen above the dock. */
+  .ph { background: rgba(246,226,74,.55); outline: 2px dashed var(--tomato); outline-offset: 1px; border-radius: 4px; padding: 0 4px; }
+  .pcard {
+    --c: var(--tomato); --tc: var(--cream); --suit: var(--tomato);
+    position: relative; isolation: isolate; width: 100%; max-width: 420px; margin: 0 auto;
+    min-height: calc(100svh - 112px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: 46px 44px 46px;
+    background: var(--cream); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 8px 0 rgba(0,0,0,.35);
+  }
+  /* the family's geometric frame (pink, green triangles, gold diamonds, blue corners), 9-slice so it fits any card height */
+  .pcard { overflow: hidden; }
+  .pcard::after {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    border-style: solid; border-width: var(--fw, 32px);
+    border-image: url("../assets/art/cards/frame.webp") 86 80 94 80 round;
+  }
+  .pcard > * { position: relative; z-index: 1; }
+  .pcard p, .pcard h3 { margin: 0; }
+  .flourish { width: 132px; height: 24px; margin: 12px auto; color: var(--c); flex: none; }
+  .pcard .flourish { color: var(--tomato); }
+  .script { font-family: "Wedding Names", "Wedding Deva", "Rozha One", serif; font-weight: 400; color: var(--tomato); line-height: 1.05; }
+  .pcard .small { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); line-height: 1.6; }
+  .pcard .day { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--suit); }
+  .pcard .arch {
+    position: relative; width: min(78%, 270px); height: clamp(150px, 30svh, 260px); margin-top: 0; flex: none;
+    border-radius: 999px 999px 12px 12px; overflow: hidden;
+    background: var(--stage); border: 3px solid var(--ink); box-shadow: inset 0 0 0 5px var(--c);
+  }
+  .pcard .arch img { position: absolute; inset: 16% 8% 6px; width: 84%; height: calc(84% - 6px); object-fit: contain; object-position: center bottom; }
+  .pcard .arch .burst {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 50% 58%, var(--cream) 0 15%, var(--ink) 15% 17%, transparent 17%),
+      repeating-conic-gradient(from 0deg at 50% 58%, var(--hot-pink) 0 10deg, var(--sunshine) 10deg 20deg);
+  }
+  .pcard .arch .elephant { position: absolute; inset: auto auto 5% 50%; width: 62%; height: auto; translate: -50% 0; object-fit: contain; }
+  .pcard .arch .city.mid { top: 58%; }
+  .pcard .arch .city {
+    position: absolute; left: 50%; top: 17%; translate: -50% -50%; white-space: nowrap;
+    font: 400 22px/1 "Wedding Deva", "Rozha One", serif; background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; padding: 7px 14px 5px;
+  }
+
+  /* the invitation: cover and blessings */
+  .invite { padding: 10px var(--gutter) 0; display: grid; gap: 26px; }
+  .card-cover .om { font: 400 22px/1.3 "Wedding Deva", "Rozha One", serif; color: var(--ink); }
+  .card-cover .shloka { margin-top: 4px; max-width: 30ch; font: 400 14px/1.5 "Wedding Deva", "Rozha One", serif; color: var(--ink); }
+  .card-cover .ganesh { width: auto; height: 66px; margin: 6px auto 0; display: block; }
+  .card-cover .flourish { margin: 6px auto; }
+  .card-cover .couple { font-size: clamp(52px, 15.5vw, 72px); margin-top: 2px; }
+  .card-cover .amp { font: 400 30px/1 "Wedding Deva", "Rozha One", serif; color: var(--tomato); margin: 2px 0 4px; }
+  .card-cover { padding-top: 30px; padding-bottom: 30px; }
+  .card-date .btn { white-space: normal; text-align: left; }
+
+  /* the blessings card: one clear order — the couple, then the parents, then everyone else.
+     Names in the couple's red script are the largest; parents in the display serif; the rest small and quiet. */
+  .pcard.card-bless { padding: 48px 44px; justify-content: center; }
+  .pcard.card-bless .small { font-size: 11px; letter-spacing: .2em; line-height: 1.5; opacity: .72; }
+  .pcard.card-bless .elders { margin-top: 6px; font-size: 14.5px; font-weight: 500; line-height: 1.5; }
+  .pcard.card-bless .flourish { width: 120px; height: 20px; margin: 20px auto; }
+  .pcard.card-bless .hosts { font: 400 19px/1.3 "Wedding Deva", "Rozha One", serif; text-wrap: balance; }
+  .pcard.card-bless .line { margin-top: 10px; max-width: 32ch; font-size: 14.5px; line-height: 1.5; text-wrap: balance; }
+  /* the couple, each name on its own line with a small with/संग between; --pair lets the Hindi names scale as one */
+  .pcard.card-bless .pair { margin: 22px 0 16px; --pair: clamp(40px, 12.5vw, 50px); font-size: calc(var(--pair) * var(--pair-k, 1)); line-height: 1.05; }
+  .pcard.card-bless .pair .with { display: block; font-size: .4em; line-height: 1.55; }
+  .pcard.card-bless .lang-block.hi .pair { --pair-k: .86; line-height: 1.15; padding-bottom: .1em; }
+  .pcard.card-bless .lang-block.hi .pair .with { line-height: 1.5; }
+  .pcard.card-bless .of { margin: 0; line-height: 1.3; }
+  .pcard.card-bless .of-lead { display: block; font-size: 13px; opacity: .72; margin-bottom: 4px; }
+  .pcard.card-bless .of .hosts { display: block; }
+  .pcard.card-bless .who { display: inline-block; }
+  .pcard.card-bless .of + .line { margin-top: 16px; }
+  .pcard.card-bless .family { margin-top: 6px; font: 400 17px/1.45 "Wedding Deva", "Rozha One", serif; }
+  html[lang="hi"] .pcard.card-bless .small { font-size: 14px; letter-spacing: .02em; }
+  html[lang="hi"] .pcard.card-bless .elders { font-size: 15.5px; line-height: 1.6; }
+  html[lang="hi"] .pcard.card-bless .hosts { font-size: 20px; line-height: 1.4; }
+  html[lang="hi"] .pcard.card-bless .line { font-size: 14.5px; line-height: 1.7; max-width: 34ch; }
+  html[lang="hi"] .pcard.card-bless .family { font-size: 19px; line-height: 1.5; }
+  /* the narrowest phones: a little less side padding and smaller parents' names so each name keeps to one line */
+  @media (max-width: 359px) {
+    .pcard.card-bless { padding: 42px 36px; }
+    .pcard.card-bless .line, html[lang="hi"] .pcard.card-bless .line { font-size: 13.5px; }
+    .pcard.card-bless .hosts { font-size: 17px; }
+    html[lang="hi"] .pcard.card-bless .hosts { font-size: 18px; }
+  }
+  /* desktop: the card sits beside the invite cover, so the same order a step smaller keeps the two the same height */
+  @media (min-width: 900px) {
+    .pcard.card-bless { padding: 36px 44px; }
+    .pcard.card-bless .elders { font-size: 13.5px; line-height: 1.45; }
+    .pcard.card-bless .flourish { width: 108px; height: 18px; margin: 12px auto; }
+    .pcard.card-bless .hosts { font-size: 17px; }
+    .pcard.card-bless .line { margin-top: 6px; font-size: 13.5px; line-height: 1.45; }
+    .pcard.card-bless .pair { margin: 12px 0 10px; --pair: 38px; }
+    .pcard.card-bless .of + .line { margin-top: 12px; }
+    .pcard.card-bless .family { font-size: 15px; }
+    html[lang="hi"] .pcard.card-bless .elders { font-size: 14.5px; line-height: 1.5; }
+    html[lang="hi"] .pcard.card-bless .hosts { font-size: 18px; line-height: 1.35; }
+    html[lang="hi"] .pcard.card-bless .line { font-size: 13.5px; line-height: 1.6; }
+    html[lang="hi"] .pcard.card-bless .family { font-size: 17px; }
+  }
+
+  /* ================= 3. Save the date ================= */
+  .savedate { padding: 0 var(--gutter); }
+  /* the invitation cover: the family's tall jharokha arch; Ganesh sits in the dome, text in the window.
+     Text is sized from the card's own width (cqw) so it always stays inside the arch. */
+  .pcard.card-cover {
+    --cw: min(calc(100vw - 32px), calc((100svh - 112px) * .5625), 420px);
+    min-height: 0; aspect-ratio: 1125 / 2000; width: var(--cw); container-type: inline-size;
+    padding: calc(var(--cw) * .44) calc(var(--cw) * .08) calc(var(--cw) * .17); justify-content: center; gap: 0;
+    background: #FDF4E4 url("../assets/art/cards/invite-arch.webp") center / 100% 100% no-repeat;
+  }
+  .pcard.card-cover::after { content: none; }
+  .pcard.card-cover .ganesh { position: absolute; left: 50%; top: 13.5%; height: 9%; width: auto; margin: 0; translate: -50% 0; }
+  .pcard.card-cover .om { font-size: 6.6cqw; }
+  .pcard.card-cover .shloka { font-size: 4.3cqw; max-width: none; margin-top: 1cqw; }
+  .pcard.card-cover .flourish { width: 38cqw; height: 7cqw; margin: 3cqw auto; }
+  .pcard.card-cover .small { font-size: 3.9cqw; }
+  .pcard.card-cover .couple { font-size: 18cqw; }
+  .pcard.card-cover .amp { font-size: 9cqw; margin: 0; }
+  .pcard.card-cover .lang-block.hi .couple { font-size: 14cqw; }
+  .pcard.card-cover .lang-block.hi .small { font-size: 5cqw; }
+  .pcard.card-cover .dates .days { font-size: 5.6cqw; }
+  .pcard.card-cover .dates .where, .pcard.card-cover .dates .year { font-size: 3.5cqw; }
+  .pcard.card-cover .dates .sep { height: 11cqw; }
+
+  /* the countdown card: the family's wide arch (5 : 4) */
+  .pcard.card-date {
+    --cw: min(calc(100vw - 32px), 440px);
+    min-height: 0; aspect-ratio: 2000 / 1600; width: var(--cw); container-type: inline-size;
+    padding: calc(var(--cw) * .17) calc(var(--cw) * .11) calc(var(--cw) * .07); justify-content: center; gap: calc(var(--cw) * .055);
+    background: #FDF4E4 url("../assets/art/cards/countdown-wide-arch.webp") center / 100% 100% no-repeat;
+  }
+  .pcard.card-date::after { content: none; }
+  @media (min-width: 900px) { .pcard.card-date { height: auto; } .pcard.card-cover { --cw: 380px; height: auto; } }
+  .pcard.card-date .names { margin: 0; font-size: 9.5cqw; line-height: 1.1; }
+  .pcard.card-date dl { margin: 0; gap: 1cqw 6cqw; max-width: none; }
+  .pcard.card-date dt { font-size: 3.5cqw; }
+  .pcard.card-date dd { font-size: 4.9cqw; margin-top: .6cqw; white-space: nowrap; }
+  .pcard.card-date .count { margin: 0; padding: 0; border: 0; gap: 2cqw; }
+  .pcard.card-date .count b { font-size: 15cqw; line-height: 1; }
+  .pcard.card-date .count span { font-size: 5.6cqw; }
+  .pcard.card-date .btn { margin: 0; min-height: 40px; padding: 1.6cqw 4.5cqw; font-size: 3.8cqw; white-space: nowrap; }
+  .pcard.card-date .btn svg { width: 4.4cqw; height: 4.4cqw; }
+  .card-date .script { font-size: clamp(46px, 14vw, 60px); }
+  .card-date .names { margin-top: 0; font: 400 26px/1.2 "Wedding Deva", "Rozha One", serif; }
+  .card-date.single dl { grid-template-columns: 1fr; }
+  .card-date dl { margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 320px; }
+  .card-date dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+  .card-date dd { margin: 2px 0 0; font-weight: 700; font-size: 15px; line-height: 1.3; }
+  .count { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--ink); width: 100%; max-width: 320px; }
+  .count b { font: 400 44px/1 "Wedding Deva", "Rozha One", serif; color: var(--tomato); text-shadow: none; font-variant-numeric: tabular-nums; }
+  .count span { font-weight: 700; }
+  .card-date .btn { margin-top: 18px; }
+
+  /* ================= 4. The celebrations ================= */
+  .programme { padding: 0 0 10px; }
+  .acts { display: grid; gap: 26px; padding: 22px var(--gutter) 10px; }
+  /* two-sided event cards: illustration and name on the front, details on the back */
+  .act { position: relative; width: 100%; max-width: 420px; margin: 0 auto; height: calc(100svh - 112px); max-height: 760px; perspective: 1600px; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+  .act:focus-visible .face { outline: 3px solid var(--sunshine); outline-offset: 3px; }
+  .act .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--ease-out); transform: none; }
+  .act.is-flipped .flip { transform: rotateY(180deg); }
+  .act .face { position: absolute; inset: 0; min-height: 0; margin: 0; max-width: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .act .face.back { transform: rotateY(180deg); }
+  /* event cards in the family's design: lotus-and-marigold bands top and bottom, a gold-rimmed blue
+     arch, the name below. Four fronts are the designed cards themselves; the rest are built to match. */
+  .act { aspect-ratio: 1125 / 2000; height: auto; width: min(100%, calc((100svh - 112px) * .5625), 420px); max-height: none; }
+  .act .face { padding: 0; border-color: var(--ink); background: #FDF4E4; overflow: hidden; }
+  .act .face::after { content: none; }
+  .act .face.framed, .act .face.back {
+    background:
+      url("../assets/art/cards/band.webp") top / 100% auto no-repeat,
+      url("../assets/art/cards/band.webp") bottom / 100% auto no-repeat,
+      #FDF4E4;
+  }
+  .act .card-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .act .front-text { position: absolute; left: 6%; right: 6%; top: 70.5%; bottom: 11%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .act .front .name { font-size: clamp(40px, 13vw, 58px); }
+  html[lang="hi"] .act .front .name { font-size: clamp(30px, 9.5vw, 46px); line-height: 1.2; }
+  .act .front .hint { margin-top: 4px; }
+  html[lang="hi"] .act[aria-label^="Reception"] .front .name { font-size: clamp(22px, 7vw, 34px); line-height: 1.25; }
+  html[lang="hi"] .act[aria-label="Reception"] .front .name { font-size: clamp(26px, 8.4vw, 40px); }
+  .act .arch.window {
+    position: absolute; top: 14%; left: 9.3%; right: 9.3%; height: 56.5%; width: auto; margin: 0;
+    border-radius: 999px 999px 0 0; overflow: hidden; background: var(--stage);
+    border: 1.5cqw solid #F2B90D; box-shadow: none;
+  }
+  /* the rim is sized from the card, as in the designed cards (about 1.5% of the width) */
+  .act .face.framed { container-type: inline-size; }
+  .act .arch.window img { position: absolute; left: 6%; right: 6%; bottom: 4%; width: 88%; height: 80%; top: auto; object-fit: contain; object-position: center bottom; }
+  .act .arch.window .burst { position: absolute; inset: 0; }
+  .act .arch.window .elephant { left: 14%; right: auto; width: 72%; height: auto; bottom: 8%; translate: none; }
+  .act .arch.window .burst { background: repeating-conic-gradient(from 0deg at 50% 62%, var(--hot-pink) 0 10deg, var(--sunshine) 10deg 20deg); }
+  .act .arch.window .city { top: 22%; }
+  /* the back: details between the bands */
+  .act .face.back { justify-content: center; padding: 15% 9% 15%; }
+  .act .hint { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--ink); opacity: .85; }
+  .act .front .hint { animation: nudgeHint 2.4s ease-in-out infinite; }
+  @keyframes nudgeHint { 0%, 70%, 100% { transform: none; } 80% { transform: rotate(-3deg); } 90% { transform: rotate(3deg); } }
+  .act .name { font-size: clamp(50px, 15vw, 62px); margin-top: 2px; line-height: 1; }
+  .act .name.name-back { font-size: clamp(40px, 12vw, 50px); }
+  .act .name .place { display: block; margin-top: .12em; font-size: .5em; line-height: 1.1; }
+  .act .front .name .place { display: inline; margin: 0 0 0 .2em; font-size: .42em; }
+  html[lang="hi"] .act .front .name .place { display: block; margin: 0; font-size: .72em; }
+  .act .blurb { max-width: 30ch; margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--ink); font-style: italic; }
+  .act .blurb .hi { font-style: normal; }
+  .act .details { margin-top: 10px; display: grid; gap: 2px; line-height: 1.4; font-size: 16px; }
+  .act .details .date { font-weight: 700; font-size: 18px; color: var(--ink); }
+  .act .details p:last-child { color: var(--ink); font-weight: 600; }
+  .act .name .lead { display: block; }
+  .act .details.two { gap: 0; }
+  .act .details.two .step { margin-top: 8px; color: var(--ink); }
+  .act .details.two .step b { font-weight: 700; }
+  .act .details.two .muhurat { white-space: nowrap; }
+  .act .details.two .where { color: var(--ink); font-weight: 600; font-size: .92em; }
+  .act .also { margin-top: 10px; padding-top: 8px; border-top: 2px dotted var(--c); font-size: 14px; line-height: 1.4; max-width: 26ch; text-wrap: balance; }
+  .act .also b { color: var(--ink); }
+  .act .dress { margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; padding: 5px 12px; border-radius: 999px; background: var(--tangerine); color: var(--ink); border: 2px solid var(--ink); }
+  .act .dress b { font-weight: 700; }
+  .act .dress.pink { background: var(--bubblegum); }
+  html[lang="hi"] .act .name { font-size: clamp(44px, 13vw, 54px); }
+
+  /* ================= 5. The venues ================= */
+  .venue { padding: 0 var(--gutter) 30px; }
+  .venue.single .grid { grid-template-columns: minmax(0, 280px); justify-content: center; }
+  .venue.single .when { margin-bottom: 16px; }
+  .venue .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 640px; margin: 18px auto 0; align-items: stretch; }
+  .venue .card {
+    display: flex; flex-direction: column; text-align: center;
+    background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 16px; overflow: hidden;
+    box-shadow: 4px 6px 0 rgba(0,0,0,.35);
+  }
+  /* a blue arch window with the city in it */
+  .venue .arch {
+    position: relative; margin: 12px 12px 0; aspect-ratio: 5 / 3; border-radius: 999px 999px 0 0;
+    background: radial-gradient(circle, rgba(251,243,228,.45) 0 1.6px, transparent 2px) 0 0 / 12px 12px, var(--bubblegum);
+    border: 3px solid var(--sunshine); border-bottom: 0; display: grid; place-items: end center;
+  }
+  .venue .arch span { font: 400 clamp(20px, 6.2vw, 30px)/1 "Wedding Deva", "Rozha One", serif; color: var(--ink); text-shadow: none; padding-bottom: 12%; }
+  .venue .info { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 12px 10px 14px; border-top: 3px solid var(--sunshine); margin: 0 12px; }
+  .venue h3 { margin: 0; font-size: clamp(19px, 5.4vw, 26px); line-height: 1.1; color: var(--ink); }
+  .venue .when { margin: 8px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tomato); }
+  html[lang="hi"] .venue .when { letter-spacing: .02em; font-size: 14px; }
+  .venue .what { margin: 4px 0 12px; font-size: 13.5px; line-height: 1.4; text-wrap: balance; }
+  .venue .addr { margin: 6px 0 12px; font-style: normal; font-size: 13px; line-height: 1.45; text-wrap: balance; }
+  html[lang="hi"] .venue .addr { font-size: 13.5px; line-height: 1.55; }
+  .venue .btn { margin-top: auto; min-height: 40px; padding: 8px 14px; font-size: 14px; gap: 6px; }
+  .venue .info > .btn { align-self: stretch; justify-content: center; }
+  .venue .btn svg { width: 16px; height: 16px; flex: none; }
+  @media (max-width: 400px) {
+    .venue .grid { gap: 10px; }
+    .venue .arch { margin: 8px 8px 0; }
+    .venue .info { margin: 0 8px; padding: 10px 4px 12px; }
+    .venue h3 { font-size: 18px; }
+    .venue .when { font-size: 11px; letter-spacing: .08em; white-space: nowrap; }
+    .venue .what { font-size: 13px; }
+    .venue .addr { font-size: 12px; }
+    html[lang="hi"] .venue .addr { font-size: 12.5px; }
+  }
+  @media (min-width: 900px) { .venue .grid { gap: 20px; } .venue .info { padding: 16px 16px 18px; } .venue .what { font-size: 15px; } .venue .addr { font-size: 14px; } }
+
+  footer { text-align: center; padding: 8px var(--gutter) calc(120px + env(safe-area-inset-bottom)); }
+  footer .love { margin: 0; font: 400 52px/1.1 "Wedding Names", "Wedding Deva", "Rozha One", serif; color: var(--sunshine); }
+  footer .love .hi { font-family: "Wedding Deva", "Rozha One", serif; font-size: .7em; }
+  footer p { margin: 6px 0 0; font-weight: 600; }
+
+  /* ================= Reveal on scroll ================= */
+  .js [data-reveal] { opacity: 0; transform: translateY(26px) rotate(var(--tilt, 0deg)); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+
+  /* ================= Dock ================= */
+  .dock {
+    position: fixed; z-index: 20; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex; gap: 2px; padding: 5px; background: var(--ink); border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    transform: translate(-50%, 170%); transition: transform .5s var(--ease-out);
+  }
+  .dock.is-shown { transform: translate(-50%, 0); }
+  .dock a {
+    min-width: 62px; min-height: 50px; padding: 4px 10px; border-radius: 999px; color: var(--cream); text-decoration: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    transition: background-color .3s, color .3s, transform .12s;
+  }
+  .dock svg { width: 20px; height: 20px; }
+  .dock a.is-active { background: var(--sunshine); color: var(--ink); }
+  .dock a:active { transform: scale(.92); }
+
+  /* short phones (iPhone SE and similar): tighten so each card still fits one screen */
+  @media (max-height: 620px) {
+    .pcard { padding: 38px 36px 38px; --fw: 28px; }
+    .pcard .arch { height: clamp(120px, 22svh, 160px); margin-top: 8px; }
+    .flourish { margin: 8px auto; }
+    .act .name { font-size: 44px; }
+    .act .name.name-back { font-size: 38px; }
+    .act .blurb { font-size: 14px; line-height: 1.4; }
+    .act .details { margin-top: 8px; }
+    .card-cover .ganesh { height: 52px; margin-top: 4px; }
+    .card-cover .couple { font-size: 44px; }
+    .dates .days { font-size: 18px; }
+    .card-cover .om { font-size: 19px; }
+    .card-cover .shloka { font-size: 13px; }
+    .card-cover { padding: 30px 34px 28px; }
+    .card-cover .shloka { font-size: 12px; }
+    .card-cover .ganesh { height: 44px; }
+  }
+  @media (min-width: 900px) {
+    .invite { grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; }
+    /* five cards: three, then two centred beneath */
+    .acts { grid-template-columns: minmax(0, 338px); justify-content: center; max-width: 1220px; margin: 0 auto; }
+    .act { width: min(100%, 338px); }
+    .pcard { min-height: 0; height: 100%; }
+    .invite .pcard:nth-child(1) { --tilt: -2deg; }
+    .invite .pcard:nth-child(2) { --tilt: 2deg; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js [data-reveal], .js .deal .intro { opacity: 1; transform: none; }
+    .act .flip { transform-style: flat; }
+    .act .face.back { transform: none; visibility: hidden; }
+    .act.is-flipped .face.back { visibility: visible; }
+    .act.is-flipped .face.front { visibility: hidden; }
+    .act.is-flipped .flip { transform: none; }
+    .js .deal:not(.is-arrived) .marionette { transform: none; }
+    .petals { display: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flourish" viewBox="0 0 132 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M66 12 C56 2 44 2 40 8 C37 13 43 17 47 13 M66 12 C76 2 88 2 92 8 C95 13 89 17 85 13"/>
+      <path d="M40 12 H6 M92 12 H126"/>
+      <path d="M66 12 C58 20 50 21 46 18 M66 12 C74 20 82 21 86 18"/>
+    </g>
+    <path d="M66 5 L71 12 L66 19 L61 12 Z" fill="currentColor"/>
+    <circle cx="4" cy="12" r="2.5" fill="currentColor"/><circle cx="128" cy="12" r="2.5" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<!-- 1. The kathputli stage: the doli and the baraat as marionettes -->
+<header class="deal" id="top">
+  <div class="valance" aria-hidden="true"></div>
+  <div class="curtain left-side" aria-hidden="true"></div>
+  <div class="curtain right-side" aria-hidden="true"></div>
+  <div class="petals" aria-hidden="true"><i style="--x:6%;--d:-1s;--t:9s;--s:12px;--c:#F47A2A"></i><i style="--x:18%;--d:-5s;--t:11s;--s:10px;--c:#F2CD72"></i><i style="--x:31%;--d:-2.5s;--t:8s;--s:13px;--c:#F47A2A"></i><i style="--x:44%;--d:-7s;--t:12s;--s:9px;--c:#FBF3E4"></i><i style="--x:57%;--d:-3.5s;--t:10s;--s:12px;--c:#F2CD72"></i><i style="--x:69%;--d:-0.5s;--t:9.5s;--s:11px;--c:#F47A2A"></i><i style="--x:81%;--d:-6s;--t:11.5s;--s:10px;--c:#F2CD72"></i><i style="--x:93%;--d:-4s;--t:8.5s;--s:13px;--c:#F47A2A"></i><i style="--x:25%;--d:-8.5s;--t:13s;--s:9px;--c:#EC4F9E"></i><i style="--x:75%;--d:-9.5s;--t:12s;--s:9px;--c:#EC4F9E"></i></div>
+  <div class="title">
+    <span class="eyebrow intro"><span class="en">We're getting married</span><span class="hi" lang="hi">॥ शुभ विवाह ॥</span></span>
+    <h1 class="intro"><span class="en">Ekshu <span class="amp">&amp;</span> Anvita</span><span class="hi" lang="hi">इक्षु <span class="amp">संग</span> अन्विता</span></h1>
+    <p class="month intro"><span class="en">February 2027</span><span class="hi" lang="hi">फ़रवरी 2027</span></p>
+  </div>
+  <div class="procession">
+    <div class="lane doli">
+      <div class="marionette" role="button" tabindex="0" aria-label="The doli puppet. Tap to make it dance.">
+        <div class="rig"><span class="bar" aria-hidden="true"></span><svg class="strings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="22.6" y1="2" x2="12.0" y2="27.4"/><line x1="46.4" y1="2" x2="45.0" y2="26.6"/><line x1="51.1" y1="2" x2="51.5" y2="34.7"/><line x1="70.9" y1="2" x2="79.0" y2="27.4"/></svg><img src="../assets/art/doli.webp" alt="The bride's doli, carried by musicians and flower-bearers" width="1600" height="1521"></div>
+      </div>
+    </div>
+    <div class="lane baraat">
+      <div class="marionette" role="button" tabindex="0" aria-label="The baraat puppet. Tap to make it dance.">
+        <div class="rig"><span class="bar" aria-hidden="true"></span><svg class="strings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="28.4" y1="2" x2="20.0" y2="25.8"/><line x1="47.8" y1="2" x2="47.0" y2="30.6"/><line x1="65.8" y1="2" x2="72.0" y2="23.4"/><line x1="75.9" y1="2" x2="86.0" y2="48.4"/></svg><img src="../assets/art/baraat.webp" alt="The groom's baraat: musicians with horn and drums, and the groom on horseback" width="1600" height="1313"></div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="confetti" aria-hidden="true"></div>
+
+<main>
+  <!-- The invitation: a cover card and a blessings card. Content in .ph is placeholder. -->
+  <section class="invite" id="invite" aria-label="Invitation">
+    <article class="pcard card-cover" data-reveal>
+      <p class="om">卐 ॥ श्री गणेशाय नमः ॥ 卐</p>
+      <p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+      <img class="ganesh" src="../assets/art/cards/ganesh.webp" alt="Lord Ganesh" width="516" height="754">
+      <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      <div class="lang-block en"><p class="small">The wedding reception of</p>
+      <p class="script couple">Ekshu</p>
+      <p class="script amp">&amp;</p>
+      <p class="script couple">Anvita</p></div>
+      <div class="lang-block hi" lang="hi"><p class="small">शुभ विवाह के उपलक्ष्य में</p>
+      <p class="script couple">इक्षु</p>
+      <p class="script amp">संग</p>
+      <p class="script couple">अन्विता</p></div>
+      <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      <div class="dates on-card single"><div class="city"><span class="where"><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span><span class="days"><span class="en">20 February</span><span class="hi" lang="hi">20 फ़रवरी</span></span></div><span class="year">2027</span></div>
+    </article>
+    <article class="pcard card-bless" style="--c:var(--cobalt); --suit:var(--tomato)" data-reveal>
+      <div class="lang-block en">
+      <p class="small">With the blessings of</p>
+      <p class="elders">Late Smt. Supyar Devi<br>&amp; Late Shri Shrinarayan Master&nbsp;ji</p>
+      <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="hosts"><span class="who">Dr. Urmila Chauhan &amp;</span> <span class="who">Prof. Harishchandra Singh</span></p>
+      <p class="line">joyfully invite you to the wedding reception of their son</p>
+      <p class="script pair">Ekshu <span class="with">with</span> Anvita</p>
+      <p class="of"><span class="of-lead">daughter of</span><span class="hosts"><span class="who">Smt. Rachita Beohar &amp;</span> <span class="who">Shri Arvind Beohar</span></span></p>
+      <p class="line">Your loving presence and blessings will make the occasion complete.</p>
+      <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="small">Sharing in the joy</p>
+      <p class="family">Hemraj Singh<br>Sakshi Singh</p>
+      </div>
+      <div class="lang-block hi" lang="hi">
+      <p class="small">स्नेही स्वजन,</p>
+      <p class="elders">स्व. श्रीमती सुप्यार देवी एवं<br>स्व. श्री श्रीनारायण मास्टर जी<br>के शुभाशीर्वाद से</p>
+      <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="hosts"><span class="who">श्रीमती डॉ. उर्मिला चौहान एवं</span> <span class="who">प्रो. हरिशचन्द्र सिंह</span></p>
+      <p class="line">के सुपुत्र</p>
+      <p class="script pair">इक्षु <span class="with">संग</span> अन्विता</p>
+      <p class="of"><span class="of-lead">सुपुत्री</span><span class="hosts"><span class="who">श्रीमती रचिता ब्यौहार एवं</span> <span class="who">श्री अरविन्द ब्यौहार</span></span></p>
+      <p class="line">के शुभ विवाह के उपलक्ष्य में आयोजित जयमाला और प्रीतिभोज में आपकी स्नेहिल उपस्थिति प्रार्थनीय है। हमारी हार्दिक अभिलाषा है कि आपके स्नेह एवं शुभाशीष से नव दम्पति का जीवन मंगलमय और आलोकित हो।</p>
+      <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="small">दर्शनाभिलाषी</p>
+      <p class="family">हेमराज सिंह<br>साक्षी सिंह</p>
+      </div>
+    </article>
+  </section>
+  <div class="spacer" aria-hidden="true"></div>
+
+  <!-- Save the date -->
+  <section class="savedate" id="savedate" aria-label="Save the date">
+    <article class="pcard card-date single" style="--c:var(--mint); --suit:var(--tomato)" data-reveal>
+      <p class="names"><span class="en">Ekshu &amp; Anvita</span><span class="hi" lang="hi">इक्षु संग अन्विता</span></p>
+      <dl>
+        <div><dt><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></dt><dd><span class="en">20 February 2027</span><span class="hi" lang="hi">20 फ़रवरी 2027</span></dd></div>
+      </dl>
+      <div class="count" aria-live="polite"><b id="days">—</b><span id="days-label"><span class="en">days to go</span><span class="hi" lang="hi">दिन शेष</span></span></div>
+    </article>
+  </section>
+  <div class="spacer" aria-hidden="true"></div>
+
+  <!-- The celebrations: one playing card each, the date and a suit in the corners -->
+  <section class="programme" id="programme" aria-labelledby="programme-title">
+    <header class="section-head">
+      <h2 class="display" id="programme-title"><span class="en">The celebration</span><span class="hi" lang="hi">मांगलिक कार्यक्रम</span></h2>
+      <p><span class="en">Saturday evening in Jaipur.</span><span class="hi" lang="hi">शनिवार की संध्या, जयपुर में।</span></p>
+    </header>
+    <div class="acts" id="acts">
+      <article class="act" style="--c:var(--hot-pink); --suit:var(--tomato)" aria-label="Reception" role="button" tabindex="0" aria-pressed="false" data-reveal>
+        <div class="flip">
+          <div class="pcard face front framed">
+            <div class="arch window"><img src="../assets/art/reception.webp" alt="The couple seated together at the reception, the groom raising a sweet, the bride beside him with her hand raised" width="1600" height="1509" loading="lazy"></div>
+            <div class="front-text"><h3 class="script name"><span class="en">Reception</span><span class="hi" lang="hi">जयमाला और प्रीतिभोज</span></h3><p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p></div>
+          </div>
+          <div class="pcard face back">
+            <h3 class="script name name-back"><span class="en">Reception</span><span class="hi" lang="hi">जयमाला और प्रीतिभोज</span></h3>
+            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+            <div class="details en"><p class="date">Saturday, 20 February</p><p>From 7:30 pm</p><p>Gopal Bagh Resort, Jaipur</p></div><div class="details hi" lang="hi"><p class="date">शनिवार, 20 फ़रवरी</p><p>संध्या 7:30 बजे से</p><p>गोपाल बाग रिसॉर्ट, जयपुर</p></div>
+        <p class="blurb"><span class="en">A feast, music and the company of loved ones to welcome the newlyweds.</span><span class="hi" lang="hi">नव दम्पति के स्वागत में प्रीतिभोज, संगीत और अपनों का साथ।</span></p>
+            <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <div class="spacer" aria-hidden="true"></div>
+
+  <!-- The venues -->
+  <section class="venue single" id="venue" aria-labelledby="venue-title">
+    <header class="section-head">
+      <h2 class="display" id="venue-title"><span class="en">The venue</span><span class="hi" lang="hi">आयोजन स्थल</span></h2>
+    </header>
+    <div class="grid">
+      <div class="card" data-reveal>
+        <div class="arch" aria-hidden="true"><span><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span></div>
+        <div class="info">
+          <h3 class="display"><span class="en">Gopal Bagh Resort</span><span class="hi" lang="hi">गोपाल बाग रिसॉर्ट</span></h3>
+          <p class="when"><span class="en">20 February</span><span class="hi" lang="hi">20 फ़रवरी</span></p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gopal+Bagh+Resort%2C+Patrakar+Colony+Main+Rd%2C+Mansarovar%2C+Jaipur+302020" target="_blank" rel="noopener"><span class="en">Maps</span><span class="hi" lang="hi">मानचित्र</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="love"><span class="en">With love</span><span class="hi" lang="hi">सप्रेम</span></p>
+  <p><span class="en">Ekshu &amp; Anvita · Jaipur 20 February 2027</span><span class="hi" lang="hi">इक्षु संग अन्विता · जयपुर 20 फ़रवरी 2027</span></p>
+</footer>
+
+<div class="topbar">
+  <button type="button" class="music nudge" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.2l12-2.4v12.7a3 3 0 1 1-2-2.83V6.25l-8 1.6z"/></svg>
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="sr-only"><span class="en">Music</span><span class="hi" lang="hi">संगीत</span></span>
+  </button>
+  <audio id="bgm" src="../assets/audio/sitar.mp3" preload="none" loop></audio>
+  <div class="langswitch" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिं</button>
+  </div>
+</div>
+
+<nav class="dock" aria-label="Sections">
+  <a href="#invite" data-sec="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="en">Invite</span><span class="hi" lang="hi">निमंत्रण</span></a>
+  <a href="#programme" data-sec="programme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg><span class="en">Events</span><span class="hi" lang="hi">कार्यक्रम</span></a>
+  <a href="#venue" data-sec="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="en">Venue</span><span class="hi" lang="hi">स्थल</span></a>
+</nav>
+
+<script>
+(function () {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // language: ?lang=hi or ?lang=en in the link wins, then the visitor's last choice, else English
+  const langBtns = [...document.querySelectorAll('.langswitch button')];
+  const setLang = (lang, remember) => {
+    document.documentElement.lang = lang;
+    langBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    if (remember) { try { localStorage.setItem('lang', lang); } catch (e) {} }
+    const u = new URL(location.href);
+    if (lang === 'hi') u.searchParams.set('lang', 'hi'); else u.searchParams.delete('lang');
+    history.replaceState(null, '', u);
+  };
+  let savedLang; try { savedLang = localStorage.getItem('lang'); } catch (e) {}
+  const fromLink = new URLSearchParams(location.search).get('lang');
+  setLang(fromLink === 'hi' || fromLink === 'en' ? fromLink : savedLang === 'hi' ? 'hi' : 'en', false);
+  langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+
+  // music: on by default. Browsers allow sound only once the guest has touched the page, so it tries at once
+  // and otherwise starts on the first tap anywhere. The button turns it off (with a fade); a guest's "off" is remembered.
+  const bgm = document.getElementById('bgm'), musicBtn = document.querySelector('.music');
+  const VOL = .55; let fadeTimer, wanted = true;
+  try { if (localStorage.getItem('music') === 'off') wanted = false; } catch (e) {}
+  // steps a fixed number of times, so it also ends where volume is read-only (iPhone)
+  const fadeTo = (target, done) => {
+    clearInterval(fadeTimer);
+    const from = bgm.volume, steps = 20; let i = 0;
+    fadeTimer = setInterval(() => {
+      i++; try { bgm.volume = from + (target - from) * (i / steps); } catch (e) {}
+      if (i >= steps) { clearInterval(fadeTimer); if (done) done(); }
+    }, 60);
+  };
+  // starts at full volume, on the first tabla stroke (the track is trimmed to begin there); if the browser
+  // blocks it, the first tap anywhere starts it
+  const play = () => { clearInterval(fadeTimer); try { bgm.volume = VOL; } catch (e) {} const p = bgm.play(); if (p) p.catch(() => {}); };
+  const onFirstTap = (e) => {
+    if (e.target.closest && e.target.closest('.music')) return; // the button itself decides
+    if (wanted && bgm.paused) play();
+  };
+  ['pointerup', 'touchend', 'keydown'].forEach((t) => document.addEventListener(t, onFirstTap, { capture: true, passive: true }));
+  bgm.addEventListener('playing', () => ['pointerup', 'touchend', 'keydown'].forEach((t) => document.removeEventListener(t, onFirstTap, { capture: true })), { once: true });
+  const setMusic = (on) => {
+    wanted = on; musicBtn.setAttribute('aria-pressed', on); musicBtn.classList.remove('nudge');
+    try { localStorage.setItem('music', on ? 'on' : 'off'); } catch (e) {}
+    if (on) play(); else fadeTo(0, () => bgm.pause());
+  };
+  musicBtn.setAttribute('aria-pressed', wanted);
+  if (wanted) { bgm.preload = 'auto'; play(); }
+  else addEventListener('load', () => setTimeout(() => { bgm.preload = 'auto'; try { bgm.load(); } catch (e) {} }, 1500), { once: true });
+  musicBtn.addEventListener('click', () => setMusic(!wanted));
+  document.addEventListener('visibilitychange', () => {
+    if (!wanted) return;
+    if (document.hidden) { clearInterval(fadeTimer); bgm.pause(); } else play();
+  });
+
+  // 1. the arrival: the doli and the baraat walk in, then hearts and petals burst
+  const deal = document.querySelector('.deal');
+  const confetti = document.querySelector('.confetti');
+  const COLORS = ['#E8341C', '#EC4F9E', '#F47A2A', '#F2CD72', '#FBF3E4'];
+  const burst = (x, y, n) => {
+    if (reduced) return;
+    for (let k = 0; k < n; k++) {
+      const el = document.createElement('span');
+      const heart = Math.random() < .55;
+      if (heart) { el.textContent = '♥'; el.style.color = COLORS[k % 3]; el.style.fontSize = 12 + Math.random() * 14 + 'px'; }
+      else { el.className = 'petal'; el.style.background = COLORS[2 + (k % 3)]; }
+      confetti.append(el);
+      const a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 170;
+      const dx = Math.cos(a) * v, up = -Math.abs(Math.sin(a) * v) - 60, r = (Math.random() - .5) * 720;
+      el.animate([
+        { transform: `translate(${x}px, ${y}px) rotate(0deg) scale(.4)`, opacity: 1 },
+        { transform: `translate(${x + dx * .6}px, ${y + up}px) rotate(${r / 2}deg) scale(1)`, opacity: 1, offset: .35 },
+        { transform: `translate(${x + dx}px, ${y + up + 380 + Math.random() * 200}px) rotate(${r}deg) scale(.9)`, opacity: 0 },
+      ], { duration: 1500 + Math.random() * 900, easing: 'cubic-bezier(.25,.6,.45,1)' }).onfinish = () => el.remove();
+    }
+  };
+  const centre = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  if (reduced) deal.classList.add('is-open', 'is-titled', 'is-arrived', 'is-revealed');
+  else {
+    setTimeout(() => deal.classList.add('is-open'), 350);
+    setTimeout(() => deal.classList.add('is-titled'), 1300);
+    setTimeout(() => deal.classList.add('is-arrived', 'is-walking'), 2100);
+    setTimeout(() => { deal.classList.add('is-revealed'); burst(...centre(deal.querySelector('.procession')), 46); }, 4800);
+  }
+  deal.querySelectorAll('.marionette').forEach((m) => {
+    const rig = m.querySelector('.rig');
+    const dance = () => {
+      if (!deal.classList.contains('is-revealed')) return;
+      rig.classList.remove('dance'); void rig.offsetWidth; rig.classList.add('dance');
+      if (navigator.vibrate) navigator.vibrate([10, 60, 10]);
+      burst(...centre(m), 16);
+    };
+    rig.addEventListener('animationend', (e) => { if (e.animationName === 'dance') rig.classList.remove('dance'); });
+    m.addEventListener('click', dance);
+    m.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dance(); } });
+  });
+
+  // reveal cards, and walk each procession on as its band comes into view
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: 0.25 });
+  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+  // event cards flip between the illustration and the details
+  document.querySelectorAll('.act').forEach((card) => {
+    const flip = () => {
+      const on = card.classList.toggle('is-flipped');
+      card.setAttribute('aria-pressed', on);
+      if (navigator.vibrate) navigator.vibrate(8);
+    };
+    card.addEventListener('click', (e) => { if (!e.target.closest('a')) flip(); });
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
+
+  // countdown to the reception (20 Feb 2027, India time)
+  const start = new Date('2027-02-20T00:00:00+05:30');
+  const d = document.getElementById('days'), lbl = document.getElementById('days-label');
+  const label = (en, hi) => { lbl.innerHTML = `<span class="en">${en}</span><span class="hi" lang="hi">${hi}</span>`; };
+  let shown;
+  const showDays = () => {
+    const days = Math.ceil((start - Date.now()) / 864e5);
+    if (days === shown) return; shown = days;
+    if (days > 1) { d.textContent = days; label('days to go', 'दिन शेष'); }
+    else if (days === 1) { d.textContent = '1'; label('day to go', 'दिन शेष'); }
+    else { d.textContent = '♥'; label('Let the celebrations begin', 'उत्सव आरंभ'); }
+  };
+  showDays();
+  // a phone can keep the page open for days: count again when it comes back into view, and each minute while it is open
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) showDays(); });
+  addEventListener('pageshow', showDays);
+  setInterval(showDays, 60000);
+
+  // dock: shown after the opening, highlights the section on screen
+  const dock = document.querySelector('.dock'), links = [...dock.querySelectorAll('a[data-sec]')];
+  new IntersectionObserver(([e]) => dock.classList.toggle('is-shown', !e.isIntersecting), { threshold: 0.1 }).observe(deal);
+  const secIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.dataset.sec === e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['invite', 'programme', 'venue'].forEach((id) => secIO.observe(document.getElementById(id)));
+})();
+</script>
+</body>
+</html>
