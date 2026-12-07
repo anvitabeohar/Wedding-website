@@ -533,11 +533,11 @@
     background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink);
   }
   .strip i { width: 26px; height: 32px; background: var(--s); border: 2px solid var(--ink); border-radius: 999px 999px 4px 4px; box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), inset 0 3px 0 rgba(255,255,255,.22); }
-  .look-k { display: flex; align-items: center; gap: 10px; margin-top: 16px !important; font-size: 11.5px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--tomato); }
-  .look-k::before, .look-k::after { content: ""; width: 8px; height: 8px; background: var(--sunshine); border: 1.5px solid var(--ink); rotate: 45deg; }
-  html[lang="hi"] .look-k { font-size: 14px; letter-spacing: .04em; }
-  .look-theme { margin-top: 6px !important; font: 400 19px/1.25 "Rozha One", "Wedding Deva", serif; text-wrap: balance; }
-  html[lang="hi"] .look-theme { font-family: "Wedding Deva", "Rozha One", serif; font-size: 20px; line-height: 1.4; }
+  .look-k { margin-top: 16px !important; font: 400 22px/1.15 "Rozha One", "Wedding Deva", serif; color: var(--ink); text-wrap: balance; }
+  .look-k::before, .look-k::after { content: ""; display: inline-block; vertical-align: .22em; margin: 0 10px; width: 8px; height: 8px; background: var(--sunshine); border: 1.5px solid var(--ink); rotate: 45deg; }
+  html[lang="hi"] .look-k { font-family: "Wedding Deva", "Rozha One", serif; font-size: 24px; line-height: 1.3; }
+  .look-theme { margin-top: 6px !important; font-size: 15.5px; line-height: 1.45; font-weight: 600; color: var(--tomato); text-wrap: balance; }
+  html[lang="hi"] .look-theme { font-size: 16px; line-height: 1.55; }
   .look-colours { margin-top: 8px !important; font-size: 14px; line-height: 1.45; font-weight: 600; color: #6B2A1E; text-wrap: balance; margin-bottom: 14px !important; }
   .look-tip { margin-top: auto !important; padding: 10px 12px 11px; border: 2px dashed rgba(30,20,20,.35); border-radius: 12px; font-size: 13.5px; line-height: 1.45; text-align: left; width: 100%; }
   .look-tip b { display: inline-block; margin-right: 4px; padding: 2px 8px; border-radius: 999px; background: var(--sunshine); border: 1.5px solid var(--ink); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; vertical-align: 1px; }
@@ -559,7 +559,8 @@
     .look { padding: 16px 14px 18px; }
     .strip { gap: 5px; padding: 8px 11px 7px; }
     .strip i { width: 23px; height: 29px; }
-    .look-theme { font-size: 17.5px; }
+    .look-k { font-size: 20px; }
+    .look-theme { font-size: 14.5px; }
     .look-colours { font-size: 13px; }
     .look-tip { font-size: 12.5px; }
   }
@@ -870,8 +871,8 @@
         <h3 class="script look-name"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3>
         <div class="look-art"><img src="assets/art/wardrobe/mehendi.webp" alt="Two hands covered in fine mehendi" width="560" height="560" loading="lazy" decoding="async"></div>
         <div class="strip" role="img" aria-label="Colour swatches: Parrot green, Rani pink, Marigold, Turquoise, Lilac, Lemon"><i style="--s:#6DB33F"></i><i style="--s:#E0218A"></i><i style="--s:#F6A21C"></i><i style="--s:#1FB5B0"></i><i style="--s:#A57CD6"></i><i style="--s:#F4D73B"></i></div>
-        <p class="look-k"><span class="en">Theme</span><span class="hi" lang="hi">थीम</span></p>
-        <p class="look-theme"><span class="en">Playful indo-western, in every colour you own.</span><span class="hi" lang="hi">रंग-बिरंगा, खुशनुमा इंडो-वेस्टर्न अंदाज़।</span></p>
+        <p class="look-k"><span class="en">Rangon Ka Mela</span><span class="hi" lang="hi">रंगों का मेला</span></p>
+        <p class="look-theme"><span class="en">Har rang chalega, bas phika mat aana!</span><span class="hi" lang="hi">हर रंग चलेगा, बस फीका मत आना!</span></p>
         <p class="look-colours"><span class="en">Parrot green, rani pink, marigold, turquoise, lilac and lemon. The more colours, the merrier.</span><span class="hi" lang="hi">तोतिया हरा, रानी गुलाबी, गेंदा, फ़िरोज़ी, हल्का जामुनी और नींबू पीला। जितने रंग, उतनी रौनक।</span></p>
         <p class="look-tip"><b><span class="en">Tip</span><span class="hi" lang="hi">सुझाव</span></b> <span class="en">Mix prints freely, and keep your sleeves short so there is room for mehendi.</span><span class="hi" lang="hi">प्रिंट और रंग खुलकर मिलाइए, और आस्तीन छोटी रखिए ताकि मेहंदी के लिए जगह रहे।</span></p>
       </article>
@@ -880,8 +881,8 @@
         <h3 class="script look-name"><span class="en">Haldi</span><span class="hi" lang="hi">हल्दी</span></h3>
         <div class="look-art"><img src="assets/art/wardrobe/haldi.webp" alt="Feet dabbed with haldi among scattered flowers" width="560" height="560" loading="lazy" decoding="async"></div>
         <div class="strip" role="img" aria-label="Colour swatches: Saffron, Marigold, Turmeric yellow, Tangerine, Peach, Rust"><i style="--s:#F28C28"></i><i style="--s:#F6A21C"></i><i style="--s:#F2C230"></i><i style="--s:#FF7A3D"></i><i style="--s:#FDB98A"></i><i style="--s:#B7472A"></i></div>
-        <p class="look-k"><span class="en">Theme</span><span class="hi" lang="hi">थीम</span></p>
-        <p class="look-theme"><span class="en">Traditional Rajasthani, in every shade of orange.</span><span class="hi" lang="hi">पारंपरिक राजस्थानी अंदाज़, नारंगी के हर रंग में।</span></p>
+        <p class="look-k"><span class="en">Orange Is The New Pyaar</span><span class="hi" lang="hi">ऑरेंज इज़ द न्यू प्यार</span></p>
+        <p class="look-theme"><span class="en">Orange pehen ke aao, haldi hum laga denge!</span><span class="hi" lang="hi">ऑरेंज पहन के आओ, हल्दी हम लगा देंगे!</span></p>
         <p class="look-colours"><span class="en">Saffron, marigold, turmeric yellow, tangerine, peach and rust.</span><span class="hi" lang="hi">केसरिया, गेंदा, हल्दी पीला, संतरी, आड़ू और गेरुआ।</span></p>
         <p class="look-tip"><b><span class="en">Tip</span><span class="hi" lang="hi">सुझाव</span></b> <span class="en">Think leheriya, bandhej and gota-patti, and wear something you won’t mind getting a little haldi on.</span><span class="hi" lang="hi">लहरिया, बांधनी और गोटा-पत्ती चुनिए, और ऐसा कुछ पहनिए जिस पर थोड़ी हल्दी लग जाए तो फ़िक्र न हो।</span></p>
       </article>
@@ -889,30 +890,30 @@
         <p class="look-date"><b>19</b><span><span class="en">Friday<br>February</span><span class="hi" lang="hi">शुक्रवार<br>फ़रवरी</span></span></p>
         <h3 class="script look-name"><span class="en">Sangeet</span><span class="hi" lang="hi">संगीत</span></h3>
         <div class="look-art"><img src="assets/art/wardrobe/sangeet.webp" alt="A couple dancing" width="560" height="560" loading="lazy" decoding="async"></div>
-        <div class="strip" role="img" aria-label="Colour swatches: Emerald, Sapphire, Amethyst, Ruby, Midnight blue, Silver"><i style="--s:#0F7B5A"></i><i style="--s:#2340B8"></i><i style="--s:#7B3FA0"></i><i style="--s:#B3123F"></i><i style="--s:#1B2A5A"></i><i style="--s:#C9CED6"></i></div>
-        <p class="look-k"><span class="en">Theme</span><span class="hi" lang="hi">थीम</span></p>
-        <p class="look-theme"><span class="en">A celestial night: shimmer in jewel tones.</span><span class="hi" lang="hi">सितारों भरी रात: जगमगाते रत्न-रंगों में।</span></p>
-        <p class="look-colours"><span class="en">Emerald, sapphire, amethyst, ruby, midnight blue and silver.</span><span class="hi" lang="hi">पन्ना हरा, नीलम, जामुनी, माणिक लाल, गहरा नीला और चाँदी।</span></p>
+        <div class="strip" role="img" aria-label="Colour swatches: Emerald, Sapphire, Amethyst, Ruby, Teal, Black"><i style="--s:#0F7B5A"></i><i style="--s:#2340B8"></i><i style="--s:#7B3FA0"></i><i style="--s:#B3123F"></i><i style="--s:#0E7C86"></i><i style="--s:#1A1414"></i></div>
+        <p class="look-k"><span class="en">Jhilmil Raat</span><span class="hi" lang="hi">झिलमिल रात</span></p>
+        <p class="look-theme"><span class="en">Jewel tones aur black, itni chamak ki DJ bhi sharma jaaye!</span><span class="hi" lang="hi">ज्वेल टोन्स और ब्लैक, इतनी चमक कि DJ भी शरमा जाए!</span></p>
+        <p class="look-colours"><span class="en">Emerald, sapphire, amethyst, ruby, teal and black.</span><span class="hi" lang="hi">पन्ना हरा, नीलम, जामुनी, माणिक लाल, फ़िरोज़ी नीला और काला।</span></p>
         <p class="look-tip"><b><span class="en">Tip</span><span class="hi" lang="hi">सुझाव</span></b> <span class="en">Sequins, sparkle and a little starlight are all welcome.</span><span class="hi" lang="hi">सितारे, चमक और थोड़ी-सी जगमगाहट, सब खुलकर पहनिए।</span></p>
       </article>
       <article class="look" aria-label="Panigrahan">
         <p class="look-date"><b>20</b><span><span class="en">Saturday<br>February</span><span class="hi" lang="hi">शनिवार<br>फ़रवरी</span></span></p>
         <h3 class="script look-name"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3>
         <div class="look-art"><img src="assets/art/wardrobe/phere.webp" alt="The couple’s hands joined at the knot" width="560" height="560" loading="lazy" decoding="async"></div>
-        <div class="strip" role="img" aria-label="Colour swatches: Peach, Coral, Apricot, Blush pink, Mango, Soft lavender"><i style="--s:#F9A77E"></i><i style="--s:#F26B5B"></i><i style="--s:#FBC17A"></i><i style="--s:#F4A6B8"></i><i style="--s:#F7B32B"></i><i style="--s:#B59AC9"></i></div>
-        <p class="look-k"><span class="en">Theme</span><span class="hi" lang="hi">थीम</span></p>
-        <p class="look-theme"><span class="en">A daytime ceremony in the colours of a sunset.</span><span class="hi" lang="hi">दिन का समारोह, ढलते सूरज के रंगों में।</span></p>
-        <p class="look-colours"><span class="en">Peach, coral, apricot, blush pink, mango and soft lavender.</span><span class="hi" lang="hi">आड़ू, मूंगा, खुबानी, हल्का गुलाबी, आम पीला और हल्का लैवेंडर।</span></p>
+        <div class="strip" role="img" aria-label="Colour swatches: Yellow, Saffron, Pink, Coral, Peach, Apricot"><i style="--s:#F7C531"></i><i style="--s:#F28C28"></i><i style="--s:#F27BA5"></i><i style="--s:#F26B5B"></i><i style="--s:#F9A77E"></i><i style="--s:#FBC17A"></i></div>
+        <p class="look-k"><span class="en">Saat Phere, Sunset Ke Rang</span><span class="hi" lang="hi">सात फेरे, सूर्यास्त के रंग</span></p>
+        <p class="look-theme"><span class="en">Peela, kesariya, gulaabi aur coral, muhurat ke liye sunset jaisa glow chahiye!</span><span class="hi" lang="hi">पीला, केसरिया, गुलाबी और कोरल, मुहूर्त के लिए सूर्यास्त जैसा निखार चाहिए!</span></p>
+        <p class="look-colours"><span class="en">Yellow, saffron, pink, coral, peach and apricot.</span><span class="hi" lang="hi">पीला, केसरिया, गुलाबी, कोरल, आड़ू और खुबानी।</span></p>
         <p class="look-tip"><b><span class="en">Tip</span><span class="hi" lang="hi">सुझाव</span></b> <span class="en">Light, airy fabrics are kindest on a sunny morning.</span><span class="hi" lang="hi">धूप भरी सुबह के लिए हल्के, हवादार कपड़े सबसे अच्छे रहेंगे।</span></p>
       </article>
       <article class="look long" aria-label="Reception (Jaipur)">
         <p class="look-date"><b>20</b><span><span class="en">Saturday<br>February</span><span class="hi" lang="hi">शनिवार<br>फ़रवरी</span></span></p>
         <h3 class="script look-name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span><span class="place"><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span></h3>
         <div class="look-art"><img src="assets/art/wardrobe/reception.webp" alt="The couple seated together" width="560" height="560" loading="lazy" decoding="async"></div>
-        <div class="strip" role="img" aria-label="Colour swatches: Wine, Bottle green, Aubergine, Mustard, Antique gold, Dusty rose"><i style="--s:#6E1A37"></i><i style="--s:#1E5B3A"></i><i style="--s:#4B2353"></i><i style="--s:#D9A21B"></i><i style="--s:#B8913A"></i><i style="--s:#C4718A"></i></div>
-        <p class="look-k"><span class="en">Theme</span><span class="hi" lang="hi">थीम</span></p>
-        <p class="look-theme"><span class="en">A royal evening: rich, regal and grand.</span><span class="hi" lang="hi">एक शाही शाम: भव्य और राजसी।</span></p>
-        <p class="look-colours"><span class="en">Wine, bottle green, aubergine, mustard, antique gold and dusty rose.</span><span class="hi" lang="hi">वाइन, बोतल हरा, बैंगनी, सरसों पीला, पुराना सुनहरा और धूसर गुलाबी।</span></p>
+        <div class="strip" role="img" aria-label="Colour swatches: Maroon, Wine, Plum, Aubergine, Gold, Antique gold"><i style="--s:#7A1F2B"></i><i style="--s:#6E1A37"></i><i style="--s:#5B2A5E"></i><i style="--s:#4B2353"></i><i style="--s:#D4A437"></i><i style="--s:#B8913A"></i></div>
+        <p class="look-k"><span class="en">Royal Entry</span><span class="hi" lang="hi">रॉयल एंट्री</span></p>
+        <p class="look-theme"><span class="en">Maroon, wine, plum ya gold, aisi entry ho ki sab dekhte reh jaayein!</span><span class="hi" lang="hi">मैरून, वाइन, प्लम या गोल्ड, ऐसी एंट्री हो कि सब देखते रह जाएँ!</span></p>
+        <p class="look-colours"><span class="en">Maroon, wine, plum, aubergine, gold and antique gold.</span><span class="hi" lang="hi">मैरून, वाइन, प्लम, बैंगनी, सुनहरा और पुराना सुनहरा।</span></p>
         <p class="look-tip"><b><span class="en">Tip</span><span class="hi" lang="hi">सुझाव</span></b> <span class="en">Bring out your grandest: rich silks, velvets and heirloom jewellery.</span><span class="hi" lang="hi">अपना सबसे शाही अंदाज़ अपनाइए: रेशम, मखमल और ख़ानदानी गहने।</span></p>
       </article>
       <article class="look long" aria-label="Reception (Jabalpur)">
@@ -920,8 +921,8 @@
         <h3 class="script look-name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span><span class="place"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></h3>
         <div class="look-art"><img src="assets/art/wardrobe/jabalpur.webp" alt="The couple in Rajasthani dress" width="560" height="560" loading="lazy" decoding="async"></div>
         <div class="strip" role="img" aria-label="Colour swatches: Maroon, Rani pink, Peacock blue, Emerald, Mustard, Gold"><i style="--s:#7A1F2B"></i><i style="--s:#D11F75"></i><i style="--s:#0F6E8C"></i><i style="--s:#0F7B5A"></i><i style="--s:#D9A21B"></i><i style="--s:#D4A437"></i></div>
-        <p class="look-k"><span class="en">Theme</span><span class="hi" lang="hi">थीम</span></p>
-        <p class="look-theme"><span class="en">A traditional night.</span><span class="hi" lang="hi">एक पारंपरिक शाम।</span></p>
+        <p class="look-k"><span class="en">Apno Ki Mehfil</span><span class="hi" lang="hi">अपनों की महफ़िल</span></p>
+        <p class="look-theme"><span class="en">Shaandaar kapde, khula dil aur bharpoor aashirwaad, bas itna laana hai!</span><span class="hi" lang="hi">शानदार कपड़े, खुला दिल और भरपूर आशीर्वाद, बस इतना लाना है!</span></p>
         <p class="look-colours"><span class="en">Maroon, rani pink, peacock blue, emerald, mustard and gold.</span><span class="hi" lang="hi">मैरून, रानी गुलाबी, मोरपंखी नीला, पन्ना हरा, सरसों पीला और सुनहरा।</span></p>
         <p class="look-tip"><b><span class="en">Tip</span><span class="hi" lang="hi">सुझाव</span></b> <span class="en">Sarees, lehengas, sherwanis and bandhgalas. February nights in Jabalpur are cool, so bring a shawl.</span><span class="hi" lang="hi">साड़ी, लहंगा, शेरवानी या बंदगला। फ़रवरी की रातें जबलपुर में ठंडी होती हैं, शॉल साथ रखिए।</span></p>
       </article>
