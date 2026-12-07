@@ -524,15 +524,12 @@
   .look-name .place { display: block; margin-top: 2px; font: 700 11.5px/1.3 "DM Sans", "Mukta", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
   html[lang="hi"] .look-name .place { font-size: 14px; letter-spacing: .02em; }
   .look .look-name .place .hi { font: inherit; }
-  /* the illustration in a blue arch */
-  .look-art { position: relative; width: 100%; margin-top: 12px; aspect-ratio: 5 / 4; overflow: hidden; border: 3px solid var(--sunshine); border-radius: 50% 50% 10px 10px / 40% 40% 10px 10px; background: var(--table); box-shadow: 0 0 0 3px var(--ink); }
-  .look-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
-  /* the swatches: a row of little arch windows on a cream ledge, set over the bottom of the illustration */
+  /* the swatches: a row of little arch windows on a cream ledge */
   .strip {
-    position: relative; z-index: 1; display: flex; justify-content: center; gap: 7px; margin: -24px 0 0; padding: 9px 14px 8px;
+    position: relative; z-index: 1; display: flex; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 10px 16px 9px;
     background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink);
   }
-  .strip i { width: 26px; height: 32px; background: var(--s); border: 2px solid var(--ink); border-radius: 999px 999px 4px 4px; box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), inset 0 3px 0 rgba(255,255,255,.22); }
+  .strip i { width: 30px; height: 38px; background: var(--s); border: 2px solid var(--ink); border-radius: 999px 999px 4px 4px; box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), inset 0 3px 0 rgba(255,255,255,.22); }
   .look-k { margin-top: 16px !important; font: 400 22px/1.15 "Rozha One", "Wedding Deva", serif; color: var(--ink); text-wrap: balance; }
   .look-k::before, .look-k::after { content: ""; display: inline-block; vertical-align: .22em; margin: 0 10px; width: 8px; height: 8px; background: var(--sunshine); border: 1.5px solid var(--ink); rotate: 45deg; }
   html[lang="hi"] .look-k { font-family: "Wedding Deva", "Rozha One", serif; font-size: 24px; line-height: 1.3; }
@@ -558,7 +555,7 @@
   @media (max-width: 359px) {
     .look { padding: 16px 14px 18px; }
     .strip { gap: 5px; padding: 8px 11px 7px; }
-    .strip i { width: 23px; height: 29px; }
+    .strip i { width: 26px; height: 33px; }
     .look-k { font-size: 20px; }
     .look-theme { font-size: 14.5px; }
     .look-colours { font-size: 13px; }
@@ -869,7 +866,6 @@
       <article class="look" aria-label="Mehendi">
         <p class="look-date"><b>18</b><span><span class="en">Thursday<br>February</span><span class="hi" lang="hi">गुरुवार<br>फ़रवरी</span></span></p>
         <h3 class="script look-name"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3>
-        <div class="look-art"><img src="assets/art/wardrobe/mehendi.webp" alt="Two hands covered in fine mehendi" width="560" height="560" loading="lazy" decoding="async"></div>
         <div class="strip" role="img" aria-label="Colour swatches: Parrot green, Rani pink, Marigold, Turquoise, Lilac, Lemon"><i style="--s:#6DB33F"></i><i style="--s:#E0218A"></i><i style="--s:#F6A21C"></i><i style="--s:#1FB5B0"></i><i style="--s:#A57CD6"></i><i style="--s:#F4D73B"></i></div>
         <p class="look-k"><span class="en">Rangon Ka Mela</span><span class="hi" lang="hi">रंगों का मेला</span></p>
         <p class="look-theme"><span class="en">Har rang chalega, bas phika mat aana!</span><span class="hi" lang="hi">हर रंग चलेगा, बस फीका मत आना!</span></p>
@@ -879,7 +875,6 @@
       <article class="look" aria-label="Haldi">
         <p class="look-date"><b>19</b><span><span class="en">Friday<br>February</span><span class="hi" lang="hi">शुक्रवार<br>फ़रवरी</span></span></p>
         <h3 class="script look-name"><span class="en">Haldi</span><span class="hi" lang="hi">हल्दी</span></h3>
-        <div class="look-art"><img src="assets/art/wardrobe/haldi.webp" alt="Feet dabbed with haldi among scattered flowers" width="560" height="560" loading="lazy" decoding="async"></div>
         <div class="strip" role="img" aria-label="Colour swatches: Saffron, Marigold, Turmeric yellow, Tangerine, Peach, Rust"><i style="--s:#F28C28"></i><i style="--s:#F6A21C"></i><i style="--s:#F2C230"></i><i style="--s:#FF7A3D"></i><i style="--s:#FDB98A"></i><i style="--s:#B7472A"></i></div>
         <p class="look-k"><span class="en">Orange Is The New Pyaar</span><span class="hi" lang="hi">ऑरेंज इज़ द न्यू प्यार</span></p>
         <p class="look-theme"><span class="en">Orange pehen ke aao, haldi hum laga denge!</span><span class="hi" lang="hi">ऑरेंज पहन के आओ, हल्दी हम लगा देंगे!</span></p>
@@ -889,27 +884,24 @@
       <article class="look" aria-label="Sangeet">
         <p class="look-date"><b>19</b><span><span class="en">Friday<br>February</span><span class="hi" lang="hi">शुक्रवार<br>फ़रवरी</span></span></p>
         <h3 class="script look-name"><span class="en">Sangeet</span><span class="hi" lang="hi">संगीत</span></h3>
-        <div class="look-art"><img src="assets/art/wardrobe/sangeet.webp" alt="A couple dancing" width="560" height="560" loading="lazy" decoding="async"></div>
         <div class="strip" role="img" aria-label="Colour swatches: Emerald, Sapphire, Amethyst, Ruby, Teal, Black"><i style="--s:#0F7B5A"></i><i style="--s:#2340B8"></i><i style="--s:#7B3FA0"></i><i style="--s:#B3123F"></i><i style="--s:#0E7C86"></i><i style="--s:#1A1414"></i></div>
         <p class="look-k"><span class="en">Jhilmil Raat</span><span class="hi" lang="hi">झिलमिल रात</span></p>
-        <p class="look-theme"><span class="en">Jewel tones aur black, itni chamak ki DJ bhi sharma jaaye!</span><span class="hi" lang="hi">ज्वेल टोन्स और ब्लैक, इतनी चमक कि DJ भी शरमा जाए!</span></p>
-        <p class="look-colours"><span class="en">Emerald, sapphire, amethyst, ruby, teal and black.</span><span class="hi" lang="hi">पन्ना हरा, नीलम, जामुनी, माणिक लाल, फ़िरोज़ी नीला और काला।</span></p>
+        <p class="look-theme"><span class="en">Jewel tones mein itni chamak ki DJ bhi sharma jaaye!</span><span class="hi" lang="hi">ज्वेल टोन्स में इतनी चमक कि DJ भी शरमा जाए!</span></p>
+        <p class="look-colours"><span class="en">Emerald, sapphire, amethyst, ruby and teal.</span><span class="hi" lang="hi">पन्ना हरा, नीलम, जामुनी, माणिक लाल और फ़िरोज़ी नीला।</span></p>
         <p class="look-tip"><b><span class="en">Tip</span><span class="hi" lang="hi">सुझाव</span></b> <span class="en">Sequins, sparkle and a little starlight are all welcome.</span><span class="hi" lang="hi">सितारे, चमक और थोड़ी-सी जगमगाहट, सब खुलकर पहनिए।</span></p>
       </article>
       <article class="look" aria-label="Panigrahan">
         <p class="look-date"><b>20</b><span><span class="en">Saturday<br>February</span><span class="hi" lang="hi">शनिवार<br>फ़रवरी</span></span></p>
         <h3 class="script look-name"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3>
-        <div class="look-art"><img src="assets/art/wardrobe/phere.webp" alt="The couple’s hands joined at the knot" width="560" height="560" loading="lazy" decoding="async"></div>
-        <div class="strip" role="img" aria-label="Colour swatches: Yellow, Saffron, Pink, Coral, Peach, Apricot"><i style="--s:#F7C531"></i><i style="--s:#F28C28"></i><i style="--s:#F27BA5"></i><i style="--s:#F26B5B"></i><i style="--s:#F9A77E"></i><i style="--s:#FBC17A"></i></div>
+        <div class="strip" role="img" aria-label="Colour swatches: Yellow, Saffron, Coral, Pink, Rani pink, Magenta"><i style="--s:#F7C531"></i><i style="--s:#F28C28"></i><i style="--s:#F26B5B"></i><i style="--s:#F27BA5"></i><i style="--s:#E0218A"></i><i style="--s:#B0176B"></i></div>
         <p class="look-k"><span class="en">Saat Phere, Sunset Ke Rang</span><span class="hi" lang="hi">सात फेरे, सूर्यास्त के रंग</span></p>
         <p class="look-theme"><span class="en">Peela, kesariya, gulaabi aur coral, muhurat ke liye sunset jaisa glow chahiye!</span><span class="hi" lang="hi">पीला, केसरिया, गुलाबी और कोरल, मुहूर्त के लिए सूर्यास्त जैसा निखार चाहिए!</span></p>
-        <p class="look-colours"><span class="en">Yellow, saffron, pink, coral, peach and apricot.</span><span class="hi" lang="hi">पीला, केसरिया, गुलाबी, कोरल, आड़ू और खुबानी।</span></p>
+        <p class="look-colours"><span class="en">Yellow, saffron, coral, pink, and deeper rani pink and magenta too.</span><span class="hi" lang="hi">पीला, केसरिया, कोरल, गुलाबी, और गहरे रानी गुलाबी व मजेंटा भी।</span></p>
         <p class="look-tip"><b><span class="en">Tip</span><span class="hi" lang="hi">सुझाव</span></b> <span class="en">Light, airy fabrics are kindest on a sunny morning.</span><span class="hi" lang="hi">धूप भरी सुबह के लिए हल्के, हवादार कपड़े सबसे अच्छे रहेंगे।</span></p>
       </article>
       <article class="look long" aria-label="Reception (Jaipur)">
         <p class="look-date"><b>20</b><span><span class="en">Saturday<br>February</span><span class="hi" lang="hi">शनिवार<br>फ़रवरी</span></span></p>
         <h3 class="script look-name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span><span class="place"><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span></h3>
-        <div class="look-art"><img src="assets/art/wardrobe/reception.webp" alt="The couple seated together" width="560" height="560" loading="lazy" decoding="async"></div>
         <div class="strip" role="img" aria-label="Colour swatches: Maroon, Wine, Plum, Aubergine, Gold, Antique gold"><i style="--s:#7A1F2B"></i><i style="--s:#6E1A37"></i><i style="--s:#5B2A5E"></i><i style="--s:#4B2353"></i><i style="--s:#D4A437"></i><i style="--s:#B8913A"></i></div>
         <p class="look-k"><span class="en">Royal Entry</span><span class="hi" lang="hi">रॉयल एंट्री</span></p>
         <p class="look-theme"><span class="en">Maroon, wine, plum ya gold, aisi entry ho ki sab dekhte reh jaayein!</span><span class="hi" lang="hi">मैरून, वाइन, प्लम या गोल्ड, ऐसी एंट्री हो कि सब देखते रह जाएँ!</span></p>
@@ -919,7 +911,6 @@
       <article class="look long" aria-label="Reception (Jabalpur)">
         <p class="look-date"><b>26</b><span><span class="en">Friday<br>February</span><span class="hi" lang="hi">शुक्रवार<br>फ़रवरी</span></span></p>
         <h3 class="script look-name"><span class="en">Reception</span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज</span><span class="place"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></h3>
-        <div class="look-art"><img src="assets/art/wardrobe/jabalpur.webp" alt="The couple in Rajasthani dress" width="560" height="560" loading="lazy" decoding="async"></div>
         <div class="strip" role="img" aria-label="Colour swatches: Maroon, Rani pink, Peacock blue, Emerald, Mustard, Gold"><i style="--s:#7A1F2B"></i><i style="--s:#D11F75"></i><i style="--s:#0F6E8C"></i><i style="--s:#0F7B5A"></i><i style="--s:#D9A21B"></i><i style="--s:#D4A437"></i></div>
         <p class="look-k"><span class="en">Apno Ki Mehfil</span><span class="hi" lang="hi">अपनों की महफ़िल</span></p>
         <p class="look-theme"><span class="en">Shaandaar kapde, khula dil aur bharpoor aashirwaad, bas itna laana hai!</span><span class="hi" lang="hi">शानदार कपड़े, खुला दिल और भरपूर आशीर्वाद, बस इतना लाना है!</span></p>
