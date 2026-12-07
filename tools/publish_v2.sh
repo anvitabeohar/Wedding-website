@@ -15,5 +15,5 @@ git show "$SRC:index.html" | sed \
   -e 's#url("assets/#url("../assets/#g' > v2/index.html
 for f in favicon.svg og.jpg ekshu-anvita.ics; do git show "$SRC:assets/v2/$f" > "assets/v2/$f"; done
 # artwork only v2 uses
-git checkout "$SRC" -- assets/art/stock assets/art/cards assets/fonts assets/audio
+git checkout "$SRC" -- assets/art/stock assets/art/cards assets/art/wardrobe assets/fonts assets/audio
 echo "v2 copied from $(git rev-parse --short "$SRC"). Commit and push main to publish."
