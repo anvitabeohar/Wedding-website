@@ -526,6 +526,84 @@
   .js [data-reveal] { opacity: 0; transform: translateY(26px) rotate(var(--tilt, 0deg)); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
   .js [data-reveal].is-in { opacity: 1; transform: none; }
 
+  /* ================= Wardrobe planner =================
+     One card per celebration: the date, the theme, a row of colour swatches, the colours and a tip.
+     A swipeable row on phones, a grid of three on wide screens. */
+  .wardrobe { padding: 0 0 30px; }
+  .looks {
+    display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    padding: 20px var(--gutter) 22px; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+  }
+  .looks::-webkit-scrollbar { display: none; }
+  .looks:focus-visible { outline: 3px solid var(--sunshine); outline-offset: -3px; }
+  .look {
+    flex: 0 0 min(84vw, 340px); scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 18px 18px 20px; color: var(--ink); border: 3px solid var(--ink); border-radius: 18px;
+    background: radial-gradient(circle, rgba(30,20,20,.05) 1px, transparent 1.5px) 0 0 / 7px 7px, var(--cream);
+    box-shadow: 4px 6px 0 rgba(0,0,0,.35);
+  }
+  .look p, .look h3 { margin: 0; }
+  .look-date { display: flex; align-items: center; gap: 10px; }
+  .look-date b { font: 400 54px/.9 "Rozha One", serif; color: var(--tomato); }
+  .look-date > span { text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; line-height: 1.45; }
+  html[lang="hi"] .look-date > span { font-size: 14px; letter-spacing: .02em; line-height: 1.35; }
+  .look-name { margin-top: 6px !important; font-size: clamp(40px, 12vw, 48px); min-height: 1.15em; display: flex; flex-direction: column; justify-content: center; }
+  .look-name .hi { font-size: .78em; }
+  .look.long .look-name .hi { font-size: .66em; line-height: 1.25; }
+  .look-name .place { display: block; margin-top: 2px; font: 700 11.5px/1.3 "DM Sans", "Mukta", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+  html[lang="hi"] .look-name .place { font-size: 14px; letter-spacing: .02em; }
+  .look .look-name .place .hi { font: inherit; }
+  /* the swatches: a row of little arch windows on a cream ledge */
+  .strip {
+    position: relative; z-index: 1; display: flex; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 10px 16px 9px;
+    background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink);
+  }
+  .strip i { width: 30px; height: 38px; background: var(--s); border: 2px solid var(--ink); border-radius: 999px 999px 4px 4px; box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), inset 0 3px 0 rgba(255,255,255,.22); }
+  .look-k { margin-top: 16px !important; font: 400 22px/1.15 "Rozha One", "Wedding Deva", serif; color: var(--ink); text-wrap: balance; }
+  .look-k::before, .look-k::after { content: ""; display: inline-block; vertical-align: .22em; margin: 0 10px; width: 8px; height: 8px; background: var(--sunshine); border: 1.5px solid var(--ink); rotate: 45deg; }
+  html[lang="hi"] .look-k { font-family: "Wedding Deva", "Rozha One", serif; font-size: 24px; line-height: 1.3; }
+  .look-theme { margin-top: 6px !important; font-size: 15.5px; line-height: 1.45; font-weight: 600; color: var(--tomato); text-wrap: balance; }
+  html[lang="hi"] .look-theme { font-size: 16px; line-height: 1.55; }
+  .look-colours { margin-top: 8px !important; font-size: 14px; line-height: 1.45; font-weight: 600; color: #6B2A1E; text-wrap: balance; margin-bottom: 14px !important; }
+  .look-tip { margin-top: auto !important; padding: 10px 12px 11px; border: 2px dashed rgba(30,20,20,.35); border-radius: 12px; font-size: 13.5px; line-height: 1.45; text-align: left; width: 100%; }
+  .look-tip b { display: inline-block; margin-right: 4px; padding: 2px 8px; border-radius: 999px; background: var(--sunshine); border: 1.5px solid var(--ink); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; vertical-align: 1px; }
+  html[lang="hi"] .look-tip b { font-size: 12.5px; letter-spacing: .02em; }
+  html[lang="hi"] .look-colours, html[lang="hi"] .look-tip { font-size: 14.5px; line-height: 1.6; }
+  .look-dots { display: flex; justify-content: center; gap: 4px; margin-top: 2px; }
+  .look-dots button { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .look-dots button::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: rgba(251,243,228,.4); transition: background-color .25s, transform .25s; }
+  .look-dots button[aria-current="true"]::after { background: var(--sunshine); transform: scale(1.3); }
+  .weather {
+    max-width: 560px; margin: 18px var(--gutter) 0; padding: 16px 18px 18px; text-align: center; color: var(--cream);
+    border: 2px dashed rgba(251,243,228,.5); border-radius: 18px;
+  }
+  @media (min-width: 592px) { .weather { margin-inline: auto; } }
+  .weather svg { width: 30px; height: 30px; color: var(--sunshine); }
+  .weather h3 { margin: 4px 0 6px; font-size: 26px; line-height: 1.1; color: var(--sunshine); }
+  .weather p { margin: 6px auto 0; max-width: 44ch; font-size: 14.5px; line-height: 1.5; opacity: .95; }
+  @media (max-width: 359px) {
+    .look { padding: 16px 14px 18px; }
+    .strip { gap: 5px; padding: 8px 11px 7px; }
+    .strip i { width: 26px; height: 33px; }
+    .look-k { font-size: 20px; }
+    .look-theme { font-size: 14.5px; }
+    .look-colours { font-size: 13px; }
+    .look-tip { font-size: 12.5px; }
+  }
+  @media (min-width: 900px) {
+    .looks { display: grid; grid-template-columns: repeat(3, minmax(0, 330px)); justify-content: center; gap: 24px; overflow: visible; padding: 24px var(--gutter) 10px; }
+    .look-dots { display: none; }
+  }
+
+  /* the couple's own colours, so guests can pick something else */
+  .look-couple { margin-top: auto !important; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; width: 100%; padding: 10px 12px; border: 2px dashed rgba(30,20,20,.35); border-radius: 12px; font-size: 13.5px; font-weight: 600; }
+  .look-couple b { padding: 2px 8px; border-radius: 999px; background: var(--sunshine); border: 1.5px solid var(--ink); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; }
+  html[lang="hi"] .look-couple { font-size: 14.5px; }
+  html[lang="hi"] .look-couple b { font-size: 12.5px; letter-spacing: .02em; }
+  .look-couple .who { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .look-couple .who i { width: 14px; height: 18px; background: var(--s); border: 1.5px solid var(--ink); border-radius: 999px 999px 3px 3px; }
+  @media (min-width: 900px) { .looks { grid-template-columns: repeat(3, minmax(0, 330px)); } }
+
   /* ================= Dock ================= */
   .dock {
     position: fixed; z-index: 20; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom));
@@ -777,6 +855,50 @@
       </div>
     </div>
   </section>
+  <div class="spacer" aria-hidden="true"></div>
+
+  <!-- Wardrobe planner: a colour guide for each celebration, a swipeable row of cards on phones -->
+  <section class="wardrobe" id="wardrobe" aria-labelledby="wardrobe-title">
+    <header class="section-head">
+      <h2 class="display" id="wardrobe-title"><span class="en">Wardrobe planner</span><span class="hi" lang="hi">परिधान योजना</span></h2>
+      <p><span class="en">A little colour guide for each celebration. It is only a suggestion: wear whatever makes you feel wonderful.</span><span class="hi" lang="hi">हर उत्सव के लिए रंगों का एक छोटा-सा सुझाव। यह बस सुझाव है, जिसमें आप सबसे अच्छा महसूस करें, वही पहनिए।</span></p>
+    </header>
+    <div class="looks" id="looks" tabindex="0" aria-label="Wardrobe planner, one card per celebration" data-reveal>
+      <article class="look" aria-label="Sangeet">
+        <p class="look-date"><b>19</b><span><span class="en">Friday<br>February</span><span class="hi" lang="hi">शुक्रवार<br>फ़रवरी</span></span></p>
+        <h3 class="script look-name"><span class="en">Sangeet</span><span class="hi" lang="hi">संगीत</span></h3>
+        <div class="strip" role="img" aria-label="Colour swatches: Emerald, Sapphire, Amethyst, Ruby, Teal, Black"><i style="--s:#0F7B5A"></i><i style="--s:#2340B8"></i><i style="--s:#7B3FA0"></i><i style="--s:#B3123F"></i><i style="--s:#0E7C86"></i><i style="--s:#1A1414"></i></div>
+        <p class="look-k"><span class="en">Jhilmil Raat</span><span class="hi" lang="hi">झिलमिल रात</span></p>
+        <p class="look-theme"><span class="en">Jewel tones mein itni chamak ki DJ bhi sharma jaaye!</span><span class="hi" lang="hi">ज्वेल टोन्स में इतनी चमक कि DJ भी शरमा जाए!</span></p>
+        <p class="look-colours"><span class="en">Emerald, sapphire, amethyst, ruby and teal.</span><span class="hi" lang="hi">पन्ना हरा, नीलम, जामुनी, माणिक लाल और फ़िरोज़ी नीला।</span></p>
+        <p class="look-couple"><b><span class="en">The couple</span><span class="hi" lang="hi">वर-वधू</span></b> <span class="who"><i style="--s:#D4A437"></i><span class="en">Bride: gold</span><span class="hi" lang="hi">दुल्हन: सुनहरा</span></span></p>
+      </article>
+      <article class="look" aria-label="Panigrahan">
+        <p class="look-date"><b>20</b><span><span class="en">Saturday<br>February</span><span class="hi" lang="hi">शनिवार<br>फ़रवरी</span></span></p>
+        <h3 class="script look-name"><span class="en">Panigrahan</span><span class="hi" lang="hi">पाणिग्रहण</span></h3>
+        <div class="strip" role="img" aria-label="Colour swatches: Yellow, Saffron, Coral, Pink, Rani pink, Magenta"><i style="--s:#F7C531"></i><i style="--s:#F28C28"></i><i style="--s:#F26B5B"></i><i style="--s:#F27BA5"></i><i style="--s:#E0218A"></i><i style="--s:#B0176B"></i></div>
+        <p class="look-k"><span class="en">Saat Phere, Sunset Ke Rang</span><span class="hi" lang="hi">सात फेरे, सूर्यास्त के रंग</span></p>
+        <p class="look-theme"><span class="en">Peela, kesariya, gulaabi aur coral, muhurat ke liye sunset jaisa glow chahiye!</span><span class="hi" lang="hi">पीला, केसरिया, गुलाबी और कोरल, मुहूर्त के लिए सूर्यास्त जैसा निखार चाहिए!</span></p>
+        <p class="look-colours"><span class="en">Yellow, saffron, coral, pink, and deeper rani pink and magenta too.</span><span class="hi" lang="hi">पीला, केसरिया, कोरल, गुलाबी, और गहरे रानी गुलाबी व मजेंटा भी।</span></p>
+      </article>
+      <article class="look long" aria-label="Evening of Blessings">
+        <p class="look-date"><b>20</b><span><span class="en">Saturday<br>February</span><span class="hi" lang="hi">शनिवार<br>फ़रवरी</span></span></p>
+        <h3 class="script look-name"><span class="en">Evening of Blessings</span><span class="hi" lang="hi">शुभ परिणय समारोह</span></h3>
+        <div class="strip" role="img" aria-label="Colour swatches: Maroon, Wine, Plum, Aubergine, Gold, Antique gold"><i style="--s:#7A1F2B"></i><i style="--s:#6E1A37"></i><i style="--s:#5B2A5E"></i><i style="--s:#4B2353"></i><i style="--s:#D4A437"></i><i style="--s:#B8913A"></i></div>
+        <p class="look-k"><span class="en">Royal Entry</span><span class="hi" lang="hi">रॉयल एंट्री</span></p>
+        <p class="look-theme"><span class="en">Maroon, wine, plum ya gold, aisi entry ho ki sab dekhte reh jaayein!</span><span class="hi" lang="hi">मैरून, वाइन, प्लम या गोल्ड, ऐसी एंट्री हो कि सब देखते रह जाएँ!</span></p>
+        <p class="look-colours"><span class="en">Royal Indian and traditional: maroon, wine, plum, aubergine, gold and antique gold.</span><span class="hi" lang="hi">शाही और पारंपरिक: मैरून, वाइन, प्लम, बैंगनी, सुनहरा और पुराना सुनहरा।</span></p>
+        <p class="look-couple"><b><span class="en">The couple</span><span class="hi" lang="hi">वर-वधू</span></b> <span class="who"><i style="--s:#FBF7EE"></i><span class="en">Groom: white</span><span class="hi" lang="hi">दूल्हा: सफ़ेद</span></span> <span class="who"><i style="--s:#2340B8"></i><span class="en">Bride: blue</span><span class="hi" lang="hi">दुल्हन: नीला</span></span></p>
+      </article>
+    </div>
+    <div class="look-dots" aria-label="Celebrations"></div>
+    <aside class="weather" data-reveal>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <h3 class="display"><span class="en">Good to know</span><span class="hi" lang="hi">ध्यान रहे</span></h3>
+      <p><span class="en">Jaipur in February has pleasant days around 25–27°C and cool nights around 10–14°C.</span><span class="hi" lang="hi">फ़रवरी में जयपुर के दिन सुहाने (लगभग 25–27°C) और रातें ठंडी (लगभग 10–14°C) रहती हैं।</span></p>
+      <p><span class="en">Bring a shawl or jacket for the evenings, and comfortable shoes for the dance floor.</span><span class="hi" lang="hi">शाम के लिए शॉल या जैकेट, और नाचने के लिए आरामदायक जूते साथ रखिए।</span></p>
+    </aside>
+  </section>
 </main>
 
 <footer>
@@ -801,6 +923,7 @@
   <a href="#invite" data-sec="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="en">Invite</span><span class="hi" lang="hi">निमंत्रण</span></a>
   <a href="#programme" data-sec="programme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg><span class="en">Events</span><span class="hi" lang="hi">कार्यक्रम</span></a>
   <a href="#venue" data-sec="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="en">Venue</span><span class="hi" lang="hi">स्थल</span></a>
+  <a href="#wardrobe" data-sec="wardrobe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.6a2 2 0 1 1 2 2v1.6L3.4 15.3a1.3 1.3 0 0 0 .8 2.4h15.6a1.3 1.3 0 0 0 .8-2.4L12 9.2"/></svg><span class="en">Wardrobe</span><span class="hi" lang="hi">परिधान</span></a>
 </nav>
 
 <script>
@@ -936,13 +1059,31 @@
   addEventListener('pageshow', showDays);
   setInterval(showDays, 60000);
 
+  // wardrobe planner: dots under the swipeable row, showing which card is in view
+  const looks = document.getElementById('looks'), lookDots = document.querySelector('.look-dots');
+  if (looks && lookDots) {
+    const cards = [...looks.querySelectorAll('.look')];
+    const dotBtns = cards.map((c) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', c.getAttribute('aria-label'));
+      b.addEventListener('click', () => looks.scrollTo({ left: c.offsetLeft - (looks.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }));
+      lookDots.appendChild(b); return b;
+    });
+    const mark = (i) => dotBtns.forEach((b, k) => b.setAttribute('aria-current', k === i));
+    mark(0);
+    const lookIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) mark(cards.indexOf(e.target));
+    }), { root: looks, threshold: 0.6 });
+    cards.forEach((c) => lookIO.observe(c));
+  }
+
   // dock: shown after the opening, highlights the section on screen
   const dock = document.querySelector('.dock'), links = [...dock.querySelectorAll('a[data-sec]')];
   new IntersectionObserver(([e]) => dock.classList.toggle('is-shown', !e.isIntersecting), { threshold: 0.1 }).observe(deal);
   const secIO = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.dataset.sec === e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['invite', 'programme', 'venue'].forEach((id) => secIO.observe(document.getElementById(id)));
+  ['invite', 'programme', 'venue', 'wardrobe'].forEach((id) => secIO.observe(document.getElementById(id)));
 })();
 </script>
 </body>
