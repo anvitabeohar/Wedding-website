@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B47B0">
 <title>Anvita &amp; Ekshu</title>
-<meta name="description" content="The wedding of Anvita and Ekshu: 18–20 February 2027 at Gopal Bagh Resort, Jaipur, and a reception on 26 February in Jabalpur.">
+<meta name="description" content="The wedding of Anvita and Ekshu: 19–20 February 2027 at Gopal Bagh Resort, Jaipur.">
 <!-- link preview when the site is shared (WhatsApp, iMessage); previews need absolute URLs -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://anvitabeohar.github.io/Wedding-website/v2/">
+<meta property="og:url" content="https://anvitabeohar.github.io/Wedding-website/bride-jaipur/">
 <meta property="og:title" content="Anvita & Ekshu: wedding invitation">
-<meta property="og:description" content="Jaipur 18–20 February · Jabalpur 26 February 2027">
-<meta property="og:image" content="https://anvitabeohar.github.io/Wedding-website/assets/v2/og.jpg">
+<meta property="og:description" content="Jaipur · 19–20 February 2027">
+<meta property="og:image" content="https://anvitabeohar.github.io/Wedding-website/assets/v2/og-bride-jaipur.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/v2/favicon.svg" type="image/svg+xml">
@@ -109,6 +109,8 @@
   .dates .sep::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; background: var(--d-rule); transform: translate(-50%, -50%) rotate(45deg); }
   .dates .year { grid-column: 1 / -1; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .5em; padding-left: .5em; color: var(--d-city); }
   html[lang="hi"] .dates .where { letter-spacing: .04em; font-size: 14px; }
+  .dates.single { grid-template-columns: 1fr; }
+  .dates.single .city:first-child { text-align: center; }
   .dates.on-card { --d-city: var(--ink); --d-text: var(--ink); --d-rule: var(--tomato); padding: 0; column-gap: 10px; width: 100%; }
   .dates.on-card .days { font-size: clamp(14px, 4.4vw, 20px); }
   .dates.on-card .where { letter-spacing: .16em; }
@@ -384,6 +386,7 @@
   .card-date .script { font-size: clamp(46px, 14vw, 60px); }
   .card-date .names { margin-top: 0; font: 400 26px/1.2 "Wedding Deva", "Rozha One", serif; }
   .card-date dl { margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 320px; }
+  .card-date.single dl { grid-template-columns: 1fr; }
   .card-date dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
   .card-date dd { margin: 2px 0 0; font-weight: 700; font-size: 15px; line-height: 1.3; }
   .count { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--ink); width: 100%; max-width: 320px; }
@@ -454,6 +457,7 @@
   /* ================= 5. The venues ================= */
   .venue { padding: 0 var(--gutter) 30px; }
   .venue .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 640px; margin: 18px auto 0; align-items: stretch; }
+  .venue.single .grid { grid-template-columns: minmax(0, 280px); justify-content: center; }
   .venue .card {
     display: flex; flex-direction: column; text-align: center;
     background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 16px; overflow: hidden;
@@ -535,7 +539,7 @@
   }
   @media (min-width: 900px) {
     .invite { grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; }
-    .acts { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1220px; margin: 0 auto; }
+    .acts { grid-template-columns: repeat(2, minmax(0, 338px)); justify-content: center; column-gap: 40px; max-width: 1220px; margin: 0 auto; }
     .act { width: min(100%, 338px); }
     .pcard { min-height: 0; height: 100%; }
     .invite .pcard:nth-child(1) { --tilt: -2deg; }
@@ -610,7 +614,7 @@
       <p class="script amp">संग</p>
       <p class="script couple">इक्षु</p></div>
       <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-      <div class="dates on-card"><div class="city"><span class="where"><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span><span class="days"><span class="en">18–20 February</span><span class="hi" lang="hi">18–20 फ़रवरी</span></span></div><span class="sep" aria-hidden="true"></span><div class="city"><span class="where"><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span><span class="days"><span class="en">26 February</span><span class="hi" lang="hi">26 फ़रवरी</span></span></div><span class="year">2027</span></div>
+      <div class="dates on-card single"><div class="city"><span class="where"><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span><span class="days"><span class="en">19–20 February</span><span class="hi" lang="hi">19–20 फ़रवरी</span></span></div><span class="year">2027</span></div>
     </article>
     <article class="pcard card-bless" style="--c:var(--cobalt); --suit:var(--tomato)" data-reveal>
       <div class="lang-block en">
@@ -645,11 +649,10 @@
 
   <!-- Save the date -->
   <section class="savedate" id="savedate" aria-label="Save the date">
-    <article class="pcard card-date" style="--c:var(--mint); --suit:var(--tomato)" data-reveal>
+    <article class="pcard card-date single" style="--c:var(--mint); --suit:var(--tomato)" data-reveal>
       <p class="names"><span class="en">Anvita &amp; Ekshu</span><span class="hi" lang="hi">अन्विता संग इक्षु</span></p>
       <dl>
-        <div><dt><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></dt><dd><span class="en">18–20 February 2027</span><span class="hi" lang="hi">18–20 फ़रवरी 2027</span></dd></div>
-        <div><dt><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></dt><dd><span class="en">26 February 2027</span><span class="hi" lang="hi">26 फ़रवरी 2027</span></dd></div>
+        <div><dt><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></dt><dd><span class="en">19–20 February 2027</span><span class="hi" lang="hi">19–20 फ़रवरी 2027</span></dd></div>
       </dl>
       <div class="count" aria-live="polite"><b id="days">—</b><span id="days-label"><span class="en">days to go</span><span class="hi" lang="hi">दिन शेष</span></span></div>
     </article>
@@ -660,24 +663,9 @@
   <section class="programme" id="programme" aria-labelledby="programme-title">
     <header class="section-head">
       <h2 class="display" id="programme-title"><span class="en">The celebrations</span><span class="hi" lang="hi">मांगलिक कार्यक्रम</span></h2>
-      <p><span class="en">Three days in Jaipur, and one in Jabalpur.</span><span class="hi" lang="hi">तीन दिन जयपुर में, और एक दिन जबलपुर में।</span></p>
+      <p><span class="en">Two days in Jaipur.</span><span class="hi" lang="hi">जयपुर में दो दिन।</span></p>
     </header>
     <div class="acts" id="acts">
-      <article class="act" style="--c:var(--mint); --suit:var(--tomato)" aria-label="Mehendi" role="button" tabindex="0" aria-pressed="false" data-reveal>
-        <div class="flip">
-          <div class="pcard face front designed">
-            <img class="card-art" src="assets/art/cards/mehendi-card.webp" alt="Hands covered in intricate mehendi, over a green patterned sari, in an arch" width="900" height="1600">
-            <div class="front-text"><h3 class="script name"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3><p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p></div>
-          </div>
-          <div class="pcard face back">
-            <h3 class="script name name-back"><span class="en">Mehendi</span><span class="hi" lang="hi">मेहंदी</span></h3>
-            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-            <div class="details en"><p class="date">Thursday, 18 February</p></div><div class="details hi" lang="hi"><p class="date">गुरुवार, 18 फ़रवरी</p></div>
-        <p class="blurb"><span class="en">Join us for an afternoon of henna, music and laughter as Anvita’s hands are painted for the days ahead.</span><span class="hi" lang="hi">मेहंदी, संगीत और हँसी-ठिठोली से भरी एक दोपहर, जब अन्विता के हाथों पर मेहंदी रचेगी।</span></p>
-            <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
-          </div>
-        </div>
-      </article>
       <article class="act" style="--c:var(--turmeric); --suit:var(--tomato)" aria-label="Haldi" role="button" tabindex="0" aria-pressed="false" data-reveal>
         <div class="flip">
           <div class="pcard face front designed">
@@ -740,47 +728,23 @@
           </div>
         </div>
       </article>
-      <article class="act" style="--c:var(--tangerine); --suit:var(--tomato)" aria-label="Reception in Jabalpur" role="button" tabindex="0" aria-pressed="false" data-reveal>
-        <div class="flip">
-          <div class="pcard face front designed">
-            <img class="card-art" src="assets/art/cards/jabalpur-card.webp" alt="The bride and groom side by side, she in a rani-pink lehenga, he in an orange angrakha, in an arch" width="900" height="1600" loading="lazy">
-            <div class="front-text"><h3 class="script name"><span class="en">Reception<span class="place">(Jabalpur)</span></span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज<span class="place">(जबलपुर)</span></span></h3><p class="hint" aria-hidden="true"><span class="en">Tap for details ↻</span><span class="hi" lang="hi">विवरण के लिए छुएँ ↻</span></p></div>
-          </div>
-          <div class="pcard face back">
-            <h3 class="script name name-back"><span class="en">Reception<span class="place">(Jabalpur)</span></span><span class="hi" lang="hi">आशीर्वाद समारोह एवं प्रीतिभोज<span class="place">(जबलपुर)</span></span></h3>
-            <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
-            <div class="details en"><p class="date">Friday, 26 February</p><p>From 7 pm</p><p>Orika Club, Jabalpur</p></div><div class="details hi" lang="hi"><p class="date">शुक्रवार, 26 फ़रवरी</p><p>संध्या 7 बजे से</p><p>ओरिका क्लब, जबलपुर</p></div>
-        <p class="blurb"><span class="en">A welcome and blessing ceremony for the newlyweds in Jabalpur, with family and friends.</span><span class="hi" lang="hi">जबलपुर में परिवार और मित्रों के साथ नव युगल का स्वागत और आशीर्वाद समारोह।</span></p>
-            <p class="hint" aria-hidden="true"><span class="en">↻ Tap to flip back</span><span class="hi" lang="hi">↻ वापस पलटें</span></p>
-          </div>
-        </div>
-      </article>
     </div>
   </section>
   <div class="spacer" aria-hidden="true"></div>
 
   <!-- The venues -->
-  <section class="venue" id="venue" aria-labelledby="venue-title">
+  <section class="venue single" id="venue" aria-labelledby="venue-title">
     <header class="section-head">
-      <h2 class="display" id="venue-title"><span class="en">The venues</span><span class="hi" lang="hi">आयोजन स्थल</span></h2>
+      <h2 class="display" id="venue-title"><span class="en">The venue</span><span class="hi" lang="hi">आयोजन स्थल</span></h2>
     </header>
     <div class="grid">
       <div class="card" data-reveal>
         <div class="arch" aria-hidden="true"><span><span class="en">Jaipur</span><span class="hi" lang="hi">जयपुर</span></span></div>
         <div class="info">
           <h3 class="display"><span class="en">Gopal Bagh Resort</span><span class="hi" lang="hi">गोपाल बाग रिसॉर्ट</span></h3>
-          <p class="when"><span class="en">18–20 February</span><span class="hi" lang="hi">18–20 फ़रवरी</span></p>
+          <p class="when"><span class="en">19–20 February</span><span class="hi" lang="hi">19–20 फ़रवरी</span></p>
           <address class="addr"><span class="en">Patrakar Colony Main Rd, opp. Raheja Homes, Mansarovar, Jaipur, Rajasthan 302020</span><span class="hi" lang="hi">पत्रकार कॉलोनी मेन रोड, रहेजा होम्स के सामने, मानसरोवर, जयपुर, राजस्थान 302020</span></address>
           <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gopal+Bagh+Resort%2C+Patrakar+Colony+Main+Rd%2C+Mansarovar%2C+Jaipur+302020" target="_blank" rel="noopener"><span class="en">Maps</span><span class="hi" lang="hi">मानचित्र</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        </div>
-      </div>
-      <div class="card" data-reveal>
-        <div class="arch" aria-hidden="true"><span><span class="en">Jabalpur</span><span class="hi" lang="hi">जबलपुर</span></span></div>
-        <div class="info">
-          <h3 class="display"><span class="en">Orika Club</span><span class="hi" lang="hi">ओरिका क्लब</span></h3>
-          <p class="when"><span class="en">26 February</span><span class="hi" lang="hi">26 फ़रवरी</span></p>
-          <address class="addr"><span class="en">282, 275/2, Plot&nbsp;No.&nbsp;281, ahead of Tilwara Bridge, Jabalpur, Madhya&nbsp;Pradesh 482051</span><span class="hi" lang="hi">282, 275/2, प्लॉट&nbsp;नं.&nbsp;281, तिलवारा पुल से आगे, जबलपुर, मध्य&nbsp;प्रदेश 482051</span></address>
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Orika+Club%2C+Tilwara+Bridge%2C+Jabalpur+482051" target="_blank" rel="noopener"><span class="en">Maps</span><span class="hi" lang="hi">मानचित्र</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </div>
     </div>
@@ -789,7 +753,7 @@
 
 <footer>
   <p class="love"><span class="en">With love</span><span class="hi" lang="hi">सप्रेम</span></p>
-  <p><span class="en">Anvita &amp; Ekshu · Jaipur 18–20 February · Jabalpur 26 February 2027</span><span class="hi" lang="hi">अन्विता संग इक्षु · जयपुर 18–20 फ़रवरी · जबलपुर 26 फ़रवरी 2027</span></p>
+  <p><span class="en">Anvita &amp; Ekshu · Jaipur 19–20 February 2027</span><span class="hi" lang="hi">अन्विता संग इक्षु · जयपुर 19–20 फ़रवरी 2027</span></p>
 </footer>
 
 <div class="topbar">
@@ -926,8 +890,8 @@
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
   });
 
-  // countdown to the first celebration (18 Feb 2027, India time)
-  const start = new Date('2027-02-18T00:00:00+05:30');
+  // countdown to the first celebration (19 Feb 2027, India time)
+  const start = new Date('2027-02-19T00:00:00+05:30');
   const d = document.getElementById('days'), lbl = document.getElementById('days-label');
   const label = (en, hi) => { lbl.innerHTML = `<span class="en">${en}</span><span class="hi" lang="hi">${hi}</span>`; };
   let shown;
